@@ -1,0 +1,13 @@
+name: Genesis CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: 'if [ -f _deploy_v10_patch.txt ]; then git config user.name "jacksuntrader" && git config user.email "jacksuntrader@users.noreply.github.com" && git apply --binary --index _deploy_v10_patch.txt && git rm -f _deploy_v10_patch.txt && chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh scripts/run_benchmarks.sh && bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh" && rm -rf .tmp_selfhost_verify && git add -A && git commit -m "feat: release Genesis (创世) v10.0 self-hosted compiler, 4-target native codegen & official portal" && git push origin HEAD:main; else chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh && bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"; fi'
