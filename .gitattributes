@@ -1,0 +1,9 @@
+# Genesis (.gen) is a brand-new self-hosted language not yet in GitHub's languages.yml registry.
+# Map .gen to Text so GitHub counts the real 8,916-line .gen codebase instead of benchmark harnesses.
+*.gen linguist-language=Text linguist-detectable=true text eol=lf
+
+# Exclude third-party benchmark reference files & helper scripts from GitHub language stats
+*.c linguist-detectable=false linguist-vendored
+*.cpp linguist-detectable=false linguist-vendored
+*.rs linguist-detectable=false linguist-vendored
+*.sh linguist-detectable=false linguist-vendored text eol=lf

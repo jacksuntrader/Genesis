@@ -1,0 +1,7 @@
+# Temporary build outputs & test artifacts
+*.bin
+*.o
+*.out
+/benchmarks/bin/
+/.tmp_*
+.DS_Store
