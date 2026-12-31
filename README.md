@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="docs/assets/genesis_hero_banner.jpg" alt="创世 (Genesis) v10.0 官方主视觉海报" width="100%" />
+<img src="docs/assets/genesis_hero_banner.jpg" alt="创世 (Genesis) v11.0 官方主视觉海报" width="100%" />
 
-# 创世（Genesis）v10.0
+# 创世（Genesis）v11.0
 
 **纯中文自然语言自举系统编程语言 · 零 LLVM 直出四平台原生机器码（Linux/Windows x64 · Linux/macOS ARM64）**
 
-[![Self-Hosted](https://img.shields.io/badge/自举纯度-100%25%20.gen%20(11118%20LoC)-111111?style=flat-square)](#四快速开始交叉编译与系统生态)
+[![Self-Hosted](https://img.shields.io/badge/自举纯度-100%25%20.gen%20(13492%20LoC)-111111?style=flat-square)](#四快速开始交叉编译与系统生态)
 [![Targets](https://img.shields.io/badge/原生后端-Linux%2FWin%20x64%20%7C%20Linux%2FmacOS%20ARM64-c82829?style=flat-square)](#3-跨平台交叉编译调试符号异步网络c-ffi-与包管理)
 [![Benchmark](https://img.shields.io/badge/同机实测-10%2F10%20全胜%20C%20%2F%20C%2B%2B20%20%2F%20Rust-15803d?style=flat-square)](#三多语言基准测试与客观技术归因)
 [![Min Binary](https://img.shields.io/badge/最小静态体积-127%20Bytes-0f766e?style=flat-square)](#1-工程底座对比编译体积启动与内存底噪)
@@ -21,12 +21,12 @@
 
 传统编程语言长期存在一道工程鸿沟：以 C、C++、Rust 为代表的系统语言贴近硬件，但充斥大量抽象符号（`->`、`::`、`&mut`、生命周期标注与隐式优先级），普通人阅读门槛极高，大模型自动生成代码时也容易因括号嵌套与符号歧义产生语法或逻辑错误；以 Python、JavaScript 为代表的脚本语言易于读写，但依赖数十至上百 MB 的运行时虚拟机，在密集计算场景下存在显著的性能与内存折损。
 
-创世 v10.0 从底层编译器、硬件微内核与系统工具链三个维度完整闭环了这一鸿沟：
+创世 v11.0 从底层编译器、硬件微内核与系统工具链三个维度完整闭环了这一鸿沟：
 
 - **自然语言第一性**：全面采用完整语义中文指令词与日常数学公式符号（`+`、`-`、`×`、`/`、`%`、`=`、`≠`、`>=`、`<=`），在编译期直接拦截 `.`、`[]`、`->`、`+=`、`==`、`!=` 等程序员专用黑话符号。
 - **确定性防错语法锁**：首创**三括号物理隔离**与**全指令两级硬锁**，任何缩写指令、跨层级块混用或未编写单元测试的生产代码均在编译期被直接阻断，为人工编写与 AI 辅助编程提供底层确定性保障。
-- **100% 纯 `.gen` 零依赖自举与四平台直出**：编译器（31 个模块，10,033 行 `.gen`）与标准库（4 个模块，1,085 行 `.gen`，总计 **11,118 行**）100% 由创世语言自身编写完成，**不依赖 LLVM、GCC/Clang、Python 或任何外部汇编器/链接器**，通过三代自举（`Stage-2 == Stage-3`）SHA-256 位级一致性验证，并支持单条命令原生直出 **Linux x86-64（ELF64）**、**Windows x86-64（PE32+ `.exe`）**、**Linux ARM64（AArch64 ELF64）** 与 **macOS Apple Silicon（ARM64 Mach-O 64）** 可执行文件。
-- **运行期硬件指令集自动分发与全栈生态**：内建 `CPUID + XGETBV` 运行期硬件探测与零扩展标量回退（老旧 x86-64 CPU 零 `SIGILL` 崩溃风险且保持 IEEE-754 `0-ULP` 一致），并原生提供 **DWARF v4 源码级调试符号（`--调试符号`）**、**Linux `epoll` 非阻塞异步网络 I/O**、**外部 C 动态链接库（`dlopen`/`dlsym`）FFI** 以及**内置包管理器（`创世 包`）**。
+- **100% 纯 `.gen` 零依赖自举与四平台直出**：编译器（35 个模块，11,807 行 `.gen`）与标准库（7 个模块，1,685 行 `.gen`，总计 **13,492 行**）100% 由创世语言自身编写完成，**不依赖 LLVM、GCC/Clang、Python 或任何外部汇编器/链接器**，通过三代自举（`Stage-2 == Stage-3`）SHA-256 位级一致性验证，并支持单条命令原生直出 **Linux x86-64（ELF64）**、**Windows x86-64（PE32+ `.exe`）**、**Linux ARM64（AArch64 ELF64）** 与 **macOS Apple Silicon（ARM64 Mach-O 64）** 可执行文件，以及标准 **Linux `.so` / Windows `.dll` 原生 C-ABI 动态共享库（`--共享库`）与配套 `.h` C/C++ 头文件**。
+- **运行期硬件指令集自动分发与全栈生态**：内建 `CPUID + XGETBV` 运行期硬件探测与零扩展标量回退（老旧 x86-64 CPU 零 `SIGILL` 崩溃风险且保持 IEEE-754 `0-ULP` 一致），并原生提供 **DWARF v4 源码级调试符号（`--调试符号`）**、**Linux `epoll` 非阻塞异步网络 I/O**、**外部 C 动态链接库（`dlopen`/`dlsym`）FFI** **Alpine `musl` / 多版本 `glibc` 容器兼容（`--musl`）**、**12-Factor 环境变量/日志/目录原语**、**SQLite3 数据库驱动、容错 JSON 配置中心、HTTP/1.1 微服务标准库**以及**内置包管理器（`创世 包`）**。
 
 ## 二、核心语言与编译器架构
 
@@ -73,12 +73,12 @@
 - **C++20 / Rust 传统符号写法**：`if (order->price >= 0.0 && order->qty >= 0) { return order->price * static_cast<double>(order->qty) * mult; }`
 - **创世自然语言写法**：属性访问写作 `订单的成交单价`，列表下标写作 `列表的第 1 项`（1 基自然序数），变量修改写作 `修改：累计值 增加 1`，所有指令均强制保留完整语义原词（禁止 `注`、`令`、`设`、`完` 等单字缩写）。
 
-### 3. 编译器底层关键机制（v10.0 全面升级）
+### 3. 编译器底层关键机制（v11.0 生产兼容全面升级）
 
 1. **编译期强制 QA 测试门禁（`E-QA-004`）**：默认编译模式下，任何 `.gen` 源码若未包含 `【单元测试：...】` 或 `【压力测试：...】`，编译器将拒绝生成生产二进制；编译过程中编译器会在内存构建 16 字节栈对齐的测试映像并实际执行全部断言与契约，全部通过后才输出目标机器码（一次性脚本可通过 `--免测` 显式豁免）。
 2. **四平台零工具链原生机器码后端（`--目标`）**：无需安装交叉 GCC、MinGW、LLVM 或 macOS SDK，编译器直接按目标 ABI 编码发射原生指令与可执行封装头：
    - `linux-x64`（默认）：System V AMD64 静态单段 ELF64（最小合法可执行体仅 **127 字节**；纯计算任务 **0 次 `mmap`**，内置 8MB 惰性 Slab 内存池），调用外部 C 动态库时自动切换为 64 字节对齐的 `PT_INTERP` + `PT_DYNAMIC` 动态链接 ELF64。
-   - `windows-x64`：Microsoft x64 ABI 原生 PE32+ 控制台 `.exe`（内置 `.idata` 导入表直连 `KERNEL32.dll` 的 `GetStdHandle` / `WriteFile` / `ExitProcess`）。
+   - `windows-x64`：Microsoft x64 ABI 原生 PE32+ 控制台 `.exe` 与 `.dll` 动态共享库（支持完整 64 位 IEEE-754 `小数` 运算与格式化打印，内置 `.idata` 直连 `KERNEL32.dll` 14 项系统 API：堆内存与动态文本拼接、环境变量、文件读写、休眠及 `LoadLibraryA`/`GetProcAddress` 动态库调用）。
    - `linux-arm64`：ARMv8-A AArch64 静态 ELF64（`EM_AARCH64`，直调 Linux ARM64 内核 `svc #0`）。
    - `macos-arm64`：Apple Silicon ARM64 Mach-O 64 位原生 PIE 可执行文件（`LC_MAIN` + `LC_LOAD_DYLINKER` + 系统调用桩）。
 3. **运行期 `CPUID + XGETBV` 动态指令集分发与零扩展标量回退**：`微内核扩展与回退.gen` 在首次调用硬件原语时自动通过 `CPUID` 与 `XGETBV`（校验 OS `XCR0` 的 YMM/ZMM 寄存器保存位）生成硬件能力掩码（`SSE4.2+CRC32C` / `AVX2+BMI2` / `AVX-512F+VL` / `SHA-NI`）。在具备新指令集的服务器上自动启用 `AVX-512F` 曼德博/谱范数、32-YMM 零栈溢出五体积分与 `SHA-NI` 微内核；在不支持对应扩展的老旧 x86-64 处理器（或调用 `设置硬件加速掩码{0}` 强制回退）时，无缝切换至纯基础 x86-64 标量实现，所有算子输出保持 **100% 逐位 / `0-ULP` 一致**。
@@ -95,7 +95,7 @@
 ### 1. 与主流通用编程语言同机基准测试（C / C++20 / Rust / Java / Node.js / Python）
 
 <div align="center">
-<img src="docs/assets/bench_mainstream_languages.png" alt="创世 v10.0 vs 六大主流编程语言同机实测" width="100%" />
+<img src="docs/assets/bench_mainstream_languages.png" alt="创世 v11.0 vs 六大主流编程语言同机实测" width="100%" />
 </div>
 
 #### （1）工程底座对比（编译、体积、启动与内存底噪）
@@ -104,7 +104,7 @@
 
 | 语言与版本 | 最小产物体积（`exit=0`） | 单文件冷编译耗时（`sort`） | 编译器峰值内存 | 空程序冷启动耗时 / 运行底噪 |
 | :--- | :---: | :---: | :---: | :---: |
-| **创世 v10.0** | **127 B（纯静态）** | **7.74 ms**（无库 3.86 ms） | **2.52 MiB** | **0.147 ms** / **< 0.13 MiB** |
+| **创世 v11.0** | **127 B（纯静态）** | **7.74 ms**（无库 3.86 ms） | **2.52 MiB** | **0.147 ms** / **< 0.13 MiB** |
 | **C（GCC 12.2 `-O3`）** | 14.4 KB 动态 / 682.7 KB 静态 | 44.65 ms | 6.63 MiB | 0.511 ms / < 0.13 MiB |
 | **C++20（G++ 12.2 `-O3`）** | 14.4 KB 动态 / 682.7 KB 静态 | 310.44 ms | 45.13 MiB | 0.489 ms / < 0.13 MiB |
 | **Rust 1.100.1（`-O3`）** | 332.4 KB 动态 | 161.63 ms | 112.44 MiB | 0.651 ms / 0.30 MiB |
@@ -116,7 +116,7 @@
 
 各语言均采用工业界标准惯用写法（C++ 使用 `std::sort` / `std::priority_queue` / `std::unordered_map` 并开启 `-O3 -march=native -ffp-contract=off` 保持严格 IEEE-754 一致性；Rust 使用 `Vec::sort_unstable` / `BinaryHeap` / `HashMap` 并开启 `-C opt-level=3 -C target-cpu=native`；Java 17 同时记录扣除 JVM 启动后的**纯算法内部耗时**与进程总耗时）：
 
-| 基准项目 | 精确校验和 | 创世 v10.0 | C (`-O3`) | C++20 (`-O3`) | Rust 1.100 | Java 17 (纯/总) | Node.js 18 | Python 3.11 |
+| 基准项目 | 精确校验和 | 创世 v11.0 | C (`-O3`) | C++20 (`-O3`) | Rust 1.100 | Java 17 (纯/总) | Node.js 18 | Python 3.11 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`tail_lcg`** | `1042931114` | **2.52** | 67.15 | 65.95 | 7.38 | 栈溢出崩溃 | 栈溢出崩溃 | 栈溢出崩溃 |
 | **`sort`** | `529663518` | **35.13** | 253.31 | 134.69 | 45.91 | 203.8 / 895.9 | 553.90 | 1279.21 |
@@ -176,7 +176,21 @@ file /tmp/app_linux_x64 /tmp/app_win_x64.exe /tmp/app_linux_arm64 /tmp/app_macos
 ./bin/创世 编译 examples/快速上手_订单结算.gen --调试符号 -o /tmp/order_dbg
 ```
 
-### 3. 内置包管理器（`创世 包`）与三代自举验证
+### 3. 编译为跨语言 C-ABI 动态共享库（`.so` / `.dll` + `.h`）与生产全栈自检
+
+```bash
+# 将创世核心算法模块编译为标准 Linux .so 或 Windows 11 .dll 动态库（自动生成跨平台 .h C/C++ 头文件，可直接供 C++ / Python ctypes / Rust 调用）
+./bin/创世 编译 examples/量化风控共享库示例.gen --共享库 -o /tmp/libquant_risk.so
+./bin/创世 编译 examples/量化风控共享库示例.gen --目标 windows-x64 --共享库 -o /tmp/quant_risk.dll
+
+# 编译面向 Alpine Linux 容器的 musl 动态链接程序
+./bin/创世 编译 tests/生产环境全栈兼容自检.gen --musl -o /tmp/app_alpine_musl
+
+# 运行 v11.0 生产环境全栈兼容自检（12-Factor 环境变量/.env、追加日志、容错 JSON、HTTP/1.1 epoll 闭环与 SQLite3 数据库读写）
+./bin/创世 运行 tests/生产环境全栈兼容自检.gen
+```
+
+### 4. 内置包管理器（`创世 包`）与三代自举验证
 
 ```bash
 # 初始化创世工程、安装本地或 Git 模块包，并在源码中通过【导入模块："@包名/模块.gen"】引用
@@ -184,14 +198,14 @@ file /tmp/app_linux_x64 /tmp/app_win_x64.exe /tmp/app_linux_arm64 /tmp/app_macos
 ./bin/创世 包 安装 ./本地或远端包路径 因子库
 ./bin/创世 包 列表
 
-# 一键从 31 个纯中文编译器模块重新三代自举，验证 Stage-2 == Stage-3 SHA-256 逐位一致
+# 一键从 35 个纯中文编译器模块重新三代自举，验证 Stage-2 == Stage-3 SHA-256 逐位一致
 bash scripts/verify_selfhost.sh
 ```
 
 命令行完整语法：
 
 ```text
-创世 编译 <源文件.gen> [-o <输出程序>] [--目标 linux-x64|windows-x64|linux-arm64|macos-arm64] [--调试符号|-g] [--ai] [--免测] [--无标准库] [--无代数折叠]
+创世 编译 <源文件.gen> [-o <输出>] [--目标 linux-x64|windows-x64|linux-arm64|macos-arm64] [--共享库] [--musl] [--动态链接器 <路径>] [--调试符号|-g] [--ai] [--免测] [--无标准库]
 创世 运行 <源文件.gen> [--调试符号|-g] [--ai] [--免测] [--无标准库] [--无代数折叠]
 创世 体检 <源文件.gen> [--ai] [--无标准库]
 创世 包 初始化 [项目名] | 安装 <本地路径或Git地址> [包名] | 列表
@@ -202,9 +216,9 @@ bash scripts/verify_selfhost.sh
 ```text
 Genesis/
 ├── bin/
-│   ├── 创世                      # Linux x86-64 自举静态原生编译器主程序（Stage-3, 614 KB）
+│   ├── 创世                      # Linux x86-64 自举静态原生编译器主程序（Stage-3, 708 KB）
 │   └── genesis                   # 英文命令行同义入口
-├── 编译器/                       # 100% 纯 .gen 编写的自举编译器源码（31 个模块，10,033 行）
+├── 编译器/                       # 100% 纯 .gen 编写的自举编译器源码（35 个模块，11,807 行）
 │   ├── 创世主程序.gen            # CLI 驱动、多目标交叉路由、包管理入口与编译期 QA 门禁
 │   ├── 指令锁校验.gen            # 一级/二级完整语义指令锁与非法缩写阻断中心
 │   ├── 词法与静态质检.gen        # 三括号物理隔离词法扫描、@包名 导入解析与行数质检
@@ -220,11 +234,14 @@ Genesis/
 │   ├── 跨平台目标后端.gen        # Windows PE32+ (.exe)、Linux ARM64 ELF64 与 macOS ARM64 Mach-O 64 后端
 │   ├── 包管理器.gen              # 内置项目清单（创世包.json）初始化、本地/Git 依赖安装与列表管理
 │   └── ...                       # 符号表、表达式、控制流、跨平台机器码编码与映像构建模块
-├── 标准库/                       # 100% 纯 .gen 编写的零预警标准库（4 个模块，1,085 行）
+├── 标准库/                       # 100% 纯 .gen 编写的零预警标准库（7 个模块，1,685 行）
 │   ├── 数学公式库.gen            # 常用数学函数、统计聚合与标准库总聚合入口
 │   ├── 高速容器与排序库.gen      # L2 分块自适应 64 位基数排序、扁平开放寻址整数映射、双层序列最大堆
 │   ├── 高速密码与编码库.gen      # 动态硬件分发 SHA-256、Base64 编解码、RFC 8259 JSON 校验解析
-│   └── 异步网络与跨库.gen        # 非阻塞 TCP 服务端/客户端、epoll 事件循环与外部 C 动态库辅助封装
+│   ├── 异步网络与跨库.gen        # 非阻塞 TCP 服务端/客户端、epoll 事件循环与外部 C 动态库辅助封装
+│   ├── 数据库与C生态库.gen       # 基于 6 参 C FFI 的原生 SQLite3 生产数据库驱动与 C 生态桥接
+│   ├── JSON与配置库.gen          # 生产级非崩溃容错 JSON 解析/序列化与 12-Factor 环境变量/.env 配置中心
+│   └── HTTP与Web服务库.gen       # HTTP/1.1 方法/路径/头部/正文解析器与 JSON 微服务响应构造器
 ├── benchmarks/                   # 17 项纯 .gen 基准测试源码与 measure.c 零底噪计时器
 ├── examples/                     # 订单结算、多架构原生交叉编译、多核并行与跨语言对比压测示例
 ├── tests/                        # 14 项语法安全门禁自检与 v10.0 全平台系统生态自动化验证套件
@@ -236,13 +253,14 @@ Genesis/
 
 ## 六、当前工程边界与已知局限（实事求是）
 
-创世 v10.0 已完整解决了早期版本在多平台二进制输出、CPU 扩展指令集向后兼容、语言工具链生态（包管理、异步 `epoll` 网络、C 动态库 FFI、DWARF v4 源码级调试符号）以及 `sort` / `nbody` 性能上的核心短板；按照实事求是的工程原则，当前版本的真实适用边界如下：
+创世 v11.0 在 v10.0 基础上补齐了**双向 C-ABI 动态共享库导出（Linux `.so` / Windows `.dll` + `.h`）**、**6 参数与裸指针/原始内存读写 C FFI**、**全四平台 IEEE-754 双精度 `小数` 与 Windows 11 原生文件/环境变量/DLL 系统调用**、**Alpine `musl` 与多版本 `glibc` 容器链接兼容**，以及 **12-Factor 环境变量、容错 JSON、HTTP/1.1 协议与 SQLite3 数据库标准库**。按照实事求是的工程原则，当前仍待后续版本演进的边界如下：
 
-1. **四平台原生后端的能力覆盖梯度**：
-   - **`linux-x64`** 为全功能旗舰自举宿主后端，完整支持全部数据结构与动态容器、多核 `clone` 并行、SIMD 动态分发、`epoll` 异步网络、DWARF v4 调试符号、外部 C 动态库 FFI 以及编译器自身三代自举（Windows 10/11 用户亦可在 WSL2 下获得 100% 完整宿主体验）。
-   - **`--目标 windows-x64`（PE32+ `.exe`）、`linux-arm64`（AArch64 ELF64）与 `macos-arm64`（Apple Silicon Mach-O 64）** 当前面向独立原生计算与命令行工具场景，已完整支持多模块函数调用、递归、结构化分支/循环、64 位整数与布尔运算及原生控制台标准输出，跨平台动态容器运行时、浮点标准库与非 Linux 宿主上的编译器自举仍在持续扩展中。
-2. **网络协议层与图形界面边界**：内置异步网络模块（`标准库/异步网络与跨库.gen`）当前提供高性能非阻塞 TCP 套接字与 Linux `epoll` 事件多路复用原语，尚未内置纯 `.gen` 实现的 TLS 1.3 / HTTPS 加密协议栈或跨平台原生桌面 GUI 框架；如需 TLS 加密或图形窗口渲染，当前需在 `linux-x64` 下通过内置 C 动态库 FFI 绑定系统 `libssl.so`、`libcurl.so` 或对应 C 库。
-3. **外部 C 动态库（FFI）调用签名边界**：当前内置 FFI 原语直接支持最多 3 个 64 位整数/指针参数（`调用动态整数函数`）以及双参数双精度浮点数学函数（`调用动态双参小数函数`，如 `libm.so.6` 的 `pow` / `hypot`），按值传递大型复杂 C `struct` 与 C 反向函数指针回调将在后续版本中扩展。
+1. **四平台容器与高级运行时的能力梯度**：
+   - **`linux-x64`** 为全功能自举宿主后端，完整支持动态复合容器、多核 `clone` 并行、SIMD 动态分发、`epoll` 异步网络、DWARF v4 调试符号、双向 `.so` / C FFI 及编译器三代自举。
+   - **`windows-x64`（`.exe` / `.dll`）、`linux-arm64` 与 `macos-arm64`** 已完整支持 64 位整数、IEEE-754 双精度 `小数`、布尔与文本类型、逻辑与位运算、分支/循环控制（含 `跳出循环` / `下一轮循环`）及 Windows 11 原生堆文本拼接、文件读写、环境变量与 DLL 加载；复杂复合结构体（`【数据结构】`）、动态扩容列表容器及非 Linux 宿主上的编译器自举仍在后续规划中。
+   - **macOS Apple Silicon 代码签名提示**：现代 macOS 对新建 ARM64 Mach-O 二进制强制要求本地签名，跨平台产出 `macos-arm64` 文件拷贝至 Mac 后需执行一次系统自带 `codesign -s - <文件名>` 方可放行执行。
+2. **加密传输（TLS/HTTPS）与并发线程模型**：标准库已内置非阻塞 TCP、`epoll` 与 HTTP/1.1 报文解析构造器，但尚未内置纯 `.gen` 编写的 TLS 1.3 握手栈（生产环境建议前置 Nginx/Envoy/Cloudflare 终止 TLS，或通过内置 6 参 C FFI 绑定 `libcurl.so.4` / `libssl.so.3`）；当前多核并行采用进程级共享内存隔离（`并行循环`），尚未提供共享可变堆的 OS 线程池与互斥锁原语。
+3. **IDE 生态与 C 回调细节**：编译器已内置 `--ai` 结构化 JSON 诊断输出与 DWARF v4 调试符号，但尚未提供独立的编辑器 LSP（Language Server Protocol）自动补全守护进程；C FFI 已支持最多 6 个整数/指针参数及整参/双参浮点调用，按值传递大于 16 字节的 C `struct` 及 C 函数反向回调创世闭包仍需编写轻量 C 包装函数。
 
 ## 七、开源协议
 
