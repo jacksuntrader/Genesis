@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/genesis_hero_poster.png" alt="创世 (Genesis) v9.0 官方架构与语法海报" width="100%" />
+<img src="docs/assets/genesis_hero_banner.jpg" alt="创世 (Genesis) v9.0 官方架构与语法海报" width="100%" />
 
 # 创世（Genesis）v9.0
 
