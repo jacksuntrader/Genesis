@@ -1,4 +1,4 @@
-（注释：创世自举编译器 v9.0 — 模块5E：零重定位 SHA-NI / AVX2 / AVX-512 / CRC32Q 硬件微内核）
+（注释：创世自举编译器 v10.0 — 模块5E：零重定位 SHA-NI / AVX2 / AVX-512 / CRC32Q 硬件微内核）
 
 【导入模块："全局状态与诊断.gen"】
 【导入模块："机器码指令集.gen"】
@@ -32,31 +32,31 @@
 
 【功能：标记硬件微码入口{偏: 整数}
     如果：偏 = 0
-        标记标签{"__rt_hw_sha256_blocks"}
+        标记标签{"__rt_raw_sha256_blocks"}
     否则如果：偏 = 912
-        标记标签{"__rt_hw_b64_enc"}
+        标记标签{"__rt_raw_b64_enc"}
     否则如果：偏 = 1172
-        标记标签{"__rt_hw_b64_dec"}
+        标记标签{"__rt_raw_b64_dec"}
     否则如果：偏 = 1420
-        标记标签{"__rt_hw_json_scan"}
+        标记标签{"__rt_raw_json_scan"}
     否则如果：偏 = 2044
-        标记标签{"__rt_hw_spec_mult"}
+        标记标签{"__rt_raw_spec_mult"}
     否则如果：偏 = 2696
-        标记标签{"__rt_hw_mandelbrot"}
+        标记标签{"__rt_raw_mandelbrot"}
     否则如果：偏 = 3424
-        标记标签{"__rt_simd_isum"}
+        标记标签{"__rt_raw_simd_isum"}
     否则如果：偏 = 3549
-        标记标签{"__rt_simd_ifill_mask"}
+        标记标签{"__rt_raw_simd_ifill_mask"}
     否则如果：偏 = 3776
-        标记标签{"__rt_simd_byte_zero_stat"}
+        标记标签{"__rt_raw_simd_byte_zero_stat"}
     否则如果：偏 = 3877
-        标记标签{"__rt_hw_crc32c"}
+        标记标签{"__rt_raw_crc32c"}
     否则如果：偏 = 4176
-        标记标签{"__rt_simd_ifill_mod"}
+        标记标签{"__rt_raw_simd_ifill_mod"}
     否则如果：偏 = 4704
         标记标签{"__rt_hw_quicksort"}
     否则如果：偏 = 5264
-        标记标签{"__rt_hw_nbody_step"}
+        标记标签{"__rt_raw_nbody_sse2"}
     否则如果：偏 = 9216
         标记标签{"__rt_imap_put"}
     否则如果：偏 = 9392

@@ -29,10 +29,14 @@ if [[ "$SHA2" != "$SHA3" ]]; then
 fi
 echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致！"
 
-echo "=== [4/4] 验证 127 字节最小静态 ELF64 构建与语法门禁自检 ==="
+echo "=== [4/4] 验证 127 字节最小静态 ELF64、四平台交叉编译与全量系统生态自检 ==="
 printf '【主程序\n主程序结束】\n' > "$TMP_DIR/minimal.gen"
 "$TMP_DIR/genesis_stage3" 编译 "$TMP_DIR/minimal.gen" -o "$TMP_DIR/minimal" --免测 --无标准库
 MIN_BYTES="$(wc -c < "$TMP_DIR/minimal")"
 "$TMP_DIR/minimal"
 echo "最小静态 ELF64 大小: ${MIN_BYTES} 字节"
-"$TMP_DIR/genesis_stage3" 体检 tests/极简语法与门禁自检.gen
+for tgt in linux-x64 windows-x64 linux-arm64 macos-arm64; do
+  "$TMP_DIR/genesis_stage3" 编译 examples/跨平台_多架构原生示例.gen --目标 "$tgt" -o "$TMP_DIR/cross_${tgt}"
+done
+"$TMP_DIR/genesis_stage3" 运行 tests/极简语法与门禁自检.gen
+"$TMP_DIR/genesis_stage3" 运行 tests/全平台与系统生态自检.gen
