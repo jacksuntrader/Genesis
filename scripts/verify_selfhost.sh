@@ -101,6 +101,7 @@ for (const p of process.argv.slice(2)) {
   const mod = new WebAssembly.Module(bytes);
   const inst = new WebAssembly.Instance(mod, { wasi_snapshot_preview1: wasi.wasiImport });
   wasi.start(inst);
+  if (inst.exports.memory.buffer.byteLength > 2 * 1024 * 1024) { console.error('Wasm memory leak:', inst.exports.memory.buffer.byteLength); process.exit(1); }
 }
 JSEOF
 fi
@@ -343,7 +344,7 @@ cp examples/智能体验证_精化类型与形式化证明.gen "$TMP_DIR/fast_de
 ./bin/创世 快检 "$TMP_DIR/fast_demo.gen" --ai > "$TMP_DIR/fc1.json"
 ./bin/创世 快检 "$TMP_DIR/fast_demo.gen" --ai > "$TMP_DIR/fc2.json"
 grep -q '"缓存命中":true' "$TMP_DIR/fc2.json"
-echo "（注释：修改一行触发缓存失效重验）" >> "$TMP_DIR/fast_demo.gen"
+echo "（注释：修改一行触发缓存失效重验 $(date +%s%N)）" >> "$TMP_DIR/fast_demo.gen"
 ./bin/创世 快检 "$TMP_DIR/fast_demo.gen" --ai > "$TMP_DIR/fc3.json"
 if grep -q '"缓存命中":true' "$TMP_DIR/fc3.json"; then
   echo "预期源码变更后快检缓存应自动失效重验！" >&2

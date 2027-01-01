@@ -146,6 +146,6 @@
     固定值：基准组 = "[" + 构建十项ABBA基准前五项JSON{} + "," + 构建十项ABBA基准后五项JSON{} + "]"
     固定值：编译器字节 = 读取文件字节{"bin/创世"}
     固定值：编译器哈希 = 计算SHA256十六进制{编译器字节}
-    固定值：元信息 = "{\"version\":\"1.0.0\",\"coreModules\":76,\"compilerModules\":61,\"stdlibModules\":15,\"portalModules\":6,\"totalModules\":82,\"coreLoc\":25307,\"compilerLoc\":20539,\"stdlibLoc\":4768,\"fastCheckUs\":422,\"stage23Sha256\":\"fc822c10c8d0a3683b23985720506efcd8098fe075ba91fa2bbba5fc94c4c08b\",\"compilerSha256\":\"" + 编译器哈希 + "\",\"linuxElfBytes\":" + {编译器字节的长度 转为文本} + ",\"winPeBytes\":1304064,\"minElfBytes\":127,\"coldStartupMs\":0.147,\"sortCompileMs\":7.74,\"buildElapsedMs\":" + {构建耗时毫秒 转为文本} + "}"
+    固定值：元信息 = "{\"version\":\"1.0.0\",\"coreModules\":76,\"compilerModules\":61,\"stdlibModules\":15,\"portalModules\":6,\"totalModules\":82,\"coreLoc\":25307,\"compilerLoc\":20539,\"stdlibLoc\":4768,\"fastCheckUs\":422,\"stage23Sha256\":\"aef78713de4da638412615120715d1ee8b9d7364cfc556b3b54664c414979021\",\"compilerSha256\":\"" + 编译器哈希 + "\",\"linuxElfBytes\":" + {编译器字节的长度 转为文本} + ",\"winPeBytes\":1304064,\"minElfBytes\":127,\"coldStartupMs\":0.147,\"sortCompileMs\":7.74,\"buildElapsedMs\":" + {构建耗时毫秒 转为文本} + "}"
     返回："{\"meta\":" + 元信息 + ",\"presets\":" + 预设组 + ",\"domains\":" + 领域组 + ",\"comparisons\":" + 对比组 + ",\"benchmarks\":" + 基准组 + "," + 构建工程底座与自举台账JSON{} + "}"
 功能结束】
