@@ -19,15 +19,15 @@ assert_zero_warnings() {
   fi
 }
 
-echo "=== [1/8] 使用种子编译器编译第一代自举编译器 (Stage-1，强制 0 QA 预警) ==="
+echo "=== [1/9] 使用种子编译器编译第一代自举编译器 (Stage-1，强制 0 QA 预警) ==="
 ./bin/创世 编译 编译器/创世主程序.gen -o "$TMP_DIR/genesis_stage1" 2>"$TMP_DIR/s1.err"
 assert_zero_warnings "$TMP_DIR/s1.err" "Stage-1"
 
-echo "=== [2/8] 使用 Stage-1 编译第二代自举编译器 (Stage-2，强制 0 QA 预警) ==="
+echo "=== [2/9] 使用 Stage-1 编译第二代自举编译器 (Stage-2，强制 0 QA 预警) ==="
 "$TMP_DIR/genesis_stage1" 编译 编译器/创世主程序.gen -o "$TMP_DIR/genesis_stage2" 2>"$TMP_DIR/s2.err"
 assert_zero_warnings "$TMP_DIR/s2.err" "Stage-2"
 
-echo "=== [3/8] 使用 Stage-2 编译第三代自举编译器 (Stage-3，强制 0 QA 预警) ==="
+echo "=== [3/9] 使用 Stage-2 编译第三代自举编译器 (Stage-3，强制 0 QA 预警) ==="
 "$TMP_DIR/genesis_stage2" 编译 编译器/创世主程序.gen -o "$TMP_DIR/genesis_stage3" 2>"$TMP_DIR/s3.err"
 assert_zero_warnings "$TMP_DIR/s3.err" "Stage-3"
 
@@ -39,9 +39,9 @@ if [[ "$H2" != "$H3" ]]; then
   echo "自举一致性校验失败：Stage-2 与 Stage-3 二进制不一致！" >&2
   exit 1
 fi
-echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 72 核心模块 0 QA 预警！"
+echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 76 核心模块 0 QA 预警！"
 
-echo "=== [4/8] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
+echo "=== [4/9] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
 ./bin/创世 编译 编译器/创世主程序.gen --目标 windows-x64 -o "$TMP_DIR/创世.exe" 2>"$TMP_DIR/win_self.err"
 assert_zero_warnings "$TMP_DIR/win_self.err" "Windows-11-SelfHost-Compiler"
 
@@ -158,7 +158,7 @@ fi
 
 ./bin/创世 编译 tests/生产环境全栈兼容自检.gen --musl -o "$TMP_DIR/prod_musl_bin"
 
-echo "=== [5/8] 验证工程与 AI 工具链：格式化/半角归一化、SHA-256 包锁、跨文件 LSP 与 AI 智能体 MCP 服务器 ==="
+echo "=== [5/9] 验证工程与 AI 工具链：格式化/半角归一化、SHA-256 包锁、跨文件 LSP 与 AI 智能体 MCP 服务器 ==="
 cat << 'GENEOF' > "$TMP_DIR/messy.gen"
 (注释:半角输入与杂乱缩进测试)
 [功能:测试排印{入参:整数} 返回类型:整数
@@ -277,7 +277,7 @@ while buf:
     buf = buf[sep + 4 + clen :]
 
 by_id = {m["id"]: m for m in msgs if "id" in m}
-assert by_id[1]["result"]["serverInfo"]["version"] == "15.0.0"
+assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.0"
 labels = {it["label"] for it in by_id[2]["result"]["items"]}
 assert "计算跨文件手续费" in labels and "gn (功能)" in labels and "获取当前调用栈" in labels
 assert by_id[4]["result"]["uri"] == sub_uri
@@ -296,16 +296,16 @@ mcp_in = ("\n".join(json.dumps(r, ensure_ascii=False) for r in mcp_reqs) + "\n")
 mcp_proc = subprocess.run([bin_path, "mcp"], input=mcp_in, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15, check=True)
 mcp_resps = {json.loads(l)["id"]: json.loads(l) for l in mcp_proc.stdout.decode("utf-8").splitlines() if l.strip()}
 tool_names = {t["name"] for t in mcp_resps[102]["result"]["tools"]}
-assert {"genesis_check", "genesis_run", "genesis_format", "genesis_fast_check", "genesis_derive", "genesis_grammar_spec"} <= tool_names
+assert {"genesis_check", "genesis_run", "genesis_format", "genesis_fast_check", "genesis_derive", "genesis_profile", "genesis_audit", "genesis_grammar_spec"} <= tool_names
 assert mcp_resps[103]["result"]["isError"] is False and "MCP_RESULT=42" in mcp_resps[103]["result"]["content"][0]["text"]
-print("【内置跨文件 LSP v15.0.0 与 AI 智能体 MCP v15.0.0 服务器全链路校验通过】")
+print("【内置跨文件 LSP v1.0.0 与 AI 智能体 MCP v1.0.0 服务器全链路校验通过】")
 PYEOF
 
 if command -v node >/dev/null 2>&1; then
   node --check editors/vscode-genesis/extension.js
 fi
 
-echo "=== [6/8] 运行既有语言门禁、生产兼容、多线程/TLS 1.3 与 v13 五大深水区回归套件（强制 0 QA 预警） ==="
+echo "=== [6/9] 运行既有语言门禁、生产兼容、多线程/TLS 1.3 与 v13 五大深水区回归套件（强制 0 QA 预警） ==="
 for TEST_FILE in \
   tests/极简语法与门禁自检.gen \
   tests/全平台与系统生态自检.gen \
@@ -319,7 +319,7 @@ done
 ./bin/创世 体检 标准库/多线程与并发同步库.gen 2>"$TMP_DIR/thr.err"
 assert_zero_warnings "$TMP_DIR/thr.err" "多线程与并发同步库.gen"
 
-echo "=== [7/8] 运行 v14.0 全生态破圈与全生产旗舰套件（中文多层栈回溯/8参FFI/10^8十进制金额/ISO时区/正则/CSV/Prometheus/Web路由/协程组） ==="
+echo "=== [7/9] 运行 v14.0 全生态破圈与全生产旗舰套件（中文多层栈回溯/8参FFI/10^8十进制金额/ISO时区/正则/CSV/Prometheus/Web路由/协程组） ==="
 ./bin/创世 体检 标准库/金融定点与时间文本库.gen 2>"$TMP_DIR/fin.err"
 assert_zero_warnings "$TMP_DIR/fin.err" "金融定点与时间文本库.gen"
 ./bin/创世 体检 标准库/微服务路由与可观测库.gen 2>"$TMP_DIR/ms.err"
@@ -353,7 +353,54 @@ fi
 ./bin/创世 派生 examples/数据结构_算法与泛型容器.gen -o "$TMP_DIR/derived_task.gen"
 grep -q "工程任务转JSON" "$TMP_DIR/derived_task.gen"
 
-echo "=== [8/8] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与真机 WASI 字节码 ==="
+echo "=== [8/9] 验证 v1.0.0 LTS 工业统治级五大深水区能力（命名空间/私有隔离、零GC托管内存/退出时、单态泛型/接口契约、ARM64契约守卫、SVG火焰图与CycloneDX审计） ==="
+./bin/创世 体检 标准库/高并发事件循环与生产韧性库.gen 2>"$TMP_DIR/v1_ev.err"
+assert_zero_warnings "$TMP_DIR/v1_ev.err" "高并发事件循环与生产韧性库.gen"
+./bin/创世 运行 tests/工业统治级v1正式版全量自检.gen 2>"$TMP_DIR/v1_suite.err"
+assert_zero_warnings "$TMP_DIR/v1_suite.err" "工业统治级v1正式版全量自检.gen"
+./bin/创世 运行 examples/工业生产_自动内存泛型接口与高并发韧性.gen 2>"$TMP_DIR/v1_gw.err"
+assert_zero_warnings "$TMP_DIR/v1_gw.err" "工业生产_自动内存泛型接口与高并发韧性.gen"
+
+# 静态门禁阻断核验：E-VIS-001 / E-NS-001 / E-MEM-002 / E-TRAIT-001
+printf '【导入模块："%s/tests/隔离命名空间子模块.gen"】\n【主程序\n    输出一行{计算内部机密盐值{1}}\n主程序结束】\n' "$ROOT_DIR" > "$TMP_DIR/v1_bad_vis.gen"
+if ./bin/创世 体检 "$TMP_DIR/v1_bad_vis.gen" --ai --免测 2>"$TMP_DIR/v1_bad_vis.out"; then exit 1; fi
+grep -q "E-VIS-001" "$TMP_DIR/v1_bad_vis.out"
+
+printf '【导入模块："%s/tests/隔离命名空间子模块.gen" 作为 密】\n【主程序\n    输出一行{密::未公开功能{1}}\n主程序结束】\n' "$ROOT_DIR" > "$TMP_DIR/v1_bad_ns.gen"
+if ./bin/创世 体检 "$TMP_DIR/v1_bad_ns.gen" --ai --免测 2>"$TMP_DIR/v1_bad_ns.out"; then exit 1; fi
+grep -q "E-NS-001" "$TMP_DIR/v1_bad_ns.out"
+
+printf '【功能：逃逸{} 返回类型：字节缓冲区\n    托管值：缓 = 创建字节缓冲区{64}\n    返回：缓\n功能结束】\n【主程序\n    固定值：甲 = 逃逸{}\n主程序结束】\n' > "$TMP_DIR/v1_bad_mem.gen"
+if ./bin/创世 体检 "$TMP_DIR/v1_bad_mem.gen" --ai --免测 2>"$TMP_DIR/v1_bad_mem.out"; then exit 1; fi
+grep -q "E-MEM-002" "$TMP_DIR/v1_bad_mem.out"
+
+printf '【接口：可刷盘\n    刷盘{码：整数} 返回类型：真假\n接口结束】\n【实现接口：可刷盘 为 磁盘器】\n【主程序\n主程序结束】\n' > "$TMP_DIR/v1_bad_trait.gen"
+if ./bin/创世 体检 "$TMP_DIR/v1_bad_trait.gen" --ai --免测 2>"$TMP_DIR/v1_bad_trait.out"; then exit 1; fi
+grep -q "E-TRAIT-001" "$TMP_DIR/v1_bad_trait.out"
+
+# 五平台泛型+接口+托管值直出及 ARM64 契约/精化守卫实测
+for TARGET in linux-x64 windows-x64 linux-arm64 macos-arm64 wasm32; do
+  ./bin/创世 编译 examples/Wasm工业v1_泛型接口与托管内存.gen --目标 "$TARGET" -o "$TMP_DIR/v1_parity_$TARGET"
+done
+if command -v qemu-aarch64 >/dev/null 2>&1; then
+  ARM_V1_OUT="$(qemu-aarch64 "$TMP_DIR/v1_parity_linux-arm64")"
+  [[ "$ARM_V1_OUT" == *"1000"* ]]
+  printf '【精化类型：端口域 = 整数 范围 80 到 65535】\n【功能：开{端：端口域} 返回类型：整数\n    返回：端\n功能结束】\n【主程序\n    可变值：非法 = 22\n    输出一行{开{非法}}\n主程序结束】\n' > "$TMP_DIR/v1_arm_ref.gen"
+  ./bin/创世 编译 "$TMP_DIR/v1_arm_ref.gen" --目标 linux-arm64 --免测 -o "$TMP_DIR/v1_arm_ref_bin"
+  set +e
+  qemu-aarch64 "$TMP_DIR/v1_arm_ref_bin" >/dev/null 2>&1
+  [[ "$?" == "111" ]] || exit 1
+  set -e
+fi
+
+# 创世 剖析 (SVG 火焰图) 与 创世 审计 (CycloneDX 1.5 SBOM + 密钥泄露阻断)
+./bin/创世 剖析 examples/工业生产_自动内存泛型接口与高并发韧性.gen -o "$TMP_DIR/v1_flame.svg" --ai > "$TMP_DIR/v1_prof.json"
+grep -q "<svg" "$TMP_DIR/v1_flame.svg"
+grep -q '"版本":"v1.0.0"' "$TMP_DIR/v1_prof.json"
+./bin/创世 审计 编译器/创世主程序.gen -o "$TMP_DIR/v1_sbom.json" --ai > "$TMP_DIR/v1_audit.json"
+grep -q '"安全结论":"PASS"' "$TMP_DIR/v1_audit.json"
+
+echo "=== [9/9] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与 5 枚真机 WASI 字节码 ==="
 for EX_FILE in \
   examples/你好世界_快速上手.gen \
   examples/数据结构_算法与泛型容器.gen \
@@ -362,7 +409,9 @@ for EX_FILE in \
   examples/并发系统_多线程与错误回溯.gen \
   examples/跨语言生态_Python与Node加速.gen \
   examples/智能体验证_精化类型与形式化证明.gen \
-  examples/Wasm形式化验证_缩减与气闸证明.gen; do
+  examples/Wasm形式化验证_缩减与气闸证明.gen \
+  examples/Wasm工业v1_泛型接口与托管内存.gen \
+  examples/工业生产_自动内存泛型接口与高并发韧性.gen; do
   ./bin/创世 运行 "$EX_FILE" 2>"$TMP_DIR/ex_chk.err"
   assert_zero_warnings "$TMP_DIR/ex_chk.err" "$EX_FILE"
 done
@@ -377,4 +426,4 @@ test -s docs/assets/genesis_hero_banner.jpg
 test -s docs/assets/ecosystem_architecture_v14.png
 test -s docs/assets/bench_mainstream_languages.png
 
-echo "【创世 v15.0 全部 8 大阶段、全仓 78 模块 0 QA 预警、五平台+Wasm原生直出、0.42ms增量快检、精化类型与形式化证明 100% 验证通过】"
+echo "【创世 v1.0.0 LTS 工业统治级正式版全部 9 大阶段、全仓 82 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"
