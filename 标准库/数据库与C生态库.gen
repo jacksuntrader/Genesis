@@ -29,6 +29,9 @@
 【功能：加载SQLite驱动{} 返回类型： SQLite驱动
     可变值：库 = 尝试加载多候选动态库{"libsqlite3.so.0", "libsqlite3.so"}
     如果：库 = 0
+        修改：库 = 加载动态库{"sqlite3.dll"}
+    如果结束
+    如果：库 = 0
         返回：新建 SQLite驱动{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
     如果结束
     返回：新建 SQLite驱动{库, 查找动态符号{库, "sqlite3_open"}, 查找动态符号{库, "sqlite3_close"}, 查找动态符号{库, "sqlite3_exec"}, 查找动态符号{库, "sqlite3_prepare_v2"}, 查找动态符号{库, "sqlite3_step"}, 查找动态符号{库, "sqlite3_column_int64"}, 查找动态符号{库, "sqlite3_column_double"}, 查找动态符号{库, "sqlite3_column_text"}, 查找动态符号{库, "sqlite3_finalize"}, 查找动态符号{库, "sqlite3_errmsg"}}

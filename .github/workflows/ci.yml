@@ -10,25 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure runtime C libraries (SQLite3, OpenSSL 3, libcurl)
+      - name: Ensure runtime C libraries & binary audit tools (SQLite3, OpenSSL 3, libcurl, libpq5, binutils)
         run: |
-          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! command -v openssl >/dev/null 2>&1; then
-            sudo apt-get update && sudo apt-get install -y libsqlite3-0 libcurl4 openssl
+          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! ldconfig -p | grep -q 'libpq\.so\.5' || ! command -v objdump >/dev/null 2>&1 || ! command -v openssl >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y libsqlite3-0 libcurl4 openssl libpq5 binutils
           fi
-      - name: Apply release patch (if staged) and run 6-stage self-host & e2e verification
+      - name: Run 7-stage self-hosting, 0-QA-warning, Windows PE32+ audit & full-stack e2e verification
         run: |
-          if [ -f _deploy_v12_patch.txt ]; then
-            git config user.name "jacksuntrader"
-            git config user.email "138615056+jacksuntrader@users.noreply.github.com"
-            git apply --binary --index _deploy_v12_patch.txt
-            git rm -f _deploy_v12_patch.txt
-            chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh scripts/run_benchmarks.sh
-            /usr/bin/bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"
-            rm -rf .tmp_selfhost_verify
-            git add -A
-            git commit -m "feat(v12.0): 全平台嵌套结构与动态容器+macOS内嵌签名、双模态多线程池与futex原子锁、OpenSSL 3 TLS 1.3/HTTPS标准库、内置LSP语言服务与VS Code插件"
-            git push origin HEAD:main
-          else
-            chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh
-            /usr/bin/bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"
-          fi
+          chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh scripts/run_benchmarks.sh
+          /usr/bin/bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"

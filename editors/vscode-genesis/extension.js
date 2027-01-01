@@ -1,4 +1,4 @@
-// 创世 (Genesis) v12.0 — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP 客户端扩展
+// 创世 (Genesis) v13.0 — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP 客户端扩展（支持 Linux/macOS/Windows 11 原生创世.exe）
 const vscode = require('vscode');
 const cp = require('child_process');
 const path = require('path');
@@ -46,7 +46,7 @@ class GenesisStdioLspClient {
         );
         const item = new vscode.Diagnostic(r, d.message, vscode.DiagnosticSeverity.Error);
         item.code = d.code;
-        item.source = d.source || '创世编译器 v12.0';
+        item.source = d.source || '创世编译器 v13.0';
         return item;
       });
       this.diagCollection.set(uri, diags);
@@ -81,13 +81,21 @@ class GenesisStdioLspClient {
 }
 
 function resolveCompilerBinary() {
+  const isWin = process.platform === 'win32';
+  const defaultCmd = isWin ? '创世.exe' : '创世';
   const cfg = vscode.workspace.getConfiguration('genesis').get('compilerPath', '创世');
   if (vscode.workspace.workspaceFolders && vscode.workspace.workspaceFolders.length > 0) {
     const root = vscode.workspace.workspaceFolders[0].uri.fsPath;
-    const localBin = path.join(root, 'bin', '创世');
-    if (cfg === '创世' && fs.existsSync(localBin)) return localBin;
+    const candidates = isWin
+      ? [path.join(root, 'bin', '创世.exe'), path.join(root, 'bin', 'genesis.exe')]
+      : [path.join(root, 'bin', '创世'), path.join(root, 'bin', 'genesis')];
+    if (cfg === '创世' || cfg === '创世.exe') {
+      for (const c of candidates) {
+        if (fs.existsSync(c)) return c;
+      }
+    }
   }
-  return cfg;
+  return cfg === '创世' ? defaultCmd : cfg;
 }
 
 let client = null;
@@ -154,6 +162,37 @@ async function activate(context) {
         if (!res || !res.uri) return null;
         const r = new vscode.Range(res.range.start.line, res.range.start.character, res.range.end.line, res.range.end.character);
         return new vscode.Location(vscode.Uri.parse(res.uri), r);
+      }
+    }),
+    vscode.languages.registerRenameProvider('genesis', {
+      async provideRenameEdits(doc, pos, newName) {
+        const res = await client.request('textDocument/rename', {
+          textDocument: { uri: doc.uri.toString() },
+          position: { line: pos.line, character: pos.character },
+          newName
+        });
+        if (!res || !res.changes) return null;
+        const wsEdit = new vscode.WorkspaceEdit();
+        for (const [u, edits] of Object.entries(res.changes)) {
+          const targetUri = vscode.Uri.parse(u);
+          for (const e of edits) {
+            const r = new vscode.Range(e.range.start.line, e.range.start.character, e.range.end.line, e.range.end.character);
+            wsEdit.replace(targetUri, r, e.newText);
+          }
+        }
+        return wsEdit;
+      }
+    }),
+    vscode.languages.registerDocumentFormattingEditProvider('genesis', {
+      async provideDocumentFormattingEdits(doc) {
+        const res = await client.request('textDocument/formatting', {
+          textDocument: { uri: doc.uri.toString() }
+        });
+        if (!Array.isArray(res)) return [];
+        return res.map((e) => new vscode.TextEdit(
+          new vscode.Range(e.range.start.line, e.range.start.character, e.range.end.line, e.range.end.character),
+          e.newText
+        ));
       }
     }),
     vscode.commands.registerCommand('genesis.runCurrentFile', () => {

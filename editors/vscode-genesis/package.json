@@ -1,8 +1,8 @@
 {
   "name": "vscode-genesis",
   "displayName": "创世 (Genesis) 中文系统编程语言",
-  "description": "创世 (Genesis) v12.0 官方 VS Code / Cursor 语言扩展：语法高亮、中文指令代码片段与内置原生 LSP 实时诊断/智能补全/悬停签名/定义跳转",
-  "version": "12.0.0",
+  "description": "创世 (Genesis) v13.0 官方 VS Code / Cursor 语言扩展：自动兼容 Linux 创世 与 Windows 创世.exe，支持语法高亮、代码片段及跨模块 LSP 实时诊断/补全/悬停签名/跨文件 F12 定义跳转/F2 重命名/Shift+Alt+F 格式化",
+  "version": "13.0.0",
   "publisher": "genesis-lang",
   "engines": {
     "vscode": "^1.75.0"
@@ -58,7 +58,7 @@
         "genesis.compilerPath": {
           "type": "string",
           "default": "创世",
-          "description": "创世自举编译器可执行文件路径（如 /usr/local/bin/创世 或工作区 ./bin/创世）"
+          "description": "创世自举编译器可执行文件路径（留空或默认时自动探测工作区 ./bin/创世 或 Windows .\\bin\\创世.exe）"
         }
       }
     }
