@@ -1,0 +1,256 @@
+（注释：创世自举编译器 v14.0 — 模块12B：Python 3 ctypes 类型化原生包与 Node.js N-API / TypeScript 原生扩展一键生成器）
+
+【导入模块："全局状态与诊断.gen"】
+【导入模块："路径与字符工具.gen"】
+【导入模块："符号表与首遍扫描.gen"】
+【导入模块："共享库后端.gen"】
+
+【功能：剥离共享库扩展名{库路径: 文本} 返回类型： 文本
+    固定值：长 = 库路径的长度
+    可变值：无缀 = 库路径
+    如果：长 > 6 且 截取文本{库路径, 长 - 6, 6} = ".dylib"
+        修改：无缀 = 截取文本{库路径, 0, 长 - 6}
+    否则如果：长 > 4 且 截取文本{库路径, 长 - 4, 4} = ".dll"
+        修改：无缀 = 截取文本{库路径, 0, 长 - 4}
+    否则如果：长 > 3 且 截取文本{库路径, 长 - 3, 3} = ".so"
+        修改：无缀 = 截取文本{库路径, 0, 长 - 3}
+    如果结束
+    固定值：短 = 提取短文件名{无缀}
+    如果：短的长度 > 3 且 匹配前缀文本{短, 0, "lib"}
+        固定值：真短 = 截取文本{短, 3, 短的长度 - 3}
+        固定值：目 = 取目录路径{无缀}
+        如果：目 = "." 且 非 匹配前缀文本{无缀, 0, "./"} 且 非 匹配前缀文本{无缀, 0, ".\\"}
+            返回：真短
+        如果结束
+        返回：拼接路径{目, 真短}
+    如果结束
+    返回：无缀
+功能结束】
+
+【功能：映射创世类型至PythonCtypes{类型码: 整数} 返回类型： 文本
+    如果：类型码 = 类型_小数
+        返回："ctypes.c_double"
+    否则如果：类型码 = 类型_文本
+        返回："ctypes.c_char_p"
+    否则如果：类型码 = 类型_无
+        返回:"None"
+    如果结束
+    返回："ctypes.c_int64"
+功能结束】
+
+【功能：映射创世类型至Python标注{类型码: 整数} 返回类型： 文本
+    如果：类型码 = 类型_小数
+        返回："float"
+    否则如果：类型码 = 类型_布尔
+        返回："bool"
+    否则如果：类型码 = 类型_文本
+        返回："str"
+    否则如果：类型码 = 类型_无
+        返回："None"
+    如果结束
+    返回："int"
+功能结束】
+
+【功能：构造单个Python函数包装{功序: 整数, 导出序: 整数} 返回类型： 文本
+    固定值：名 = 全局_功能名表的第 功序 项
+    固定值：参起 = 全局_功能参起点的第 功序 项
+    固定值：参个 = 全局_功能参个数的第 功序 项
+    固定值：返类 = 全局_功能返类型的第 功序 项
+    固定值：句名 = "_fn_" + 导出序 转为文本
+    可变值：参列 = ""
+    可变值：签列 = ""
+    可变值：调列 = ""
+    循环：序 从 1 到 参个
+        固定值：参名 = "_p" + 序 转为文本
+        固定值：参类 = 全局_参数类总表的第 {参起 + 序 - 1} 项
+        如果：序 > 1
+            修改：参列 = 参列 + ", "
+            修改：签列 = 签列 + ", "
+            修改：调列 = 调列 + ", "
+        如果结束
+        修改：参列 = 参列 + 映射创世类型至PythonCtypes{参类}
+        修改：签列 = 签列 + 参名 + ": " + 映射创世类型至Python标注{参类}
+        如果：参类 = 类型_文本
+            修改：调列 = 调列 + "(" + 参名 + ".encode('utf-8') if isinstance(" + 参名 + ", str) else " + 参名 + ")"
+        否则如果：参类 = 类型_布尔
+            修改：调列 = 调列 + "(1 if " + 参名 + " else 0)"
+        否则：
+            修改：调列 = 调列 + 参名
+        如果结束
+    循环结束
+    可变值：段 = 句名 + " = getattr(_LIB, \"" + 转义JSON文本{名} + "\")\n"
+    修改：段 = 段 + 句名 + ".argtypes = [" + 参列 + "]\n"
+    修改：段 = 段 + 句名 + ".restype = " + 映射创世类型至PythonCtypes{返类} + "\n\n"
+    修改：段 = 段 + "def " + 名 + "(" + 签列 + ") -> " + 映射创世类型至Python标注{返类} + ":\n"
+    如果：返类 = 类型_无
+        修改：段 = 段 + "    " + 句名 + "(" + 调列 + ")\n    return None\n"
+    否则如果：返类 = 类型_布尔
+        修改：段 = 段 + "    return bool(" + 句名 + "(" + 调列 + "))\n"
+    否则如果：返类 = 类型_文本
+        修改：段 = 段 + "    _r = " + 句名 + "(" + 调列 + ")\n    return _r.decode('utf-8', 'replace') if _r else ''\n"
+    否则如果：返类 = 类型_小数
+        修改：段 = 段 + "    return float(" + 句名 + "(" + 调列 + "))\n"
+    否则：
+        修改：段 = 段 + "    return int(" + 句名 + "(" + 调列 + "))\n"
+    如果结束
+    修改：段 = 段 + "FUNCS[\"" + 转义JSON文本{名} + "\"] = " + 名 + "\n\n"
+    返回：段
+功能结束】
+
+【功能：生成Python原生扩展包装模块{共享库路径: 文本} 返回类型： 文本
+    固定值：基路径 = 剥离共享库扩展名{共享库路径}
+    固定值：库短名 = 提取短文件名{共享库路径}
+    固定值：目标Py = 基路径 + ".py"
+    可变值：码 = "# -*- coding: utf-8 -*-\n"
+    修改：码 = 码 + "\"\"\"自动生成：创世(Genesis) v14.0 Python 3 零胶水原生机器码加速包\"\"\"\n"
+    修改：码 = 码 + "import ctypes\nimport os\n\n"
+    修改：码 = 码 + "_DIR = os.path.dirname(os.path.abspath(__file__))\n"
+    修改：码 = 码 + "_LIB = ctypes.CDLL(os.path.join(_DIR, \"" + 转义JSON文本{库短名} + "\"))\n"
+    修改：码 = 码 + "FUNCS = {}\n\n"
+    可变值：导序 = 0
+    循环：功序 从 1 到 全局_功能数
+        如果：是可导出用户功能{功序}
+            修改：导序 增加 1
+            修改：码 = 码 + 构造单个Python函数包装{功序, 导序}
+        如果结束
+    循环结束
+    修改：码 = 码 + "def call(fn_name: str, *args):\n    return FUNCS[fn_name](*args)\n"
+    写入文件{目标Py, 码}
+    返回：目标Py
+功能结束】
+
+【功能：映射创世类型至TS类型{类型码: 整数} 返回类型： 文本
+    如果：类型码 = 类型_小数 或 类型码 = 类型_整数
+        返回："number"
+    否则如果：类型码 = 类型_布尔
+        返回："boolean"
+    否则如果：类型码 = 类型_文本
+        返回："string"
+    如果结束
+    返回："void"
+功能结束】
+
+【功能：构造单个NAPI参数提取语句{序: 整数, 参类: 整数} 返回类型： 文本
+    固定值：下 = {序 - 1} 转为文本
+    固定值：变 = "a" + 序 转为文本
+    如果：参类 = 类型_小数
+        返回："    double " + 变 + " = 0.0; napi_get_value_double(env, argv[" + 下 + "], &" + 变 + ");\n"
+    否则如果：参类 = 类型_布尔
+        返回："    bool _b" + 下 + " = false; napi_get_value_bool(env, argv[" + 下 + "], &_b" + 下 + "); int64_t " + 变 + " = _b" + 下 + " ? 1 : 0;\n"
+    否则如果：参类 = 类型_文本
+        返回："    char _s" + 下 + "[4096]; size_t _l" + 下 + " = 0; napi_get_value_string_utf8(env, argv[" + 下 + "], _s" + 下 + ", sizeof(_s" + 下 + "), &_l" + 下 + "); const char* " + 变 + " = _s" + 下 + ";\n"
+    如果结束
+    返回："    int64_t " + 变 + " = 0; napi_get_value_int64(env, argv[" + 下 + "], &" + 变 + ");\n"
+功能结束】
+
+【功能：构造单个NAPI包装函数C代码{功序: 整数, 导出序: 整数} 返回类型： 文本
+    固定值：名 = 全局_功能名表的第 功序 项
+    固定值：参起 = 全局_功能参起点的第 功序 项
+    固定值：参个 = 全局_功能参个数的第 功序 项
+    固定值：返类 = 全局_功能返类型的第 功序 项
+    固定值：返C = 映射创世类型至C类型{返类}
+    可变值：原参 = ""
+    可变值：实参 = ""
+    可变值：提参 = ""
+    如果：参个 = 0
+        修改：原参 = "void"
+    否则：
+        循环：序 从 1 到 参个
+            固定值：参类 = 全局_参数类总表的第 {参起 + 序 - 1} 项
+            如果：序 > 1
+                修改：原参 = 原参 + ", "
+                修改：实参 = 实参 + ", "
+            如果结束
+            修改：原参 = 原参 + 映射创世类型至C类型{参类}
+            修改：实参 = 实参 + "a" + 序 转为文本
+            修改：提参 = 提参 + 构造单个NAPI参数提取语句{序, 参类}
+        循环结束
+    如果结束
+    固定值：编文 = 导出序 转为文本
+    可变值：文 = "typedef " + 返C + " (*__gen_fn_t_" + 编文 + ")(" + 原参 + ");\n"
+    修改：文 = 文 + "static napi_value __gen_wrap_" + 编文 + "(napi_env env, napi_callback_info info) {\n"
+    修改：文 = 文 + "    size_t argc = " + 参个 转为文本 + "; napi_value argv[8];\n"
+    修改：文 = 文 + "    if (argc > 0) napi_get_cb_info(env, info, &argc, argv, NULL, NULL);\n"
+    修改：文 = 文 + 提参
+    修改：文 = 文 + "    __gen_fn_t_" + 编文 + " fn = (__gen_fn_t_" + 编文 + ")__gen_sym(\"" + 转义JSON文本{名} + "\");\n"
+    修改：文 = 文 + "    napi_value out = NULL;\n"
+    如果：返类 = 类型_无
+        修改：文 = 文 + "    if (fn) fn(" + 实参 + ");\n    napi_get_undefined(env, &out);\n"
+    否则如果：返类 = 类型_小数
+        修改：文 = 文 + "    double r = fn ? fn(" + 实参 + ") : 0.0;\n    napi_create_double(env, r, &out);\n"
+    否则如果：返类 = 类型_布尔
+        修改：文 = 文 + "    int64_t r = fn ? fn(" + 实参 + ") : 0;\n    napi_get_boolean(env, r != 0, &out);\n"
+    否则如果：返类 = 类型_文本
+        修改：文 = 文 + "    const char* r = fn ? fn(" + 实参 + ") : \"\";\n    napi_create_string_utf8(env, r ? r : \"\", NAPI_AUTO_LENGTH, &out);\n"
+    否则：
+        修改：文 = 文 + "    int64_t r = fn ? fn(" + 实参 + ") : 0;\n    napi_create_int64(env, r, &out);\n"
+    如果结束
+    修改：文 = 文 + "    return out;\n}\n\n"
+    返回：文
+功能结束】
+
+【功能：构造NAPI头部加载器C代码{库短名: 文本} 返回类型： 文本
+    可变值：头 = "#define _GNU_SOURCE\n#include <node_api.h>\n#include <stdint.h>\n#include <stdbool.h>\n#include <string.h>\n"
+    修改：头 = 头 + "#ifdef _WIN32\n#include <windows.h>\nstatic HMODULE _glib = NULL;\n"
+    修改：头 = 头 + "static void* __gen_sym(const char* s) {\n    if (!_glib) _glib = LoadLibraryA(\"" + 转义JSON文本{库短名} + "\");\n"
+    修改：头 = 头 + "    return _glib ? (void*)GetProcAddress(_glib, s) : NULL;\n}\n#else\n#include <dlfcn.h>\nstatic void* _glib = NULL;\n"
+    修改：头 = 头 + "static void* __gen_sym(const char* s) {\n    if (!_glib) {\n        Dl_info di; char buf[4096];\n"
+    修改：头 = 头 + "        if (dladdr((void*)__gen_sym, &di) && di.dli_fname) {\n"
+    修改：头 = 头 + "            const char* sl = strrchr(di.dli_fname, '/');\n"
+    修改：头 = 头 + "            if (sl) { size_t n = (size_t)(sl - di.dli_fname + 1); memcpy(buf, di.dli_fname, n); strcpy(buf + n, \"" + 转义JSON文本{库短名} + "\"); _glib = dlopen(buf, RTLD_NOW); }\n"
+    修改：头 = 头 + "        }\n        if (!_glib) _glib = dlopen(\"./" + 转义JSON文本{库短名} + "\", RTLD_NOW);\n    }\n"
+    修改：头 = 头 + "    return _glib ? dlsym(_glib, s) : NULL;\n}\n#endif\n\n"
+    返回：头
+功能结束】
+
+【功能：生成Node声明与ESM引导文件{基路径: 文本, 短基名: 文本}
+    可变值：声明 = "/* 自动生成：创世(Genesis) v14.0 TypeScript / Node.js 类型声明 */\n"
+    循环：功序 从 1 到 全局_功能数
+        如果：是可导出用户功能{功序}
+            固定值：名 = 全局_功能名表的第 功序 项
+            固定值：参起 = 全局_功能参起点的第 功序 项
+            固定值：参个 = 全局_功能参个数的第 功序 项
+            可变值：参文 = ""
+            循环：序 从 1 到 参个
+                如果：序 > 1
+                    修改：参文 = 参文 + ", "
+                如果结束
+                修改：参文 = 参文 + "p" + 序 转为文本 + ": " + 映射创世类型至TS类型{全局_参数类总表的第 {参起 + 序 - 1} 项}
+            循环结束
+            修改：声明 = 声明 + "export function " + 名 + "(" + 参文 + "): " + 映射创世类型至TS类型{全局_功能返类型的第 功序 项} + ";\n"
+        如果结束
+    循环结束
+    写入文件{基路径 + ".d.ts", 声明}
+    可变值：引导 = "import { createRequire } from 'node:module';\nimport { existsSync } from 'node:fs';\nimport { dirname, join } from 'node:path';\nimport { fileURLToPath } from 'node:url';\n"
+    修改：引导 = 引导 + "const _dir = dirname(fileURLToPath(import.meta.url));\nconst _req = createRequire(import.meta.url);\n"
+    修改：引导 = 引导 + "const _cand = join(_dir, '" + 转义JSON文本{短基名} + ".node');\n"
+    修改：引导 = 引导 + "const addon = existsSync(_cand) ? _req(_cand) : _req(join(_dir, 'build', 'Release', '" + 转义JSON文本{短基名} + ".node'));\n"
+    修改：引导 = 引导 + "export default addon;\nexport const call = (fn, ...args) => addon[fn](...args);\n"
+    写入文件{基路径 + ".mjs", 引导}
+功能结束】
+
+【功能：生成Node原生扩展包装模块{共享库路径: 文本} 返回类型： 文本
+    固定值：基路径 = 剥离共享库扩展名{共享库路径}
+    固定值：短基名 = 提取短文件名{基路径}
+    固定值：库短名 = 提取短文件名{共享库路径}
+    固定值：目录 = 取目录路径{共享库路径}
+    固定值：C路径 = 基路径 + "_napi.c"
+    可变值：C码 = 构造NAPI头部加载器C代码{库短名}
+    可变值：注码 = "NAPI_MODULE_INIT() {\n    napi_value fn;\n"
+    可变值：导序 = 0
+    循环：功序 从 1 到 全局_功能数
+        如果：是可导出用户功能{功序}
+            修改：导序 增加 1
+            固定值：名 = 全局_功能名表的第 功序 项
+            修改：C码 = C码 + 构造单个NAPI包装函数C代码{功序, 导序}
+            修改：注码 = 注码 + "    napi_create_function(env, \"" + 转义JSON文本{名} + "\", NAPI_AUTO_LENGTH, __gen_wrap_" + 导序 转为文本 + ", NULL, &fn);\n"
+            修改：注码 = 注码 + "    napi_set_named_property(env, exports, \"" + 转义JSON文本{名} + "\", fn);\n"
+        如果结束
+    循环结束
+    修改：C码 = C码 + 注码 + "    return exports;\n}\n"
+    写入文件{C路径, C码}
+    固定值：Gyp = "{\n  \"targets\": [{\n    \"target_name\": \"" + 转义JSON文本{短基名} + "\",\n    \"sources\": [ \"" + 转义JSON文本{短基名} + "_napi.c\" ]\n  }]\n}\n"
+    写入文件{拼接路径{目录, "binding.gyp"}, Gyp}
+    生成Node声明与ESM引导文件{基路径, 短基名}
+    返回：C路径
+功能结束】

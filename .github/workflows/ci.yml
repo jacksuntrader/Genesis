@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure runtime C libraries & binary audit tools (SQLite3, OpenSSL 3, libcurl, libpq5, binutils)
+      - name: Ensure runtime C libraries, QEMU ARM64 & binary audit tools (SQLite3, OpenSSL 3, libcurl, libpq5, binutils, qemu-user)
         run: |
-          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! ldconfig -p | grep -q 'libpq\.so\.5' || ! command -v objdump >/dev/null 2>&1 || ! command -v openssl >/dev/null 2>&1; then
-            sudo apt-get update && sudo apt-get install -y libsqlite3-0 libcurl4 openssl libpq5 binutils
+          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! ldconfig -p | grep -q 'libpq\.so\.5' || ! command -v objdump >/dev/null 2>&1 || ! command -v qemu-aarch64 >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y libsqlite3-0 libcurl4 openssl libpq5 binutils qemu-user
           fi
-      - name: Run 7-stage self-hosting, 0-QA-warning, Windows PE32+ audit & full-stack e2e verification
+      - name: Run 8-stage self-hosting, 0-QA-warning, 5-target (x64/Win11/ARM64/macOS/Wasm32), Python/Node & MCP verification
         run: |
-          chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh scripts/run_benchmarks.sh
-          /usr/bin/bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"
+          chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh scripts/run_benchmarks.sh scripts/install.sh
+          bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"
