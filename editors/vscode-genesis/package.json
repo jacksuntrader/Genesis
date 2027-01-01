@@ -1,8 +1,8 @@
 {
   "name": "vscode-genesis",
   "displayName": "创世 (Genesis) 中文系统编程语言",
-  "description": "创世 (Genesis) v14.0 官方 VS Code / Cursor 语言扩展：支持 Linux/Windows/macOS/Wasm，内置 28+ 拼音首字母极速展开、半角宽容排版、AI MCP 服务与跨文件 LSP（诊断/补全/悬停/F12跳转/F2重命名/格式化）",
-  "version": "14.0.0",
+  "description": "创世 (Genesis) v15.0 官方 VS Code / Cursor 语言扩展：支持 Linux/Windows/macOS/Wasm，内置 28+ 拼音首字母极速展开、半角宽容排版、AI MCP 服务与跨文件 LSP（诊断/补全/悬停/F12跳转/F2重命名/格式化）",
+  "version": "15.0.0",
   "publisher": "genesis-lang",
   "engines": {
     "vscode": "^1.75.0"

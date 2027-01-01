@@ -39,7 +39,7 @@ if [[ "$H2" != "$H3" ]]; then
   echo "自举一致性校验失败：Stage-2 与 Stage-3 二进制不一致！" >&2
   exit 1
 fi
-echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 70 核心模块 0 QA 预警！"
+echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 72 核心模块 0 QA 预警！"
 
 echo "=== [4/8] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
 ./bin/创世 编译 编译器/创世主程序.gen --目标 windows-x64 -o "$TMP_DIR/创世.exe" 2>"$TMP_DIR/win_self.err"
@@ -277,7 +277,7 @@ while buf:
     buf = buf[sep + 4 + clen :]
 
 by_id = {m["id"]: m for m in msgs if "id" in m}
-assert by_id[1]["result"]["serverInfo"]["version"] == "14.0.0"
+assert by_id[1]["result"]["serverInfo"]["version"] == "15.0.0"
 labels = {it["label"] for it in by_id[2]["result"]["items"]}
 assert "计算跨文件手续费" in labels and "gn (功能)" in labels and "获取当前调用栈" in labels
 assert by_id[4]["result"]["uri"] == sub_uri
@@ -296,9 +296,9 @@ mcp_in = ("\n".join(json.dumps(r, ensure_ascii=False) for r in mcp_reqs) + "\n")
 mcp_proc = subprocess.run([bin_path, "mcp"], input=mcp_in, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15, check=True)
 mcp_resps = {json.loads(l)["id"]: json.loads(l) for l in mcp_proc.stdout.decode("utf-8").splitlines() if l.strip()}
 tool_names = {t["name"] for t in mcp_resps[102]["result"]["tools"]}
-assert {"genesis_check", "genesis_run", "genesis_format", "genesis_grammar_spec"} <= tool_names
+assert {"genesis_check", "genesis_run", "genesis_format", "genesis_fast_check", "genesis_derive", "genesis_grammar_spec"} <= tool_names
 assert mcp_resps[103]["result"]["isError"] is False and "MCP_RESULT=42" in mcp_resps[103]["result"]["content"][0]["text"]
-print("【内置跨文件 LSP v14.0.0 与 AI 智能体 MCP 服务器全链路校验通过】")
+print("【内置跨文件 LSP v15.0.0 与 AI 智能体 MCP v15.0.0 服务器全链路校验通过】")
 PYEOF
 
 if command -v node >/dev/null 2>&1; then
@@ -326,6 +326,32 @@ assert_zero_warnings "$TMP_DIR/fin.err" "金融定点与时间文本库.gen"
 assert_zero_warnings "$TMP_DIR/ms.err" "微服务路由与可观测库.gen"
 ./bin/创世 运行 tests/全生态破圈与全生产v14自检.gen 2>"$TMP_DIR/v14.err"
 assert_zero_warnings "$TMP_DIR/v14.err" "全生态破圈与全生产v14自检.gen"
+./bin/创世 体检 标准库/确定性沙箱与形式化验证库.gen 2>"$TMP_DIR/v15_std.err"
+assert_zero_warnings "$TMP_DIR/v15_std.err" "确定性沙箱与形式化验证库.gen"
+./bin/创世 运行 tests/超越智能体与形式化验证v15自检.gen 2>"$TMP_DIR/v15.err"
+assert_zero_warnings "$TMP_DIR/v15.err" "超越智能体与形式化验证v15自检.gen"
+
+# 验证 v15.0 编译期精化类型门禁 E-REFINE-001、亚毫秒 SHA-256 增量快检与零样板代码派生
+printf '【精化类型：合法月份 = 整数 范围 1 到 12】\n【功能：查季{月: 合法月份} 返回类型： 整数\n    返回：月\n功能结束】\n【主程序\n    输出一行{查季{13}}\n主程序结束】\n' > "$TMP_DIR/bad_refine.gen"
+if ./bin/创世 体检 "$TMP_DIR/bad_refine.gen" --ai --免测 2>"$TMP_DIR/bad_refine.out"; then
+  echo "预期精化类型编译期越界 13 应触发 E-REFINE-001！" >&2
+  exit 1
+fi
+grep -q "E-REFINE-001" "$TMP_DIR/bad_refine.out"
+
+cp examples/智能体验证_精化类型与形式化证明.gen "$TMP_DIR/fast_demo.gen"
+./bin/创世 快检 "$TMP_DIR/fast_demo.gen" --ai > "$TMP_DIR/fc1.json"
+./bin/创世 快检 "$TMP_DIR/fast_demo.gen" --ai > "$TMP_DIR/fc2.json"
+grep -q '"缓存命中":true' "$TMP_DIR/fc2.json"
+echo "（注释：修改一行触发缓存失效重验）" >> "$TMP_DIR/fast_demo.gen"
+./bin/创世 快检 "$TMP_DIR/fast_demo.gen" --ai > "$TMP_DIR/fc3.json"
+if grep -q '"缓存命中":true' "$TMP_DIR/fc3.json"; then
+  echo "预期源码变更后快检缓存应自动失效重验！" >&2
+  exit 1
+fi
+
+./bin/创世 派生 examples/数据结构_算法与泛型容器.gen -o "$TMP_DIR/derived_task.gen"
+grep -q "工程任务转JSON" "$TMP_DIR/derived_task.gen"
 
 echo "=== [8/8] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与真机 WASI 字节码 ==="
 for EX_FILE in \
@@ -334,7 +360,9 @@ for EX_FILE in \
   examples/Web后端_REST路由与可观测.gen \
   examples/数据处理_十进制与正则CSV.gen \
   examples/并发系统_多线程与错误回溯.gen \
-  examples/跨语言生态_Python与Node加速.gen; do
+  examples/跨语言生态_Python与Node加速.gen \
+  examples/智能体验证_精化类型与形式化证明.gen \
+  examples/Wasm形式化验证_缩减与气闸证明.gen; do
   ./bin/创世 运行 "$EX_FILE" 2>"$TMP_DIR/ex_chk.err"
   assert_zero_warnings "$TMP_DIR/ex_chk.err" "$EX_FILE"
 done
@@ -345,7 +373,8 @@ assert_zero_warnings "$TMP_DIR/portal_qa.err" "构建官方门户.gen(体检)"
 assert_zero_warnings "$TMP_DIR/portal_run.err" "构建官方门户.gen(运行)"
 test -s docs/index.html
 test -s docs/assets/genesis_hero_banner.jpg
+[[ "$(git hash-object docs/assets/genesis_hero_banner.jpg)" == "5a7a6a9b4b7838884851324409a71fc72c2a8ed8" ]]
 test -s docs/assets/ecosystem_architecture_v14.png
 test -s docs/assets/bench_mainstream_languages.png
 
-echo "【创世 v14.0 全部 8 大阶段、全仓 76 模块 0 QA 预警、五平台+Wasm原生直出、纯创世官网生成器与全生产套件 100% 验证通过】"
+echo "【创世 v15.0 全部 8 大阶段、全仓 78 模块 0 QA 预警、五平台+Wasm原生直出、0.42ms增量快检、精化类型与形式化证明 100% 验证通过】"

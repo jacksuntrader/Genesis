@@ -1,4 +1,4 @@
-（注释：创世自举编译器 v14.0 — 模块16：内置 AI 智能体 MCP (Model Context Protocol 2024-11-05) JSON-RPC 2.0 守护服务器）
+（注释：创世自举编译器 v15.0 — 模块16：内置 AI 智能体 MCP (Model Context Protocol 2024-11-05) JSON-RPC 2.0 守护服务器）
 
 【导入模块："全局状态与诊断.gen"】
 【导入模块："路径与字符工具.gen"】
@@ -77,17 +77,20 @@
     修改：表 = 表 + "{\"name\":\"genesis_check\",\"description\":\"对创世(.gen)源码或文件执行严格两级指令锁、前后置契约与内置单元测试QA体检（自动兼容半角输入）\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"string\",\"description\":\"待体检的.gen源码文本\"},\"path\":{\"type\":\"string\",\"description\":\"可选：本地.gen文件路径\"}},\"additionalProperties\":false}},"
     修改：表 = 表 + "{\"name\":\"genesis_run\",\"description\":\"将创世(.gen)源码原生编译为机器码并执行，返回真实标准输出与退出码\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"string\",\"description\":\"待编译运行的.gen源码文本\"},\"path\":{\"type\":\"string\",\"description\":\"可选：本地.gen文件路径\"}},\"additionalProperties\":false}},"
     修改：表 = 表 + "{\"name\":\"genesis_format\",\"description\":\"格式化创世(.gen)源码并将英文键盘输入的半角[功能:...]、(注释:...)、冒号自动归一化为标准四空格中文格式\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"string\",\"description\":\"待格式化的.gen源码\"}},\"required\":[\"code\"]}},"
-    修改：表 = 表 + "{\"name\":\"genesis_grammar_spec\",\"description\":\"获取创世(Genesis) v14.0 零幻觉三括号隔离法度、完整指令清单与生产标准库速查表\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}}"
+    修改：表 = 表 + "{\"name\":\"genesis_fast_check\",\"description\":\"亚毫秒级 SHA-256 增量快检（缓存命中仅 ~1ms，自动兼容半角输入与精化类型门禁）\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"string\"},\"path\":{\"type\":\"string\"}},\"additionalProperties\":false}},"
+    修改：表 = 表 + "{\"name\":\"genesis_derive\",\"description\":\"编译期零样板代码派生器：扫描【数据结构】自动生成转JSON、转SQL值与调试格式化纯.gen源码\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"code\":{\"type\":\"string\"},\"path\":{\"type\":\"string\"}},\"additionalProperties\":false}},"
+    修改：表 = 表 + "{\"name\":\"genesis_grammar_spec\",\"description\":\"获取创世(Genesis) v15.0 零幻觉三括号法度、精化类型、形式化验证与标准库速查表\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}}"
     修改：表 = 表 + "]"
     返回：表
 功能结束】
 
 【功能：构造创世AI零幻觉语法速查文本{} 返回类型： 文本
-    可变值：规 = "【创世 Genesis v14.0 AI 零幻觉编程速查规范】\n"
+    可变值：规 = "【创世 Genesis v15.0 AI 零幻觉编程速查规范】\n"
     修改：规 = 规 + "1. 三括号物理隔离：圆括号（注释：...）仅限注释；方头括号【功能：... 功能结束】/【数据结构：... 数据结构结束】/【枚举：... 枚举结束】/【单元测试：\"说明\" ... 单元测试结束】/【主程序 ... 主程序结束】仅限顶层；花括号 函数{参1, 参2} 与 {甲 + 乙} * 丙 仅限内部传参与算式分组。\n"
     修改：规 = 规 + "2. 二级语句必须完整原词带冒号：固定值：x = 1 | 可变值：y = 2 | 修改：y 增加 1 | 如果：条件 ... 否则：... 如果结束 | 循环：i 从 1 到 10 ... 循环结束 | 尝试：... 若出错：... 尝试结束 | 要求：条件 | 确保：返回值 >= 0 | 验证：条件 | 返回：值。\n"
     修改：规 = 规 + "3. 禁止黑话符号：属性用‘订单的成交单价’，下标用‘列表的第 1 项’（1基），比较用‘= / ≠ / >= / <= / ≈’，逻辑用‘且 / 或 / 非’。\n"
-    修改：规 = 规 + "4. 正式编译默认强制要求包含至少一个【单元测试：...】，且单文件 <= 600 行、单功能 <= 50 行以确保 0 QA 预警。"
+    修改：规 = 规 + "4. v15.0 智能体验证原语：【精化类型：合法月份 = 整数 范围 1 到 12】（编译期字面量越界阻断 E-REFINE-001 + 运行期零开销边界锁）、`创世 快检`（亚毫秒 SHA-256 增量快检）、`创世 派生`（编译期生成转JSON/转SQL值），以及 `标准库/确定性沙箱与形式化验证库.gen`（内存虚拟文件/故障回滚、属性测试反例二分缩减、BFS 有限状态机形式化证明）。\n"
+    修改：规 = 规 + "5. 正式编译强制包含至少一个【单元测试：...】，且单文件 <= 600 行、单功能 <= 50 行以确保 0 QA 预警。"
     返回：规
 功能结束】
 
@@ -114,8 +117,10 @@
     如果结束
     固定值：输出档 = 取MCP临时路径{".out"}
     可变值：外令 = "\"" + 自身 + "\" " + 子动作 + " \"" + 目标源 + "\" --宽松 > \"" + 输出档 + "\" 2>&1"
-    如果：子动作 = "体检"
-        修改：外令 = "\"" + 自身 + "\" 体检 \"" + 目标源 + "\" --ai --宽松 > \"" + 输出档 + "\" 2>&1"
+    如果：子动作 = "体检" 或 子动作 = "快检"
+        修改：外令 = "\"" + 自身 + "\" " + 子动作 + " \"" + 目标源 + "\" --ai --宽松 > \"" + 输出档 + "\" 2>&1"
+    否则如果：子动作 = "派生"
+        修改：外令 = "\"" + 自身 + "\" 派生 \"" + 目标源 + "\" --宽松 > \"" + 输出档 + "\" 2>&1"
     如果结束
     固定值：码 = 运行程序{外令}
     修改：退出码盒的第 1 项 = 码
@@ -148,10 +153,14 @@
         修改：返文 = 构造创世AI零幻觉语法速查文本{}
     否则如果：工具名 = "genesis_format"
         修改：返文 = 格式化创世源码文本{代码文}
-    否则如果：工具名 = "genesis_check" 或 工具名 = "genesis_run"
+    否则如果：工具名 = "genesis_check" 或 工具名 = "genesis_fast_check" 或 工具名 = "genesis_derive" 或 工具名 = "genesis_run"
         固定值：码盒 = 创建整数列表{1}
         可变值：动作 = "体检"
-        如果：工具名 = "genesis_run"
+        如果：工具名 = "genesis_fast_check"
+            修改：动作 = "快检"
+        否则如果：工具名 = "genesis_derive"
+            修改：动作 = "派生"
+        否则如果：工具名 = "genesis_run"
             修改：动作 = "运行"
         如果结束
         修改：返文 = 执行外部自调用采集输出{动作, 代码文, 路径文, 码盒}
@@ -170,7 +179,7 @@
     固定值：方法 = 提取LSP文本字段{报文, "method", 0}
     固定值：请求ID = 提取LSP请求ID片段{报文}
     如果：方法 = "initialize"
-        固定值：结 = "{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"genesis-compiler-mcp\",\"version\":\"14.0.0\"}}"
+        固定值：结 = "{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"genesis-compiler-mcp\",\"version\":\"15.0.0\"}}"
         写出MCP响应报文{"{\"jsonrpc\":\"2.0\",\"id\":" + 请求ID + ",\"result\":" + 结 + "}"}
         返回：真
     如果结束
