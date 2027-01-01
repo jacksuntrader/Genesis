@@ -267,8 +267,10 @@
             返回：LSP_文档内容表的第 序 项
         如果结束
     循环结束
-    如果：是写入 且 LSP_文档数 < 64
+    如果：是写入
         修改：LSP_文档数 增加 1
+        修改：LSP_文档URI表 = 确保文本表容量{LSP_文档URI表, LSP_文档数}
+        修改：LSP_文档内容表 = 确保文本表容量{LSP_文档内容表, LSP_文档数}
         修改：LSP_文档URI表的第 LSP_文档数 项 = URI
         修改：LSP_文档内容表的第 LSP_文档数 项 = 新内容
         返回：新内容
@@ -281,7 +283,7 @@
 功能结束】
 
 【功能：登记单条跨文件LSP符号{文件URI: 文本, 名称: 文本, 详情: 文本, 种类: 整数, 零基行号: 整数}
-    如果：名称的长度 = 0 或 LSP_符号数 >= 1024
+    如果：名称的长度 = 0
         返回
     如果结束
     循环：序 从 1 到 LSP_符号数
@@ -290,6 +292,11 @@
         如果结束
     循环结束
     修改：LSP_符号数 增加 1
+    修改：LSP_符号名表 = 确保文本表容量{LSP_符号名表, LSP_符号数}
+    修改：LSP_符号详情表 = 确保文本表容量{LSP_符号详情表, LSP_符号数}
+    修改：LSP_符号种类表 = 确保整数表容量{LSP_符号种类表, LSP_符号数}
+    修改：LSP_符号行表 = 确保整数表容量{LSP_符号行表, LSP_符号数}
+    修改：LSP_符号URI表 = 确保文本表容量{LSP_符号URI表, LSP_符号数}
     修改：LSP_符号名表的第 LSP_符号数 项 = 名称
     修改：LSP_符号详情表的第 LSP_符号数 项 = 详情
     修改：LSP_符号种类表的第 LSP_符号数 项 = 种类
@@ -390,7 +397,7 @@
                 修改：行 = 0
             如果结束
             固定值：消息 = "[" + 错码 + "] " + 提取LSP文本字段{错文, "原因", 0} + "（修复建议：" + 提取LSP文本字段{错文, "修复建议", 0} + "）"
-            修改：诊断数组 = "[{\"range\":{\"start\":{\"line\":" + 行 转为文本 + ",\"character\":0},\"end\":{\"line\":" + 行 转为文本 + ",\"character\":80}},\"severity\":1,\"code\":\"" + 转义JSON文本{错码} + "\",\"source\":\"创世编译器 v1.0.5\",\"message\":\"" + 转义JSON文本{消息} + "\"}]"
+            修改：诊断数组 = "[{\"range\":{\"start\":{\"line\":" + 行 转为文本 + ",\"character\":0},\"end\":{\"line\":" + 行 转为文本 + ",\"character\":80}},\"severity\":1,\"code\":\"" + 转义JSON文本{错码} + "\",\"source\":\"创世编译器 v1.0.6\",\"message\":\"" + 转义JSON文本{消息} + "\"}]"
         如果结束
     如果结束
     如果：文件已存在{诊断文件}
@@ -463,7 +470,15 @@
     固定值：URI = 提取LSP文本字段{消息, "uri", 参位}
     固定值：源码 = 更新或读取LSP内存文档{URI, "", 假}
     重建跨模块LSP符号索引{URI, 源码}
+    固定值：位起 = 查找子串偏移{消息, "\"position\"", 参位}
+    固定值：行 = 提取LSP整数字段{消息, "line", 位起, 0}
+    固定值：列 = 提取LSP整数字段{消息, "character", 位起, 0}
     如果：方法 = "textDocument/completion"
+        固定值：字段专补 = 尝试推导光标前对象字段补全JSON{源码, 行, 列}
+        如果：字段专补 ≠ ""
+            发送LSP报文{"{\"jsonrpc\":\"2.0\",\"id\":" + 请求ID + ",\"result\":{\"isIncomplete\":false,\"items\":[" + 字段专补 + "]}}"}
+            返回
+        如果结束
         可变值：项串 = 生成内置核心补全列表JSON{}
         循环：序 从 1 到 LSP_符号数
             固定值：名 = LSP_符号名表的第 序 项
@@ -473,9 +488,6 @@
         发送LSP报文{"{\"jsonrpc\":\"2.0\",\"id\":" + 请求ID + ",\"result\":{\"isIncomplete\":false,\"items\":[" + 项串 + "]}}"}
         返回
     如果结束
-    固定值：位起 = 查找子串偏移{消息, "\"position\"", 参位}
-    固定值：行 = 提取LSP整数字段{消息, "line", 位起, 0}
-    固定值：列 = 提取LSP整数字段{消息, "character", 位起, 0}
     固定值：目标词 = 提取光标处UTF8标识符{源码, 行, 列}
     处理LSP悬停或定义定位{方法, 请求ID, 目标词}
 功能结束】
@@ -532,7 +544,7 @@
     固定值：方法 = 提取LSP文本字段{消息, "method", 0}
     固定值：请求ID = 提取LSP请求ID片段{消息}
     如果：方法 = "initialize"
-        固定值：能力 = "{\"capabilities\":{\"textDocumentSync\":1,\"completionProvider\":{\"triggerCharacters\":[\"【\",\"：\",\"{\",\"的\"]},\"hoverProvider\":true,\"definitionProvider\":true,\"renameProvider\":true,\"documentFormattingProvider\":true},\"serverInfo\":{\"name\":\"genesis-lsp\",\"version\":\"1.0.5\"}}"
+        固定值：能力 = "{\"capabilities\":{\"textDocumentSync\":1,\"completionProvider\":{\"triggerCharacters\":[\"【\",\"：\",\"{\",\"的\"]},\"hoverProvider\":true,\"definitionProvider\":true,\"renameProvider\":true,\"documentFormattingProvider\":true},\"serverInfo\":{\"name\":\"genesis-lsp\",\"version\":\"1.0.6\"}}"
         发送LSP报文{"{\"jsonrpc\":\"2.0\",\"id\":" + 请求ID + ",\"result\":" + 能力 + "}"}
         返回
     如果结束

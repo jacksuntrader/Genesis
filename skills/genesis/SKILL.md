@@ -1,8 +1,8 @@
 ---
 name: genesis
-description: Write, verify, format, derive, profile, audit, and cross-compile production programs in 创世 (Genesis) v1.0.5 LTS — the zero-LLVM 100% self-hosted Chinese native systems programming language with Zero-GC recursive scope Drop Trees, hardware-atomic Arc, per-thread TLS exception isolation, generic structs, payload algebraic enums, dynamic interfaces, lexical closures, stateful epoll coroutines, streaming HTTP/1.1, SemVer dependency solving, and 5-target native compilation.
+description: Write, verify, format, derive, profile, audit, and cross-compile production programs in 创世 (Genesis) v1.0.6 LTS — the zero-LLVM 100% self-hosted Chinese native systems programming language with Zero-GC recursive scope Drop Trees, hardware-atomic Arc, per-thread TLS exception isolation, generic structs, payload algebraic enums, dynamic interfaces, lexical closures, stateful epoll coroutines, streaming HTTP/1.1, SemVer dependency solving, and 5-target native compilation.
 ---
-# 创世 (Genesis) v1.0.5 LTS Production Coding Agent Skill
+# 创世 (Genesis) v1.0.6 LTS Production Coding Agent Skill
 
 ## 1. Grammar & Type System Rules
 1. **Tri-Bracket Physical Isolation** (half-width `[...]` and `(注释:...)` accepted with `--宽松` or `./bin/创世 格式化 <file.gen>`):
@@ -31,7 +31,7 @@ description: Write, verify, format, derive, profile, audit, and cross-compile pr
 3. **Zero-Warning Scale Gate**:
    - Every `.gen` file `<= 600` lines, every function `<= 50` lines, and include at least one `【单元测试："..." ... 单元测试结束】`.
 
-## 2. Production CLI & MCP Toolchain (`v1.0.5`)
+## 2. Production CLI & MCP Toolchain (`v1.0.6`)
 - Sub-millisecond incremental check: `./bin/创世 快检 file.gen --ai --宽松`
 - Cached dependency-DAG native build: `./bin/创世 编译 app.gen --缓存 -o out`
 - SemVer transitive dependency solver: `./bin/创世 包 解析`

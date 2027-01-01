@@ -39,7 +39,7 @@ if [[ "$H2" != "$H3" ]]; then
   echo "自举一致性校验失败：Stage-2 与 Stage-3 二进制不一致！" >&2
   exit 1
 fi
-echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 90 核心模块 0 QA 预警！"
+echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 98 核心模块 0 QA 预警！"
 
 echo "=== [4/9] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
 ./bin/创世 编译 编译器/创世主程序.gen --目标 windows-x64 -o "$TMP_DIR/创世.exe" 2>"$TMP_DIR/win_self.err"
@@ -278,7 +278,7 @@ while buf:
     buf = buf[sep + 4 + clen :]
 
 by_id = {m["id"]: m for m in msgs if "id" in m}
-assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.5"
+assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.6"
 labels = {it["label"] for it in by_id[2]["result"]["items"]}
 assert "计算跨文件手续费" in labels and "gn (功能)" in labels and "获取当前调用栈" in labels
 assert by_id[4]["result"]["uri"] == sub_uri
@@ -299,7 +299,7 @@ mcp_resps = {json.loads(l)["id"]: json.loads(l) for l in mcp_proc.stdout.decode(
 tool_names = {t["name"] for t in mcp_resps[102]["result"]["tools"]}
 assert {"genesis_check", "genesis_run", "genesis_format", "genesis_fast_check", "genesis_derive", "genesis_profile", "genesis_audit", "genesis_grammar_spec"} <= tool_names
 assert mcp_resps[103]["result"]["isError"] is False and "MCP_RESULT=42" in mcp_resps[103]["result"]["content"][0]["text"]
-print("【内置跨文件 LSP v1.0.5 与 AI 智能体 MCP v1.0.5 服务器全链路校验通过】")
+print("【内置跨文件 LSP v1.0.6 与 AI 智能体 MCP v1.0.6 服务器全链路校验通过】")
 PYEOF
 
 if command -v node >/dev/null 2>&1; then
@@ -397,7 +397,7 @@ fi
 # 创世 剖析 (SVG 火焰图) 与 创世 审计 (CycloneDX 1.5 SBOM + 密钥泄露阻断)
 ./bin/创世 剖析 examples/工业生产_自动内存泛型接口与高并发韧性.gen -o "$TMP_DIR/v1_flame.svg" --ai > "$TMP_DIR/v1_prof.json"
 grep -q "<svg" "$TMP_DIR/v1_flame.svg"
-grep -q '"版本":"v1.0.5"' "$TMP_DIR/v1_prof.json"
+grep -q '"版本":"v1.0.6"' "$TMP_DIR/v1_prof.json"
 ./bin/创世 审计 编译器/创世主程序.gen -o "$TMP_DIR/v1_sbom.json" --ai > "$TMP_DIR/v1_audit.json"
 grep -q '"安全结论":"PASS"' "$TMP_DIR/v1_audit.json"
 
@@ -498,8 +498,8 @@ PYEOF
 ./bin/创世 运行 tests/对标C与Cpp与Rust全谱排雷v102自检.gen 2>"$TMP_DIR/v102_suite.err"
 assert_zero_warnings "$TMP_DIR/v102_suite.err" "对标C与Cpp与Rust全谱排雷v102自检.gen"
 
-echo "=== [8.5/9] 验证 v1.0.5 LTS 六大生产工程闭环（64路TLS并发异常隔离+E-THREAD-001、三层递归深析构+共享引用Arc、五端泛型结构/代数枚举/动态接口/闭包+ARM64硬件原子、流式HTTP/1.1+有状态epoll协程、--缓存0ms命中与SemVer包求解E-PKG-008） ==="
-for V105_MOD in   标准库/流式HTTP增量解析库.gen   标准库/流式HTTP与异步协程库.gen   tests/工业生产全闭环v105自检.gen; do
+echo "=== [8.5/9] 验证 v1.0.6 LTS 六大生产工程闭环（64路TLS并发异常隔离+E-THREAD-001、三层递归深析构+共享引用Arc、五端泛型结构/代数枚举/动态接口/闭包+ARM64硬件原子、流式HTTP/1.1+有状态epoll协程、--缓存0ms命中与SemVer包求解E-PKG-008） ==="
+for V105_MOD in   标准库/流式HTTP增量解析库.gen   标准库/流式HTTP与异步协程库.gen   tests/工业生产全闭环v105自检.gen tests/工业统治全满贯v106自检.gen; do
   ./bin/创世 体检 "$V105_MOD" 2>"$TMP_DIR/v105_chk.err"
   assert_zero_warnings "$TMP_DIR/v105_chk.err" "$V105_MOD(体检)"
   ./bin/创世 运行 "$V105_MOD" 2>"$TMP_DIR/v105_run.err"
@@ -507,7 +507,7 @@ for V105_MOD in   标准库/流式HTTP增量解析库.gen   标准库/流式HTTP
 done
 
 cat > "$TMP_DIR/v105_cross5.gen" << 'V105EOF'
-（注释：v1.0.5 五后端代数类型系统、词法闭包与硬件原子列表原语统一实机验收）
+（注释：v1.0.6 五后端代数类型系统、词法闭包与硬件原子列表原语统一实机验收）
 【泛型数据结构：配对盒{左类, 右类}
     左值: 左类
     右值: 右类
@@ -654,11 +654,11 @@ printf '【功能：冲版{} 返回类型： 整数
     返回：100
 功能结束】
 ' > "$TMP_DIR/semver_ws/reg/bad_10/冲.gen"
-printf '{"名称":"正常工程","版本":"1.0.5","依赖":[{"包名":"网络层","版本约束":"^1.0.0","源":"%s/semver_ws/reg/net_11"}]}
+printf '{"名称":"正常工程","版本":"1.0.6","依赖":[{"包名":"网络层","版本约束":"^1.0.0","源":"%s/semver_ws/reg/net_11"}]}
 ' "$TMP_DIR" > "$TMP_DIR/semver_ws/ok_app/创世包.json"
 (cd "$TMP_DIR/semver_ws/ok_app" && "$ROOT_DIR/bin/创世" 包 解析)
 grep -q '"解析版本":"1.5.2"' "$TMP_DIR/semver_ws/ok_app/创世依赖图.json"
-printf '{"名称":"冲突工程","版本":"1.0.5","依赖":[{"包名":"网络层","版本约束":"^1.0.0","源":"%s/semver_ws/reg/net_11"},{"包名":"冲突层","版本约束":"^1.0.0","源":"%s/semver_ws/reg/bad_10"}]}
+printf '{"名称":"冲突工程","版本":"1.0.6","依赖":[{"包名":"网络层","版本约束":"^1.0.0","源":"%s/semver_ws/reg/net_11"},{"包名":"冲突层","版本约束":"^1.0.0","源":"%s/semver_ws/reg/bad_10"}]}
 ' "$TMP_DIR" "$TMP_DIR" > "$TMP_DIR/semver_ws/bad_app/创世包.json"
 if (cd "$TMP_DIR/semver_ws/bad_app" && "$ROOT_DIR/bin/创世" 包 解析 >"$TMP_DIR/v105_pkg_err.out" 2>&1); then exit 1; fi
 grep -q "E-PKG-008" "$TMP_DIR/v105_pkg_err.out"
@@ -693,4 +693,4 @@ test -s docs/assets/genesis_hero_banner.jpg
 test -s docs/assets/ecosystem_architecture_v14.png
 test -s docs/assets/bench_mainstream_languages.png
 
-echo "【创世 v1.0.5 LTS 工业统治级正式版全部 9 大阶段、全仓 96 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"
+echo "【创世 v1.0.6 LTS 工业统治级正式版全部 9 大阶段、全仓 104 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"
