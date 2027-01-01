@@ -39,7 +39,7 @@ if [[ "$H2" != "$H3" ]]; then
   echo "自举一致性校验失败：Stage-2 与 Stage-3 二进制不一致！" >&2
   exit 1
 fi
-echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 76 核心模块 0 QA 预警！"
+echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 78 核心模块 0 QA 预警！"
 
 echo "=== [4/9] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
 ./bin/创世 编译 编译器/创世主程序.gen --目标 windows-x64 -o "$TMP_DIR/创世.exe" 2>"$TMP_DIR/win_self.err"
@@ -278,7 +278,7 @@ while buf:
     buf = buf[sep + 4 + clen :]
 
 by_id = {m["id"]: m for m in msgs if "id" in m}
-assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.0"
+assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.1"
 labels = {it["label"] for it in by_id[2]["result"]["items"]}
 assert "计算跨文件手续费" in labels and "gn (功能)" in labels and "获取当前调用栈" in labels
 assert by_id[4]["result"]["uri"] == sub_uri
@@ -299,7 +299,7 @@ mcp_resps = {json.loads(l)["id"]: json.loads(l) for l in mcp_proc.stdout.decode(
 tool_names = {t["name"] for t in mcp_resps[102]["result"]["tools"]}
 assert {"genesis_check", "genesis_run", "genesis_format", "genesis_fast_check", "genesis_derive", "genesis_profile", "genesis_audit", "genesis_grammar_spec"} <= tool_names
 assert mcp_resps[103]["result"]["isError"] is False and "MCP_RESULT=42" in mcp_resps[103]["result"]["content"][0]["text"]
-print("【内置跨文件 LSP v1.0.0 与 AI 智能体 MCP v1.0.0 服务器全链路校验通过】")
+print("【内置跨文件 LSP v1.0.1 与 AI 智能体 MCP v1.0.1 服务器全链路校验通过】")
 PYEOF
 
 if command -v node >/dev/null 2>&1; then
@@ -354,7 +354,7 @@ fi
 ./bin/创世 派生 examples/数据结构_算法与泛型容器.gen -o "$TMP_DIR/derived_task.gen"
 grep -q "工程任务转JSON" "$TMP_DIR/derived_task.gen"
 
-echo "=== [8/9] 验证 v1.0.0 LTS 工业统治级五大深水区能力（命名空间/私有隔离、零GC托管内存/退出时、单态泛型/接口契约、ARM64契约守卫、SVG火焰图与CycloneDX审计） ==="
+echo "=== [8/9] 验证 v1.0.1 LTS 工业统治级五大深水区能力（命名空间/私有隔离、零GC托管内存/退出时、单态泛型/接口契约、ARM64契约守卫、SVG火焰图与CycloneDX审计） ==="
 ./bin/创世 体检 标准库/高并发事件循环与生产韧性库.gen 2>"$TMP_DIR/v1_ev.err"
 assert_zero_warnings "$TMP_DIR/v1_ev.err" "高并发事件循环与生产韧性库.gen"
 ./bin/创世 运行 tests/工业统治级v1正式版全量自检.gen 2>"$TMP_DIR/v1_suite.err"
@@ -397,9 +397,103 @@ fi
 # 创世 剖析 (SVG 火焰图) 与 创世 审计 (CycloneDX 1.5 SBOM + 密钥泄露阻断)
 ./bin/创世 剖析 examples/工业生产_自动内存泛型接口与高并发韧性.gen -o "$TMP_DIR/v1_flame.svg" --ai > "$TMP_DIR/v1_prof.json"
 grep -q "<svg" "$TMP_DIR/v1_flame.svg"
-grep -q '"版本":"v1.0.0"' "$TMP_DIR/v1_prof.json"
+grep -q '"版本":"v1.0.1"' "$TMP_DIR/v1_prof.json"
 ./bin/创世 审计 编译器/创世主程序.gen -o "$TMP_DIR/v1_sbom.json" --ai > "$TMP_DIR/v1_audit.json"
 grep -q '"安全结论":"PASS"' "$TMP_DIR/v1_audit.json"
+
+# v1.0.1 内核防呆加固专项回归：Wasm 零黑盒十六进制长串、列表追加相邻堆零越界、硬件 16页(1MiB) 内存封顶 137 毫秒级熔断、剖析资源预算门禁 E-BUDGET-001 与双宿主机器码反汇编审计
+python3 - "$ROOT_DIR" "$TMP_DIR" << 'PYEOF'
+import glob, json, os, re, subprocess, sys, tempfile
+root_dir, tmp_dir = sys.argv[1], sys.argv[2]
+bin_gen = os.path.join(root_dir, "bin/创世")
+
+# (a) 严禁 编译器/WebAssembly*.gen 中残留任何长十六进制黑盒字符串
+for wf in sorted(glob.glob(os.path.join(root_dir, "编译器/WebAssembly*.gen"))):
+    txt = open(wf, encoding="utf-8").read()
+    leaks = re.findall(r'"([0-9a-fA-F]{16,})"', txt)
+    assert not leaks, f"Found raw hex blob in {wf}: {leaks}"
+
+# (b) 反汇编审计 Win64 与 Linux-x64 微内核机器码 (0 条非法指令)
+for rel, pfx, limit in [("编译器/Win64全栈微内核.gen", "Win64微码段", 7024), ("编译器/微内核扩展与回退.gen", "扩展微码段", None)]:
+    t = open(os.path.join(root_dir, rel), encoding="utf-8").read()
+    raw = bytes.fromhex("".join(re.findall(rf'{pfx}_\d+\s*=\s*"([0-9a-fA-F]+)"', t)))
+    code = raw[:limit] if limit else raw
+    with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as tf:
+        tf.write(code); bp = tf.name
+    asm = subprocess.check_output(["objdump", "-D", "-b", "binary", "-m", "i386:x86-64", bp], text=True)
+    os.unlink(bp)
+    assert "(bad)" not in asm, f"Invalid x86-64 opcode in {rel}"
+
+# (c) Wasm32 列表追加相邻堆零越界 + 清零校验 + 硬件内存上限毫秒级 OOM 熔断 (exit 137)
+t_list = os.path.join(tmp_dir, "v101_list.gen")
+open(t_list, "w", encoding="utf-8").write('''【主程序
+    可变值：甲 = 创建整数列表{1}
+    修改：甲的第 1 项 = 100
+    固定值：乙 = 创建整数列表{2}
+    修改：乙的第 1 项 = 999999
+    修改：乙的第 2 项 = 888888
+    循环：序 从 1 到 64
+        修改：甲 = 列表追加{甲, 序 * 10}
+    循环结束
+    输出一行{甲的长度 转为文本 + ":" + 乙的第 1 项 转为文本 + ":" + 乙的第 2 项 转为文本}
+主程序结束】
+''')
+w_list = os.path.join(tmp_dir, "v101_list.wasm")
+subprocess.run([bin_gen, "编译", "--免测", "--目标", "wasm32", t_list, "-o", w_list], check=True)
+
+t_oom = os.path.join(tmp_dir, "v101_oom.gen")
+open(t_oom, "w", encoding="utf-8").write('''【主程序
+    循环：真
+        固定值：块 = 创建整数列表{8192}
+        修改：块的第 1 项 = 1
+    循环结束
+主程序结束】
+''')
+w_oom = os.path.join(tmp_dir, "v101_oom.wasm")
+subprocess.run([bin_gen, "编译", "--免测", "--目标", "wasm32", "--wasm最大页", "16", t_oom, "-o", w_oom], check=True)
+
+js_runner = '''
+const fs = require('fs');
+async function runWasm(p) {
+  const buf = fs.readFileSync(p);
+  if (!WebAssembly.validate(buf)) process.exit(98);
+  let out = '', code = 0, inst;
+  class Exit extends Error { constructor(c){ super(); this.c = c; } }
+  const t0 = performance.now();
+  const { instance } = await WebAssembly.instantiate(buf, {
+    wasi_snapshot_preview1: {
+      fd_write: (fd, iovs, n, nw) => {
+        const dv = new DataView(inst.exports.memory.buffer);
+        let tot = 0;
+        for (let i=0;i<n;i++) {
+          const ptr = dv.getUint32(iovs+i*8, true), l = dv.getUint32(iovs+i*8+4, true);
+          out += Buffer.from(inst.exports.memory.buffer, ptr, l).toString('utf8');
+          tot += l;
+        }
+        dv.setUint32(nw, tot, true); return 0;
+      },
+      proc_exit: c => { code = c; throw new Exit(c); }
+    }
+  });
+  inst = instance;
+  try { inst.exports._start(); } catch (e) { if (!(e instanceof Exit)) throw e; }
+  return { code, ms: performance.now() - t0, pages: inst.exports.memory.buffer.byteLength / 65536, out: out.trim() };
+}
+(async () => {
+  const r1 = await runWasm(process.argv[1]);
+  const r2 = await runWasm(process.argv[2]);
+  if (r1.code !== 0 || r1.out !== '65:999999:888888') { console.error('Bad list append:', r1); process.exit(1); }
+  if (r2.code !== 137 || r2.pages > 16 || r2.ms > 200) { console.error('Bad OOM guard:', r2); process.exit(1); }
+  console.log('【v1.0.1 Wasm 零黑盒微内核、列表追加零越界与 16页硬件内存熔断(exit 137, ' + r2.ms.toFixed(2) + 'ms) 验证通过】');
+})();
+'''
+subprocess.run(["node", "-e", js_runner, w_list, w_oom], check=True)
+
+# (d) 资源预算护栏 E-BUDGET-001 校验
+p_bud = subprocess.run([bin_gen, "剖析", "--限映像KB", "1", os.path.join(root_dir, "examples/你好世界_快速上手.gen"), "-o", os.path.join(tmp_dir, "b.svg")], capture_output=True, text=True)
+assert p_bud.returncode == 3 and "E-BUDGET-001" in p_bud.stderr
+print("【v1.0.1 性能剖析资源预算门禁 E-BUDGET-001 校验通过】")
+PYEOF
 
 echo "=== [9/9] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与 5 枚真机 WASI 字节码 ==="
 for EX_FILE in \
@@ -427,4 +521,4 @@ test -s docs/assets/genesis_hero_banner.jpg
 test -s docs/assets/ecosystem_architecture_v14.png
 test -s docs/assets/bench_mainstream_languages.png
 
-echo "【创世 v1.0.0 LTS 工业统治级正式版全部 9 大阶段、全仓 82 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"
+echo "【创世 v1.0.1 LTS 工业统治级正式版全部 9 大阶段、全仓 84 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"

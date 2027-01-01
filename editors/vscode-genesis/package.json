@@ -2,7 +2,7 @@
   "name": "vscode-genesis",
   "displayName": "创世 (Genesis) 中文系统编程语言",
   "description": "创世 (Genesis) v1.0.0 LTS 工业统治级正式版官方 VS Code / Cursor 语言扩展：支持五平台+Wasm、零GC托管内存、单态泛型与接口契约、0.42ms快检、火焰图剖析、SBOM安全审计、AI MCP 服务与跨文件 LSP",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "genesis-lang",
   "engines": {
     "vscode": "^1.75.0"

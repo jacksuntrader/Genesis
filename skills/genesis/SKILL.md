@@ -1,8 +1,8 @@
 ---
 name: genesis
-description: Write, verify, format, derive, profile, audit, and cross-compile production programs in 创世 (Genesis) v1.0.0 LTS — the zero-LLVM 100% self-hosted Chinese native systems programming language with Zero-GC automatic scope RAII, monomorphized generics, verified traits, module namespaces, refinement types, 0.42ms incremental checks, formal verification, SVG FlameGraphs, and CycloneDX SBOM auditing.
+description: Write, verify, format, derive, profile, audit, and cross-compile production programs in 创世 (Genesis) v1.0.1 LTS — the zero-LLVM 100% self-hosted Chinese native systems programming language with Zero-GC automatic scope RAII, monomorphized generics, verified traits, module namespaces, refinement types, 0.42ms incremental checks, formal verification, SVG FlameGraphs, and CycloneDX SBOM auditing.
 ---
-# 创世 (Genesis) v1.0.0 LTS Production Coding Agent Skill
+# 创世 (Genesis) v1.0.1 LTS Production Coding Agent Skill
 
 ## 1. Zero-Hallucination Grammar Rules
 1. **Tri-Bracket Physical Isolation** (half-width `[...]` and `(注释:...)` accepted with `--宽松` or `./bin/创世 格式化 <file.gen>`):
@@ -28,7 +28,7 @@ description: Write, verify, format, derive, profile, audit, and cross-compile pr
 3. **Zero-Warning Scale Gate**:
    - Every `.gen` file `<= 600` lines, every function `<= 50` lines, and include at least one `【单元测试："..." ... 单元测试结束】`.
 
-## 2. Production CLI & MCP Toolchain (`v1.0.0`)
+## 2. Production CLI & MCP Toolchain (`v1.0.1`)
 - Sub-millisecond incremental check: `./bin/创世 快检 file.gen --ai --宽松`
 - Native SVG FlameGraph profiler: `./bin/创世 剖析 file.gen -o flame.svg --ai`
 - CycloneDX 1.5 SBOM & secret scanner: `./bin/创世 审计 file.gen -o sbom.json --ai`

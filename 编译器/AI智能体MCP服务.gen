@@ -185,7 +185,7 @@
     固定值：方法 = 提取LSP文本字段{报文, "method", 0}
     固定值：请求ID = 提取LSP请求ID片段{报文}
     如果：方法 = "initialize"
-        固定值：结 = "{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"genesis-compiler-mcp\",\"version\":\"1.0.0\"}}"
+        固定值：结 = "{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"genesis-compiler-mcp\",\"version\":\"1.0.1\"}}"
         写出MCP响应报文{"{\"jsonrpc\":\"2.0\",\"id\":" + 请求ID + ",\"result\":" + 结 + "}"}
         返回：真
     如果结束

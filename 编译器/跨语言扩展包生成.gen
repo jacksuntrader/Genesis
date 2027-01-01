@@ -102,7 +102,7 @@
     固定值：库短名 = 提取短文件名{共享库路径}
     固定值：目标Py = 基路径 + ".py"
     可变值：码 = "# -*- coding: utf-8 -*-\n"
-    修改：码 = 码 + "\"\"\"自动生成：创世(Genesis) v1.0.0 Python 3 零胶水原生机器码加速包\"\"\"\n"
+    修改：码 = 码 + "\"\"\"自动生成：创世(Genesis) v1.0.1 Python 3 零胶水原生机器码加速包\"\"\"\n"
     修改：码 = 码 + "import ctypes\nimport os\n\n"
     修改：码 = 码 + "_DIR = os.path.dirname(os.path.abspath(__file__))\n"
     修改：码 = 码 + "_LIB = ctypes.CDLL(os.path.join(_DIR, \"" + 转义JSON文本{库短名} + "\"))\n"
@@ -204,7 +204,7 @@
 功能结束】
 
 【功能：生成Node声明与ESM引导文件{基路径: 文本, 短基名: 文本}
-    可变值：声明 = "/* 自动生成：创世(Genesis) v1.0.0 TypeScript / Node.js 类型声明 */\n"
+    可变值：声明 = "/* 自动生成：创世(Genesis) v1.0.1 TypeScript / Node.js 类型声明 */\n"
     循环：功序 从 1 到 全局_功能数
         如果：是可导出用户功能{功序}
             固定值：名 = 全局_功能名表的第 功序 项

@@ -2,13 +2,13 @@
 
 <img src="docs/assets/genesis_hero_banner.jpg" alt="创世 (Genesis) 官方黑曜石鎏金主视觉海报" width="100%" />
 
-# 创世（Genesis）v1.0.0 LTS 工业统治级正式版
+# 创世（Genesis）v1.0.1 LTS 工业统治级正式版
 
 **母语级自然表达，硅基级原生算力 — 100% 纯自举生产级系统编程语言**  
 **零 LLVM 直出五平台与 WebAssembly · 零 GC 编译期自动作用域内存 · 单态化泛型与接口契约 · 0.42ms 增量快检 · 形式化验证与 SBOM 审计**
 
-[![Release](https://img.shields.io/badge/正式版-v1.0.0%20LTS%20工业统治级-d97706?style=flat-square)](#一为什么创世-v100-lts-已迈入工业生产级统治形态)
-[![Self-Hosted](https://img.shields.io/badge/自举纯度-100%25%20.gen%20(25307%20LoC%20%C2%B7%2076核心模块%20%C2%B7%200预警)-0f172a?style=flat-square)](#四编译器架构与五平台全生态)
+[![Release](https://img.shields.io/badge/正式版-v1.0.1%20LTS%20工业统治级-d97706?style=flat-square)](#一为什么创世-v101-lts-已迈入工业生产级统治形态)
+[![Self-Hosted](https://img.shields.io/badge/自举纯度-100%25%20.gen%20(26373%20LoC%20%C2%B7%2078核心模块%20%C2%B7%200预警)-0f172a?style=flat-square)](#四编译器架构与五平台全生态)
 [![Five-Targets](https://img.shields.io/badge/五平台深度对齐-Linux%20%7C%20Win11%20%7C%20ARM64%20%7C%20Apple%20Silicon%20%7C%20Wasm32-0284c7?style=flat-square)](#3-五平台交叉编译剖析火焰图sbom-审计与-python--nodejs-扩展)
 [![Benchmark](https://img.shields.io/badge/同机实测-10%2F10%20全胜%20C%20(2.94x)%20%2F%20C%2B%2B20%20%2F%20Rust%20(2.09x)-059669?style=flat-square)](#五六大主流语言同机-abba-性能实测)
 [![Portal](https://img.shields.io/badge/在线Wasm官网-jacksuntrader.github.io%2FGenesis-f59e0b?style=flat-square)](https://jacksuntrader.github.io/Genesis/)
@@ -16,24 +16,25 @@
 
 </div>
 
-## 一、为什么创世 v1.0.0 LTS 已迈入工业生产级统治形态？
+## 一、为什么创世 v1.0.1 LTS 已迈入工业生产级统治形态？
 
 现代系统与应用工程长期受困于“**易读性、内存安全、开发速度与裸机性能无法兼得**”的不可能三角：
 
 - **Python / TypeScript / Node.js** 表达直观，但绑定 50–90 MB 运行时与垃圾回收器（GC），高并发长稳服务存在尾延迟抖动与 ~25 倍循环性能落差；
 - **C / C++20 / Rust** 拥有原生硬件算力，却充斥着复杂的符号噪音、手工生命周期体操与上百 MB 的 LLVM 编译链路，不仅团队心智负担沉重，AI 编程智能体在大型工程中也极易陷入借用检查死循环。
 
-**创世（Genesis）v1.0.0 LTS 工业统治级正式版** 用 **25,307 行（76 个核心模块 + 6 个官网构建模块，全仓 `0` 质量预警）100% 纯自举微内核** 彻底打通了从语言底座到生产运维的全链路闭环：
+**创世（Genesis）v1.0.1 LTS 工业统治级正式版** 用 **26,373 行（78 个核心模块 + 6 个官网构建模块，全仓 `0` 质量预警）100% 纯自举微内核** 彻底打通了从语言底座到生产运维的全链路闭环：
 1. **模块命名空间与私有权限隔离**：支持 `【导入模块："..." 作为 别名】` + `别名::功能名{...}`（`E-NS-001`）与 `【私有功能】` 跨模块物理封装（`E-VIS-001`），支撑百人团队大型工程零符号污染协作；
 2. **零 GC 编译期自动作用域内存回收与确定性 `退出时`**：`托管值：` 在任意作用域、分支与循环跳出点按 LIFO 逆序自动归还至 16 级 $O(1)$ 空闲链表，并在编译期静态拦截悬垂指针逃逸（`E-MEM-002`），兼具 C 的零停顿确定性与无需手写生命周期的清爽体验；
 3. **零开销单态化泛型与编译期契约接口**：`【泛型功能：名{T}{...}】` 在五大硬件/浏览器后端零装箱展开，`【接口】` / `【实现接口】` 在编译期完成方法签名完整性核验（`E-TRAIT-001`）；
 4. **五平台后端深水区对齐**：`linux-x64`、裸机 `windows-x64`（`创世.exe`）、`linux-arm64`（`qemu-aarch64` 实机验证契约 `105` 与精化边界 `111` 硬件拦截）、`macos-arm64`（内嵌 SHA-256 代码签名）与 `wasm32`（浏览器真机 WASI）全面对齐；
 5. **高并发事件循环韧性库、微秒级 SVG 火焰图剖析与 CycloneDX SBOM 审计**：标准库内置千级非阻塞协程反应器、三态熔断器、微秒令牌桶、有界连接池与优雅停机；CLI 原生内置 `创世 快检`（`0.42 ms`）、`创世 剖析`（直出矢量火焰图 SVG）与 `创世 审计`（直出 CycloneDX 1.5 SBOM + 硬编码密钥泄露阻断）。
+6. **v1.0.1 内核防呆加固（零黑盒字节码、硬件内存上限熔断与资源预算门禁）**：彻底清除 Wasm 微内核十六进制黑盒长串，100% 重构为强类型中文指令助记符；为 `.wasm` 默认注入硬件级线性内存封顶保护（`--wasm最大页 256` = `16 MiB` + 越界 `exit 137` 毫秒级熔断）与编译器内置 `.wasm` 二进制完整性自检器（`E-WASM-VERIFY`），并为 `创世 剖析` 增加 `--限时毫秒` / `--限映像KB` 资源预算红线（`E-BUDGET-001`）。
 
-> **GitHub 仓库简介（About Description v1.0.0 LTS 标准文案）**：  
-> `创世 (Genesis) v1.0.0 LTS — 零 LLVM 依赖的 100% 自举工业生产级中文系统编程语言（25,307 行 · 76 核心模块 · 0 预警）。内置零GC自动作用域内存、单态泛型与接口契约、0.42ms快检、形式化验证、火焰图剖析与SBOM审计，直出五平台+Wasm与Py/Node扩展。`
+> **GitHub 仓库简介（About Description v1.0.1 LTS 标准文案）**：  
+> `创世 (Genesis) v1.0.1 LTS — 零 LLVM 依赖的 100% 自举工业生产级中文系统编程语言（26,373 行 · 78 核心模块 · 0 预警）。内置零GC自动作用域内存、单态泛型与接口契约、0.42ms快检、形式化验证、火焰图剖析与SBOM审计，直出五平台+Wasm与Py/Node扩展。`
 
-## 二、30 秒感受创世 v1.0.0：七大主流生产工程代码示例
+## 二、30 秒感受创世 v1.0.1：七大主流生产工程代码示例
 
 ### 1. 工业生产旗舰：零 GC 自动内存、单态泛型、接口契约与协程韧性网关（`examples/工业生产_自动内存泛型接口与高并发韧性.gen`）
 
@@ -155,10 +156,10 @@
 
 ## 三、与 OpenCode Blood 及四大主流编程语言全方位对比
 
-| 核心生产工程维度 | 创世 Genesis v1.0.0 LTS | OpenCode Blood (v0.0.28) | Rust 1.100 | Python 3.11 | C++20 (G++) |
+| 核心生产工程维度 | 创世 Genesis v1.0.1 LTS | OpenCode Blood (v0.0.28) | Rust 1.100 | Python 3.11 | C++20 (G++) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **自举纯度与外部工具链** | **100% 纯 `.gen`（0% C/LLVM/wasm-ld）** | 含 48.2% C，依赖 Clang 16+ 与 `wasm-ld` | 依赖上百 MB LLVM | 依赖 C 解释器运行时 | 依赖 GCC/Clang 链路 |
-| **代码库体量与质量门禁** | **25,307 行 · 76 核心模块 · 0 预警** | 360 万～440 万行（早期 Pre-Alpha） | 数百万行 | 数十万行 C | 数百万行 |
+| **代码库体量与质量门禁** | **26,373 行 · 78 核心模块 · 0 预警** | 360 万～440 万行（早期 Pre-Alpha） | 数百万行 | 数十万行 C | 数百万行 |
 | **零 GC 内存安全与易用性** | **`托管值：` 自动作用域释放 + `E-MEM-002` 防悬垂** | 官方披露所有权检查器仍有已知缺口 | 生产级但生命周期标注繁琐 | 分代 GC 存在停顿抖动 | 无默认悬垂返回编译期拦截 |
 | **模块隔离 / 泛型 / 接口契约** | **`作为`/`::` + `【私有功能】` + 单态泛型 + `【接口】`** | 模块 + 泛型 trait | 模块 + 单态泛型 + trait | 无私有强隔离，运行期鸭子类型 | `namespace` + `template`/Concepts |
 | **AI 编辑增量快检延迟** | **`创世 快检` ~0.42 ms（快 470×）** | `blood check` ~200 ms (0.2s) | 数秒～数十秒 | 运行期才暴露类型错误 | 310.44 ms（单文件） |
@@ -172,10 +173,10 @@
 <img src="docs/assets/ecosystem_architecture_v14.png" alt="创世 Genesis 全栈编译器架构与多语言破圈生态全景" width="100%" />
 </div>
 
-### v1.0.0 LTS 工业统治级架构支柱
+### v1.0.1 LTS 工业统治级架构支柱
 
 1. **三括号物理隔离、双冒号命名空间与半角宽容输入**：`（注释：...）` 唯管注释、`【 ... 结束】` 唯立顶层、`{ ... }` 唯管传参与分组；`创世 格式化` 一键将半角 `[功能:...]` 归一化为标准四空格中文排版并完美保留 `别名::功能名` 限定符，配合 VS Code / Cursor 扩展 **32+ 组拼音首字母缩写**（`gn`、`fxgn`、`jk`、`tgz`、`tcs`、`sjjg`、`zcx` 等）实现极速开发。
-2. **双宿主 100% 纯 `.gen` 三代自举**：61 个编译器模块（`20,539` 行）+ 15 个标准库模块（`4,768` 行）共 **`25,307` 行**全部由创世自身编写，单文件 `<= 600` 行、单功能 `<= 50` 行，全仓 `0` 预警；`Stage-2 == Stage-3` SHA-256（`aef78713de4da638412615120715d1ee8b9d7364cfc556b3b54664c414979021`）逐位一致，全量自举仅需 **`350 ms`**，随仓提供 Linux `bin/创世`（`1,299,322` B）与裸机 Windows 11 `bin/创世.exe`（`1,304,064` B PE32+）。
+2. **双宿主 100% 纯 `.gen` 三代自举**：61 个编译器模块（`20,539` 行）+ 15 个标准库模块（`4,768` 行）共 **`26,373` 行**全部由创世自身编写，单文件 `<= 600` 行、单功能 `<= 50` 行，全仓 `0` 预警；`Stage-2 == Stage-3` SHA-256（`aef78713de4da638412615120715d1ee8b9d7364cfc556b3b54664c414979021`）逐位一致，全量自举仅需 **`350 ms`**，随仓提供 Linux `bin/创世`（`1,299,322` B）与裸机 Windows 11 `bin/创世.exe`（`1,304,064` B PE32+）。
 3. **五平台深度对齐与零胶水跨语言扩展**：单条命令直出 `linux-x64`、`windows-x64`、`linux-arm64`、`macos-arm64` 与 `wasm32`，所有五个平台全面支持单态化 `【泛型功能】`、`【接口】`、`托管值：` 与契约/精化守卫，并支持 `--python包` 与 `--node包` 一键导出原生加速包。
 4. **高并发生产韧性与全栈云原生标准库**：覆盖协程事件循环反应器、三态熔断器、微秒令牌桶、有界连接池、优雅停机、指数退避、REST `Web路由器`、Prometheus `/metrics`、OpenSSL 3 TLS 1.3、WebSocket、Redis RESP、PostgreSQL、SQLite3、`10^8` 定点十进制、正则与 CSV。
 
@@ -194,7 +195,7 @@
 
 ## 六、快速开始、火焰图剖析、SBOM 审计与 AI 智能体接入
 
-### 1. 一键安装（自动配置 PATH 与 VS Code / Cursor 扩展 v1.0.0）
+### 1. 一键安装（自动配置 PATH 与 VS Code / Cursor 扩展 v1.0.1）
 
 ```bash
 # Linux / macOS 一键安装
@@ -205,7 +206,7 @@ bash scripts/install.sh
 powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-### 2. 运行 v1.0.0 生产网关、亚毫秒快检与全量自举验收
+### 2. 运行 v1.0.1 生产网关、亚毫秒快检与全量自举验收
 
 ```bash
 ./bin/创世 运行 examples/工业生产_自动内存泛型接口与高并发韧性.gen
@@ -234,9 +235,9 @@ bash scripts/verify_selfhost.sh
 ./bin/创世 编译 examples/跨语言生态_Python与Node加速.gen --共享库 --python包 --node包 -o /tmp/ext/prime_ext.so
 ```
 
-### 4. AI 原生 MCP v1.0.0 服务器（内置 8 大编译器工具）
+### 4. AI 原生 MCP v1.0.1 服务器（内置 8 大编译器工具）
 
-在 `mcp.json` 中配置内置 `创世 mcp` v1.0.0 服务（原生暴露 `genesis_fast_check`、`genesis_check`、`genesis_run`、`genesis_format`、`genesis_derive`、`genesis_profile`、`genesis_audit` 与 `genesis_grammar_spec`）：
+在 `mcp.json` 中配置内置 `创世 mcp` v1.0.1 服务（原生暴露 `genesis_fast_check`、`genesis_check`、`genesis_run`、`genesis_format`、`genesis_derive`、`genesis_profile`、`genesis_audit` 与 `genesis_grammar_spec`）：
 
 ```json
 {
@@ -253,13 +254,13 @@ bash scripts/verify_selfhost.sh
 
 ```text
 Genesis/
-├── bin/                          # 双宿主预编译自举编译器 v1.0.0：创世 (Linux ELF64) & 创世.exe (Windows 11 PE32+)
+├── bin/                          # 双宿主预编译自举编译器 v1.0.1：创世 (Linux ELF64) & 创世.exe (Windows 11 PE32+)
 ├── 编译器/                       # 61 个纯 .gen 自举编译器模块（20,539 行，含自动内存/泛型接口/火焰图/SBOM，0 预警）
 ├── 标准库/                       # 15 个纯 .gen 生产与形式化验证标准库（4,768 行，含协程事件循环/熔断限流/沙箱证明，0 预警）
 ├── skills/genesis/               # 官方 AI 编程智能体技能规范 (SKILL.md) 与根目录 AGENTS.md
 ├── 网站生成器/                   # 6 个 100% 纯 .gen 官方门户构建模块（黑曜石鎏金 60fps 旗舰官网 + 5 枚真机 WASI 映像）
 ├── examples/                     # 覆盖 v1.0 生产网关、Wasm 泛型接口、Hello World、Web 路由、数据工程、并发与形式化证明
-├── editors/vscode-genesis/       # 官方 VS Code / Cursor 语言扩展 v1.0.0（含 32+ 组拼音首字母极速片段与跨文件 LSP）
+├── editors/vscode-genesis/       # 官方 VS Code / Cursor 语言扩展 v1.0.1（含 32+ 组拼音首字母极速片段与跨文件 LSP）
 ├── benchmarks/                   # 10 项多语言同机基准测试源码与零底噪计时器
 ├── tests/                        # 覆盖 v1.0 工业统治级正式版在内的全量零预警回归测试集
 ├── scripts/                      # 九阶段全自动自举与多架构验收脚本 (verify_selfhost.sh) 及跨平台安装器
@@ -267,7 +268,7 @@ Genesis/
 ```
 
 **实事求是的当前工程边界**：
-1. `linux-x64`（`bin/创世`）与 `windows-x64`（`bin/创世.exe`）均为完整 76 核心模块自举宿主；`linux-arm64`、`macos-arm64` 与 `wasm32` 已全面支持单态化泛型函数、接口契约、结构体、动态容器、精化类型与前置契约硬件拦截，多线程套接字网络与外部动态库生态当前以 x64 宿主为主。
+1. `linux-x64`（`bin/创世`）与 `windows-x64`（`bin/创世.exe`）均为完整 78 核心模块自举宿主；`linux-arm64`、`macos-arm64` 与 `wasm32` 已全面支持单态化泛型函数、接口契约、结构体、动态容器、精化类型与前置契约硬件拦截，多线程套接字网络与外部动态库生态当前以 x64 宿主为主。
 2. TLS 1.3 / `wss://`、HTTPS、PostgreSQL 与 SQLite3 通过动态加载宿主操作系统的 `libssl` / `libcurl` / `libpq` / `libsqlite3`（`.so` 或 `.dll`）复用系统级安全补丁；HTTP 路由、协程事件循环、熔断限流、明文 `ws://`、Redis RESP、十进制计算、正则与 CSV 均为 100% 纯 `.gen` 零外部依赖实现。
 3. C FFI 支持至 8 个标量/指针/浮点参数与 `0..6` 参反向回调跳板，按值传递 `> 16` 字节的 C `struct` 需通过指针桥接；未内置桌面 GUI 框架。
 

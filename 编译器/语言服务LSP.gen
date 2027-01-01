@@ -390,7 +390,7 @@
                 修改：行 = 0
             如果结束
             固定值：消息 = "[" + 错码 + "] " + 提取LSP文本字段{错文, "原因", 0} + "（修复建议：" + 提取LSP文本字段{错文, "修复建议", 0} + "）"
-            修改：诊断数组 = "[{\"range\":{\"start\":{\"line\":" + 行 转为文本 + ",\"character\":0},\"end\":{\"line\":" + 行 转为文本 + ",\"character\":80}},\"severity\":1,\"code\":\"" + 转义JSON文本{错码} + "\",\"source\":\"创世编译器 v1.0.0\",\"message\":\"" + 转义JSON文本{消息} + "\"}]"
+            修改：诊断数组 = "[{\"range\":{\"start\":{\"line\":" + 行 转为文本 + ",\"character\":0},\"end\":{\"line\":" + 行 转为文本 + ",\"character\":80}},\"severity\":1,\"code\":\"" + 转义JSON文本{错码} + "\",\"source\":\"创世编译器 v1.0.1\",\"message\":\"" + 转义JSON文本{消息} + "\"}]"
         如果结束
     如果结束
     如果：文件已存在{诊断文件}
@@ -532,7 +532,7 @@
     固定值：方法 = 提取LSP文本字段{消息, "method", 0}
     固定值：请求ID = 提取LSP请求ID片段{消息}
     如果：方法 = "initialize"
-        固定值：能力 = "{\"capabilities\":{\"textDocumentSync\":1,\"completionProvider\":{\"triggerCharacters\":[\"【\",\"：\",\"{\",\"的\"]},\"hoverProvider\":true,\"definitionProvider\":true,\"renameProvider\":true,\"documentFormattingProvider\":true},\"serverInfo\":{\"name\":\"genesis-lsp\",\"version\":\"1.0.0\"}}"
+        固定值：能力 = "{\"capabilities\":{\"textDocumentSync\":1,\"completionProvider\":{\"triggerCharacters\":[\"【\",\"：\",\"{\",\"的\"]},\"hoverProvider\":true,\"definitionProvider\":true,\"renameProvider\":true,\"documentFormattingProvider\":true},\"serverInfo\":{\"name\":\"genesis-lsp\",\"version\":\"1.0.1\"}}"
         发送LSP报文{"{\"jsonrpc\":\"2.0\",\"id\":" + 请求ID + ",\"result\":" + 能力 + "}"}
         返回
     如果结束
