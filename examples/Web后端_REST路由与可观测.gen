@@ -1,0 +1,36 @@
+（注释：创世 Genesis v14.0 通用示例 03 — 云原生 Web 微服务路由、结构化日志与 Prometheus 可观测指标）
+
+【导入模块："../标准库/微服务路由与可观测库.gen"】
+
+【功能：处理用户资料查询{请求体指针: 整数} 返回类型： 整数
+    固定值：入参 = 读取C字符串{请求体指针}
+    如果：入参 = "invalid"
+        抛出错误{"请求参数校验未通过"}
+    如果结束
+    返回：取文本指针{"{\"service\":\"genesis-api\",\"version\":\"14.0\",\"status\":\"active\"}"}
+功能结束】
+
+【单元测试："Web 路由器健康检查、REST 接口与 Prometheus /metrics 自检"
+    固定值：指标库 = 创建指标中心{}
+    累加计数器指标{指标库, "api_users_queries_total", "Total user profile queries", 12}
+    设置仪表盘指标{指标库, "worker_pool_ready", "Ready worker threads", 8}
+    固定值：服务路由 = 创建Web路由器{指标库}
+    注册Web路由{服务路由, "GET", "/api/v1/status", 取功能指针{"处理用户资料查询"}}
+
+    固定值：健康响应 = 分发HTTP路由请求{服务路由, "GET /healthz HTTP/1.1\r\nHost: localhost\r\n\r\n"}
+    验证：正则匹配{健康响应, "200 OK"}
+
+    固定值：接口响应 = 分发HTTP路由请求{服务路由, "GET /api/v1/status HTTP/1.1\r\nHost: localhost\r\n\r\n"}
+    验证：正则匹配{接口响应, "\"service\":\"genesis-api\""}
+
+    固定值：监控响应 = 分发HTTP路由请求{服务路由, "GET /metrics HTTP/1.1\r\nHost: localhost\r\n\r\n"}
+    验证：正则匹配{监控响应, "api_users_queries_total 12"}
+单元测试结束】
+
+【主程序
+    可变值：标签 = 创建列表{文本, 2}
+    修改：标签 = 列表追加{标签, "module"}
+    修改：标签 = 列表追加{标签, "http-gateway"}
+    固定值：日志 = 格式化结构化日志{"INFO", "req-20270101-01", "云原生 Web 路由服务初始化完成", 标签}
+    输出一行{日志}
+主程序结束】

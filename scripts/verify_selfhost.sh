@@ -328,16 +328,28 @@ assert_zero_warnings "$TMP_DIR/ms.err" "微服务路由与可观测库.gen"
 assert_zero_warnings "$TMP_DIR/v14.err" "全生态破圈与全生产v14自检.gen"
 
 echo "=== [8/8] 验证官方交互门户 docs/index.html 内嵌真实 WASI WebAssembly 字节码与 #code= 分享引擎完整性 ==="
+for EX_FILE in \
+  examples/你好世界_快速上手.gen \
+  examples/数据结构_算法与泛型容器.gen \
+  examples/Web后端_REST路由与可观测.gen \
+  examples/数据处理_十进制与正则CSV.gen \
+  examples/并发系统_多线程与错误回溯.gen \
+  examples/跨语言生态_Python与Node加速.gen; do
+  ./bin/创世 运行 "$EX_FILE" 2>"$TMP_DIR/ex_chk.err"
+  assert_zero_warnings "$TMP_DIR/ex_chk.err" "$EX_FILE"
+done
+
 python3 - << 'PYEOF'
 import re, base64
 html = open("docs/index.html", "r", encoding="utf-8").read()
-assert "创世 GENESIS v14.0" in html and "sharePlaygroundLink()" in html and "runBrowserWasi(" in html
-for key in ["order", "structwasm", "magic"]:
+assert "创世 Genesis v14.0" in html and "shareStudioLink()" in html and "executeRealBrowserWasi(" in html
+assert "期货订单" not in html, "found legacy trading example in portal!"
+for key in ["hello", "tasks", "primes"]:
     m = re.search(rf"{key}:\s*'([A-Za-z0-9+/=]+)'", html)
     assert m, f"missing embedded wasm for {key}"
     raw = base64.b64decode(m.group(1))
     assert raw[:8] == b"\x00asm\x01\x00\x00\x00", f"invalid wasm magic for {key}"
-print("【官方门户 docs/index.html 内嵌 3 枚真实 WebAssembly 1.0 映像与分享引擎校验通过】")
+print("【官方旗舰门户 docs/index.html 内嵌 3 枚通用真机 WebAssembly 映像与 0 交易术语校验通过】")
 PYEOF
 
 echo "【创世 v14.0 全部 8 大阶段、全仓 0 QA 预警、五平台+Wasm原生直出、Python/Node扩展与全生产套件 100% 验证通过】"
