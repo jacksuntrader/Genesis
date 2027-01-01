@@ -1,21 +1,68 @@
-name: Genesis CI
+name: Genesis v1.0.7 LTS 3-OS Hardware Matrix CI
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
+
 jobs:
-  verify:
+  verify-linux-x64:
+    name: Linux x86-64 (9-Stage Self-Host, DWARF/DAP, Fuzz/Sanitizer, SQLite Binary, QEMU ARM64 & WASI)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure runtime C libraries, QEMU ARM64 & binary audit tools (SQLite3, OpenSSL 3, libcurl, libpq5, binutils, qemu-user)
+      - name: Ensure runtime C libraries, QEMU ARM64 & binary audit tools
         run: |
-          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! ldconfig -p | grep -q 'libpq\.so\.5' || ! command -v objdump >/dev/null 2>&1 || ! command -v qemu-aarch64 >/dev/null 2>&1; then
+          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! ldconfig -p | grep -q 'libpq\.so\.5' || ! command -v objdump >/dev/null 2>&1 || ! command -v addr2line >/dev/null 2>&1 || ! command -v qemu-aarch64 >/dev/null 2>&1; then
             sudo apt-get update && sudo apt-get install -y libsqlite3-0 libcurl4 openssl libpq5 binutils qemu-user
           fi
-      - name: Run 8-stage self-hosting, 0-QA-warning, 5-target (x64/Win11/ARM64/macOS/Wasm32), Python/Node & MCP verification
+      - name: Run full v1.0.7 self-hosting, 0-QA-warning, 5-target & production verification suite
         run: |
           chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh scripts/run_benchmarks.sh scripts/install.sh
           bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"
+      - name: Build native Apple Silicon macOS-ARM64 Mach-O artifact for real M-series hardware test
+        run: |
+          mkdir -p /tmp/macos_arm64_out
+          ./bin/创世 编译 --免测 --目标 macos-arm64 examples/跨平台_多架构原生示例.gen -o /tmp/macos_arm64_out/genesis_macos_arm64_probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64-macho-probe
+          path: /tmp/macos_arm64_out/genesis_macos_arm64_probe
+
+  verify-windows-x64:
+    name: Windows x86-64 (Bare-Metal 创世.exe 3-Stage Self-Hosting & Native PE32+ Execution)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bare-metal Windows 3-stage self-hosting (Stage-2.exe == Stage-3.exe) & 0-warning QA audit
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          .\bin\创世.exe 编译 编译器/创世主程序.gen -o "$env:RUNNER_TEMP\genesis_win_s1.exe"
+          & "$env:RUNNER_TEMP\genesis_win_s1.exe" 编译 编译器/创世主程序.gen -o "$env:RUNNER_TEMP\genesis_win_s2.exe"
+          & "$env:RUNNER_TEMP\genesis_win_s2.exe" 编译 编译器/创世主程序.gen -o "$env:RUNNER_TEMP\genesis_win_s3.exe"
+          $h2 = (Get-FileHash "$env:RUNNER_TEMP\genesis_win_s2.exe" -Algorithm SHA256).Hash
+          $h3 = (Get-FileHash "$env:RUNNER_TEMP\genesis_win_s3.exe" -Algorithm SHA256).Hash
+          Write-Host "Windows Stage-2 SHA256: $h2"
+          Write-Host "Windows Stage-3 SHA256: $h3"
+          if ($h2 -ne $h3) { throw "Windows Stage-2.exe and Stage-3.exe are not bit-identical!" }
+          & "$env:RUNNER_TEMP\genesis_win_s3.exe" 体检 编译器/创世主程序.gen
+          & "$env:RUNNER_TEMP\genesis_win_s3.exe" 编译 --免测 examples/跨平台_多架构原生示例.gen -o "$env:RUNNER_TEMP\xplat_win.exe"
+          & "$env:RUNNER_TEMP\xplat_win.exe"
+
+  verify-macos-arm64:
+    name: macOS 14 Apple Silicon (Native M-Series ARM64 Mach-O Execution)
+    needs: verify-linux-x64
+    runs-on: macos-14
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-arm64-macho-probe
+          path: /tmp/macos_arm64_run
+      - name: Sign & execute zero-LLVM Genesis Mach-O ARM64 binary on Apple Silicon
+        run: |
+          chmod +x /tmp/macos_arm64_run/genesis_macos_arm64_probe
+          file /tmp/macos_arm64_run/genesis_macos_arm64_probe
+          codesign -s - --force /tmp/macos_arm64_run/genesis_macos_arm64_probe
+          /tmp/macos_arm64_run/genesis_macos_arm64_probe

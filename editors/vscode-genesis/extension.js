@@ -1,4 +1,4 @@
-// 创世 (Genesis) v13.0 — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP 客户端扩展（支持 Linux/macOS/Windows 11 原生创世.exe）
+// 创世 (Genesis) v1.0.7 LTS — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP + DAP 断点调试客户端扩展
 const vscode = require('vscode');
 const cp = require('child_process');
 const path = require('path');
@@ -46,7 +46,7 @@ class GenesisStdioLspClient {
         );
         const item = new vscode.Diagnostic(r, d.message, vscode.DiagnosticSeverity.Error);
         item.code = d.code;
-        item.source = d.source || '创世编译器 v13.0';
+        item.source = d.source || '创世编译器 v1.0.7 LTS';
         return item;
       });
       this.diagCollection.set(uri, diags);
@@ -195,6 +195,11 @@ async function activate(context) {
         ));
       }
     }),
+    vscode.debug.registerDebugAdapterDescriptorFactory('genesis', {
+      createDebugAdapterDescriptor() {
+        return new vscode.DebugAdapterExecutable(resolveCompilerBinary(), ['调试服务']);
+      }
+    }),
     vscode.commands.registerCommand('genesis.runCurrentFile', () => {
       const ed = vscode.window.activeTextEditor;
       if (!ed) return;
@@ -208,6 +213,13 @@ async function activate(context) {
       const term = vscode.window.createTerminal('创世 QA 体检');
       term.show();
       term.sendText(`"${resolveCompilerBinary()}" 体检 "${ed.document.fileName}"`);
+    }),
+    vscode.commands.registerCommand('genesis.fuzzCurrentFile', () => {
+      const ed = vscode.window.activeTextEditor;
+      if (!ed) return;
+      const term = vscode.window.createTerminal('创世 模糊测试');
+      term.show();
+      term.sendText(`"${resolveCompilerBinary()}" 模糊测试 "${ed.document.fileName}" --轮数 256`);
     })
   );
 }

@@ -1,8 +1,8 @@
 ---
 name: genesis
-description: Write, verify, format, derive, profile, audit, and cross-compile production programs in 创世 (Genesis) v1.0.6 LTS — the zero-LLVM 100% self-hosted Chinese native systems programming language with Zero-GC recursive scope Drop Trees, hardware-atomic Arc, per-thread TLS exception isolation, generic structs, payload algebraic enums, dynamic interfaces, lexical closures, stateful epoll coroutines, streaming HTTP/1.1, SemVer dependency solving, and 5-target native compilation.
+description: Write, verify, format, derive, profile, audit, and cross-compile production programs in 创世 (Genesis) v1.0.7 LTS — the zero-LLVM 100% self-hosted Chinese native systems programming language with Zero-GC recursive scope Drop Trees, hardware-atomic Arc, per-thread TLS exception isolation, generic structs, payload algebraic enums, dynamic interfaces, lexical closures, stateful epoll coroutines, streaming HTTP/1.1, SemVer dependency solving, and 5-target native compilation.
 ---
-# 创世 (Genesis) v1.0.6 LTS Production Coding Agent Skill
+# 创世 (Genesis) v1.0.7 LTS Production Coding Agent Skill
 
 ## 1. Grammar & Type System Rules
 1. **Tri-Bracket Physical Isolation** (half-width `[...]` and `(注释:...)` accepted with `--宽松` or `./bin/创世 格式化 <file.gen>`):
@@ -31,10 +31,16 @@ description: Write, verify, format, derive, profile, audit, and cross-compile pr
 3. **Zero-Warning Scale Gate**:
    - Every `.gen` file `<= 600` lines, every function `<= 50` lines, and include at least one `【单元测试："..." ... 单元测试结束】`.
 
-## 2. Production CLI & MCP Toolchain (`v1.0.6`)
+## 2. Production CLI & MCP Toolchain (`v1.0.7`)
 - Sub-millisecond incremental check: `./bin/创世 快检 file.gen --ai --宽松`
 - Cached dependency-DAG native build: `./bin/创世 编译 app.gen --缓存 -o out`
 - SemVer transitive dependency solver: `./bin/创世 包 解析`
 - Native SVG FlameGraph profiler: `./bin/创世 剖析 file.gen -o flame.svg --ai`
 - CycloneDX 1.5 SBOM & secret scanner: `./bin/创世 审计 file.gen -o sbom.json --ai`
 - 5-target native build: `./bin/创世 编译 app.gen --目标 linux-x64|windows-x64|linux-arm64|macos-arm64|wasm32 -o out`
+
+## v1.0.7 Production Additions
+- `./bin/创世 模糊测试 <file.gen> --轮数 256` — Coverage-guided PRNG corpus mutation fuzzer with tail redzone canary memory sanitizer.
+- `./bin/创世 调试服务` — Native stdio Debug Adapter Protocol (DAP) server for VS Code `F5` source-level debugging; pair with `--调试符号` for statement-level DWARF v4 `.debug_line` (`addr2line`), `DW_OP_fbreg` local variable offsets, and Win64 COFF `.symtab`.
+- `./bin/创世 绑定 <header.h> -o <out.gen>` — Deep C header bindgen supporting `enum`, `union`, fixed-size array fields, `struct` alignment, and 8-arg FFI wrappers.
+- `./bin/创世 包 签名 <pkg_dir>` — Generates SHA-256 publisher package signature enforced during `创世 包 解析` (`E-PKG-009` on tamper).
