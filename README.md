@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/genesis_hero_banner.svg" alt="创世 (Genesis) v14.0 官方科技旗舰主视觉" width="100%" />
+<img src="docs/assets/genesis_hero_banner.jpg" alt="创世 (Genesis) 官方黑曜石鎏金主视觉海报" width="100%" />
 
 # 创世（Genesis）v14.0
 
@@ -153,7 +153,7 @@
 ## 四、编译器架构与五平台全生态
 
 <div align="center">
-<img src="docs/assets/ecosystem_architecture_v14.svg" alt="创世 Genesis v14.0 全栈编译器架构与多语言破圈生态全景" width="100%" />
+<img src="docs/assets/ecosystem_architecture_v14.png" alt="创世 Genesis v14.0 全栈编译器架构与多语言破圈生态全景" width="100%" />
 </div>
 
 ### v14.0 核心技术架构亮点
@@ -166,7 +166,7 @@
 ## 五、六大主流语言同机 ABBA 性能实测
 
 <div align="center">
-<img src="docs/assets/bench_mainstream_languages.svg" alt="创世 Genesis v14.0 vs 六大主流编程语言同机实测" width="100%" />
+<img src="docs/assets/bench_mainstream_languages.png" alt="创世 Genesis v14.0 vs 六大主流编程语言同机实测" width="100%" />
 </div>
 
 所有基准均在同一台 `Intel Xeon 6985P-C`（Linux x86-64，GCC/G++ 12.2.0 `-O3`，Rustc 1.100.1 `-O3`，OpenJDK 17.0.21，Node.js 18.20.4，Python 3.11.2）上通过 `benchmarks/harness/measure.c`（`vfork + execvp + wait4`）采集，采用 **ABBA 交替轮次中位数**并严格核验所有语言输出校验和 **100% 一致**：
@@ -249,7 +249,7 @@ Genesis/
 ├── bin/                          # 双宿主预编译自举编译器：创世 (Linux ELF64) & 创世.exe (Windows 11 PE32+)
 ├── 编译器/                       # 57 个纯 .gen 自举编译器模块（19,071 行，0 QA 预警）
 ├── 标准库/                       # 13 个纯 .gen 生产级标准库模块（4,036 行，0 QA 预警）
-├── 网站生成器/                   # 6 个纯 .gen 官网与矢量架构图构建模块（生成 Basecoat (shadcn/ui) + Geist 极简建筑网格 门户）
+├── 网站生成器/                   # 6 个 100% 纯 .gen 官方门户构建模块（零框架黑曜石鎏金 60fps 旗舰官网 + 真机 WASI 演练场）
 ├── examples/                     # 覆盖 Hello World、数据结构、Web 路由、数据处理、并发回溯与跨语言加速示例
 ├── editors/vscode-genesis/       # 官方 VS Code / Cursor 语言扩展 v14.0.0（含 28 组拼音首字母极速片段）
 ├── benchmarks/                   # 10+ 项多语言同机基准测试源码与零底噪计时器

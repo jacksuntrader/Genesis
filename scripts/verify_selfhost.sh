@@ -327,7 +327,7 @@ assert_zero_warnings "$TMP_DIR/ms.err" "微服务路由与可观测库.gen"
 ./bin/创世 运行 tests/全生态破圈与全生产v14自检.gen 2>"$TMP_DIR/v14.err"
 assert_zero_warnings "$TMP_DIR/v14.err" "全生态破圈与全生产v14自检.gen"
 
-echo "=== [8/8] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证 Basecoat (shadcn/ui) + Geist 极简建筑网格 门户与真机 WASI 字节码 ==="
+echo "=== [8/8] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与真机 WASI 字节码 ==="
 for EX_FILE in \
   examples/你好世界_快速上手.gen \
   examples/数据结构_算法与泛型容器.gen \
@@ -344,8 +344,8 @@ assert_zero_warnings "$TMP_DIR/portal_qa.err" "构建官方门户.gen(体检)"
 ./bin/创世 运行 网站生成器/构建官方门户.gen 2>"$TMP_DIR/portal_run.err"
 assert_zero_warnings "$TMP_DIR/portal_run.err" "构建官方门户.gen(运行)"
 test -s docs/index.html
-test -s docs/assets/genesis_hero_banner.svg
-test -s docs/assets/ecosystem_architecture_v14.svg
-test -s docs/assets/bench_mainstream_languages.svg
+test -s docs/assets/genesis_hero_banner.jpg
+test -s docs/assets/ecosystem_architecture_v14.png
+test -s docs/assets/bench_mainstream_languages.png
 
 echo "【创世 v14.0 全部 8 大阶段、全仓 76 模块 0 QA 预警、五平台+Wasm原生直出、纯创世官网生成器与全生产套件 100% 验证通过】"
