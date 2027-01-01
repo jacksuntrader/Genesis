@@ -1,0 +1,66 @@
+{
+  "name": "vscode-genesis",
+  "displayName": "创世 (Genesis) 中文系统编程语言",
+  "description": "创世 (Genesis) v12.0 官方 VS Code / Cursor 语言扩展：语法高亮、中文指令代码片段与内置原生 LSP 实时诊断/智能补全/悬停签名/定义跳转",
+  "version": "12.0.0",
+  "publisher": "genesis-lang",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:genesis"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "genesis",
+        "aliases": [
+          "创世 (Genesis)",
+          "Genesis",
+          "genesis"
+        ],
+        "extensions": [
+          ".gen"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "genesis",
+        "scopeName": "source.genesis",
+        "path": "./syntaxes/genesis.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "genesis",
+        "path": "./snippets/genesis.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "genesis.runCurrentFile",
+        "title": "创世：编译并运行当前 .gen 文件"
+      },
+      {
+        "command": "genesis.checkCurrentFile",
+        "title": "创世：执行 QA 全面体检"
+      }
+    ],
+    "configuration": {
+      "title": "创世 (Genesis)",
+      "properties": {
+        "genesis.compilerPath": {
+          "type": "string",
+          "default": "创世",
+          "description": "创世自举编译器可执行文件路径（如 /usr/local/bin/创世 或工作区 ./bin/创世）"
+        }
+      }
+    }
+  }
+}

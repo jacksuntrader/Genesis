@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "创世 (Genesis)",
+  "scopeName": "source.genesis",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#top_declarations" },
+    { "include": "#control_keywords" },
+    { "include": "#types" },
+    { "include": "#builtins" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.genesis",
+          "begin": "（注释：",
+          "end": "）"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.genesis",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.genesis",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "top_declarations": {
+      "patterns": [
+        {
+          "name": "keyword.declaration.genesis",
+          "match": "【(导入模块|全局常量|全局变量|数据结构|功能|主程序|单元测试|压力测试)|((数据结构结束|功能结束|主程序结束|单元测试结束|压力测试结束)】)"
+        }
+      ]
+    },
+    "control_keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.genesis",
+          "match": "\\b(固定值|可变值|修改|如果|否则如果|否则|如果结束|循环|并行循环|循环结束|并行循环结束|跳出循环|下一轮循环|返回|返回类型|要求|确保|验证|产出|新建|新建对象|从|到|增加|减少|且|或|非)\\b|(固定值：|可变值：|修改：|如果：|否则如果：|否则：|循环：|并行循环：|返回：|返回类型：|要求：|确保：|验证：|产出：)"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.genesis",
+          "match": "(整数列表|小数列表|文本列表|字节缓冲区|字节缓冲|整数|小数|真假|文本|无)"
+        },
+        {
+          "name": "constant.language.boolean.genesis",
+          "match": "\\b(真|假)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.genesis",
+          "match": "(输出一行|输出错误|输出|退出程序|创建整数列表|创建小数列表|创建文本列表|创建字节缓冲区|扩容|缓冲转文本|截取文本|读取字节|写入字节|启动线程|等待线程|创建互斥锁|加锁|解锁|取功能指针|调用功能指针|取引用地址|原子读取列表项|原子写入列表项|原子增加列表项|原子比较交换列表项|读取环境变量|获取工作目录|创建目录|追加写入文件|读取文件文本|写入文件|删除文件|文件已存在|当前时间戳毫秒|当前纳秒|休眠毫秒|读取标准输入|加载动态库|查找动态符号|调用C六参函数|调用C整数函数|调用C小数函数)"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.genesis",
+          "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+        }
+      ]
+    }
+  }
+}

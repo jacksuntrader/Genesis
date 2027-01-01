@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="docs/assets/genesis_hero_banner.jpg" alt="创世 (Genesis) v11.0 官方主视觉海报" width="100%" />
+<img src="docs/assets/genesis_hero_banner.jpg" alt="创世 (Genesis) v12.0 官方主视觉海报" width="100%" />
 
-# 创世（Genesis）v11.0
+# 创世（Genesis）v12.0
 
 **纯中文自然语言自举系统编程语言 · 零 LLVM 直出四平台原生机器码（Linux/Windows x64 · Linux/macOS ARM64）**
 
-[![Self-Hosted](https://img.shields.io/badge/自举纯度-100%25%20.gen%20(13492%20LoC)-111111?style=flat-square)](#四快速开始交叉编译与系统生态)
-[![Targets](https://img.shields.io/badge/原生后端-Linux%2FWin%20x64%20%7C%20Linux%2FmacOS%20ARM64-c82829?style=flat-square)](#3-跨平台交叉编译调试符号异步网络c-ffi-与包管理)
+[![Self-Hosted](https://img.shields.io/badge/自举纯度-100%25%20.gen%20(16121%20LoC)-111111?style=flat-square)](#四快速开始交叉编译与全栈生产生态)
+[![Targets](https://img.shields.io/badge/原生后端-四平台结构容器%20%2B%20macOS内嵌签名-c82829?style=flat-square)](#2-四平台原生交叉编译与-macos-arm64-内嵌签名)
 [![Benchmark](https://img.shields.io/badge/同机实测-10%2F10%20全胜%20C%20%2F%20C%2B%2B20%20%2F%20Rust-15803d?style=flat-square)](#三多语言基准测试与客观技术归因)
 [![Min Binary](https://img.shields.io/badge/最小静态体积-127%20Bytes-0f766e?style=flat-square)](#1-工程底座对比编译体积启动与内存底噪)
 [![Portal](https://img.shields.io/badge/官方门户-jacksuntrader.github.io%2FGenesis-b45309?style=flat-square)](https://jacksuntrader.github.io/Genesis/)
@@ -17,16 +17,19 @@
 
 ## 一、项目定位
 
-**创世（Genesis）** 是一门以**中文自然语言可读性**为第一设计准则、同时具备**系统级原生执行性能**与**多平台零依赖交叉编译能力**的自举编程语言（官方交互门户：[https://jacksuntrader.github.io/Genesis/](https://jacksuntrader.github.io/Genesis/)）。
+**创世（Genesis）** 是一门以**中文自然语言可读性**为第一设计准则、同时具备**系统级原生执行性能**与**全平台零依赖生产级生态**的自举编程语言（官方交互门户：[https://jacksuntrader.github.io/Genesis/](https://jacksuntrader.github.io/Genesis/)）。
 
-传统编程语言长期存在一道工程鸿沟：以 C、C++、Rust 为代表的系统语言贴近硬件，但充斥大量抽象符号（`->`、`::`、`&mut`、生命周期标注与隐式优先级），普通人阅读门槛极高，大模型自动生成代码时也容易因括号嵌套与符号歧义产生语法或逻辑错误；以 Python、JavaScript 为代表的脚本语言易于读写，但依赖数十至上百 MB 的运行时虚拟机，在密集计算场景下存在显著的性能与内存折损。
+传统编程语言长期存在一道工程鸿沟：以 C、C++、Rust 为代表的系统语言贴近硬件，但充斥大量抽象符号（`->`、`::`、`&mut`、生命周期标注与隐式优先级），普通人阅读门槛极高，大模型自动生成代码时也容易因括号嵌套与符号歧义产生语法或逻辑错误；以 Python、JavaScript 为代表的脚本语言易于读写，但依赖数十至上百 MB 的运行时虚拟机，在密集计算与高并发场景下存在显著的性能与内存折损。
 
-创世 v11.0 从底层编译器、硬件微内核与系统工具链三个维度完整闭环了这一鸿沟：
+创世 v12.0 从底层编译器、跨平台容器与代码签名、硬件微内核、共享堆多线程与 TLS 1.3 安全传输以及 IDE 语言服务五个维度完整闭环了这一鸿沟：
 
 - **自然语言第一性**：全面采用完整语义中文指令词与日常数学公式符号（`+`、`-`、`×`、`/`、`%`、`=`、`≠`、`>=`、`<=`），在编译期直接拦截 `.`、`[]`、`->`、`+=`、`==`、`!=` 等程序员专用黑话符号。
 - **确定性防错语法锁**：首创**三括号物理隔离**与**全指令两级硬锁**，任何缩写指令、跨层级块混用或未编写单元测试的生产代码均在编译期被直接阻断，为人工编写与 AI 辅助编程提供底层确定性保障。
-- **100% 纯 `.gen` 零依赖自举与四平台直出**：编译器（35 个模块，11,807 行 `.gen`）与标准库（7 个模块，1,685 行 `.gen`，总计 **13,492 行**）100% 由创世语言自身编写完成，**不依赖 LLVM、GCC/Clang、Python 或任何外部汇编器/链接器**，通过三代自举（`Stage-2 == Stage-3`）SHA-256 位级一致性验证，并支持单条命令原生直出 **Linux x86-64（ELF64）**、**Windows x86-64（PE32+ `.exe`）**、**Linux ARM64（AArch64 ELF64）** 与 **macOS Apple Silicon（ARM64 Mach-O 64）** 可执行文件，以及标准 **Linux `.so` / Windows `.dll` 原生 C-ABI 动态共享库（`--共享库`）与配套 `.h` C/C++ 头文件**。
-- **运行期硬件指令集自动分发与全栈生态**：内建 `CPUID + XGETBV` 运行期硬件探测与零扩展标量回退（老旧 x86-64 CPU 零 `SIGILL` 崩溃风险且保持 IEEE-754 `0-ULP` 一致），并原生提供 **DWARF v4 源码级调试符号（`--调试符号`）**、**Linux `epoll` 非阻塞异步网络 I/O**、**外部 C 动态链接库（`dlopen`/`dlsym`）FFI** **Alpine `musl` / 多版本 `glibc` 容器兼容（`--musl`）**、**12-Factor 环境变量/日志/目录原语**、**SQLite3 数据库驱动、容错 JSON 配置中心、HTTP/1.1 微服务标准库**以及**内置包管理器（`创世 包`）**。
+- **100% 纯 `.gen` 零依赖自举与四平台全容器直出**：编译器（40 个模块，13,918 行 `.gen`）与标准库（9 个模块，2,203 行 `.gen`，总计 **16,121 行**）100% 由创世语言自身编写完成，**不依赖 LLVM、GCC/Clang、Python 或任何外部汇编器/链接器**，通过三代自举（`Stage-2 == Stage-3`，SHA-256 `695fc386c8842156...`）位级一致性验证。单条命令即可原生直出 **Linux x86-64（ELF64）**、**Windows x86-64（PE32+ `.exe`）**、**Linux ARM64（AArch64 ELF64）**、**macOS Apple Silicon（内嵌 `LC_CODE_SIGNATURE` 硬件 SHA-256 页哈希签名的 ARM64 Mach-O 64，拷入 Mac 免 `codesign` 即点即跑）** 以及 **Linux `.so` / Windows `.dll` 原生 C-ABI 动态共享库（`--共享库`）与 `.h` 头文件**，且四大平台与 `.so` 全面对齐**嵌套 `【数据结构】` 复合对象与动态 `扩容` 列表/字节缓冲区**。
+- **生产全栈运行时（共享堆多线程池 · TLS 1.3 / HTTPS · SQLite3 · LSP 语言服务）**：
+  - **共享内存多线程与硬件原子微内核**：双模态 OS 线程引擎（纯静态零 `libc` 程序直调内核 `sys_clone` + `SYS_futex`；动态 FFI 程序自动桥接 `pthread_create` 保障每线程独立 `%fs` TLS 与 `tcache` 安全），内置线程安全堆分配锁、硬件 `LOCK XADD` / `LOCK CMPXCHG` 无锁原子原语、内核三态 `futex` 互斥锁与长驻共享堆 `线程池`。
+  - **原生 HTTPS 客户端与 OpenSSL 3 TLS 1.3 加密服务端/客户端**：`标准库/HTTPS与安全传输库.gen` 直连 `libssl.so.3`（TLS 1.3 双向握手、X.509 证书链校验与加密收发）与 `libcurl.so.4`（CA 强校验 HTTPS GET / POST JSON）。
+  - **内置 LSP 语言服务与 VS Code / Cursor 插件**：编译器直接内置 `创世 语言服务`（JSON-RPC 2.0 `stdio` 守护进程，毫秒级实时语法/类型诊断、中文关键字与用户符号补全、悬停签名提示与定义跳转），并随仓附带零外部 npm 依赖的 `editors/vscode-genesis/` 插件。
 
 ## 二、核心语言与编译器架构
 
@@ -71,22 +74,23 @@
 与主流系统语言编写同等结构与属性访问的直观对比：
 
 - **C++20 / Rust 传统符号写法**：`if (order->price >= 0.0 && order->qty >= 0) { return order->price * static_cast<double>(order->qty) * mult; }`
-- **创世自然语言写法**：属性访问写作 `订单的成交单价`，列表下标写作 `列表的第 1 项`（1 基自然序数），变量修改写作 `修改：累计值 增加 1`，所有指令均强制保留完整语义原词（禁止 `注`、`令`、`设`、`完` 等单字缩写）。
+- **创世自然语言写法**：属性访问写作 `订单的成交单价`，列表下标写作 `列表的第 1 项`（1 基自然序数），动态追加写作 `修改：列表 扩容 新项`，变量修改写作 `修改：累计值 增加 1`，所有指令均强制保留完整语义原词（禁止 `注`、`令`、`设`、`完` 等单字缩写）。
 
-### 3. 编译器底层关键机制（v11.0 生产兼容全面升级）
+### 3. 编译器底层关键机制（v12.0 全平台全栈生产升级）
 
 1. **编译期强制 QA 测试门禁（`E-QA-004`）**：默认编译模式下，任何 `.gen` 源码若未包含 `【单元测试：...】` 或 `【压力测试：...】`，编译器将拒绝生成生产二进制；编译过程中编译器会在内存构建 16 字节栈对齐的测试映像并实际执行全部断言与契约，全部通过后才输出目标机器码（一次性脚本可通过 `--免测` 显式豁免）。
-2. **四平台零工具链原生机器码后端（`--目标`）**：无需安装交叉 GCC、MinGW、LLVM 或 macOS SDK，编译器直接按目标 ABI 编码发射原生指令与可执行封装头：
-   - `linux-x64`（默认）：System V AMD64 静态单段 ELF64（最小合法可执行体仅 **127 字节**；纯计算任务 **0 次 `mmap`**，内置 8MB 惰性 Slab 内存池），调用外部 C 动态库时自动切换为 64 字节对齐的 `PT_INTERP` + `PT_DYNAMIC` 动态链接 ELF64。
-   - `windows-x64`：Microsoft x64 ABI 原生 PE32+ 控制台 `.exe` 与 `.dll` 动态共享库（支持完整 64 位 IEEE-754 `小数` 运算与格式化打印，内置 `.idata` 直连 `KERNEL32.dll` 14 项系统 API：堆内存与动态文本拼接、环境变量、文件读写、休眠及 `LoadLibraryA`/`GetProcAddress` 动态库调用）。
-   - `linux-arm64`：ARMv8-A AArch64 静态 ELF64（`EM_AARCH64`，直调 Linux ARM64 内核 `svc #0`）。
-   - `macos-arm64`：Apple Silicon ARM64 Mach-O 64 位原生 PIE 可执行文件（`LC_MAIN` + `LC_LOAD_DYLINKER` + 系统调用桩）。
-3. **运行期 `CPUID + XGETBV` 动态指令集分发与零扩展标量回退**：`微内核扩展与回退.gen` 在首次调用硬件原语时自动通过 `CPUID` 与 `XGETBV`（校验 OS `XCR0` 的 YMM/ZMM 寄存器保存位）生成硬件能力掩码（`SSE4.2+CRC32C` / `AVX2+BMI2` / `AVX-512F+VL` / `SHA-NI`）。在具备新指令集的服务器上自动启用 `AVX-512F` 曼德博/谱范数、32-YMM 零栈溢出五体积分与 `SHA-NI` 微内核；在不支持对应扩展的老旧 x86-64 处理器（或调用 `设置硬件加速掩码{0}` 强制回退）时，无缝切换至纯基础 x86-64 标量实现，所有算子输出保持 **100% 逐位 / `0-ULP` 一致**。
-4. **L2 分块 4 字节流式基数排序与小定长循环无分支展开**：`高速容器与排序库.gen` 与 `微内核扩展与回退.gen` 引入单次扫描预检有序度、顶层 256 路流式分桶加 L2 缓存驻留三趟 8-bit 基数排序（全 64 位有符号正负域自适应回退 6×11-bit 基数核）；`代数循环折叠.gen` 新增 `1..8` 步编译期定长循环完全展开与证明守卫 $O(\log N)$ 模幂折叠。
-5. **DWARF v4 源码级调试符号、异步 `epoll` 网络、C 动态库 FFI 与包管理**：
-   - `--调试符号`（或 `-g` / `--debug`）：直接生成 ELF `.symtab`、`.strtab` 及 DWARF v4 `.debug_info` / `.debug_line` 行号状态机，`gdb`、`perf` 与 `addr2line -f -e` 可直接解析回中文函数名与 `.gen:行号`。
-   - `标准库/异步网络与跨库.gen`：封装非阻塞 TCP 监听/连接/收发与 Linux `epoll_create1` / `epoll_ctl` / `epoll_pwait` 异步事件循环，以及 `dlopen` / `dlsym` C 动态库符号绑定。
-   - `编译器/包管理器.gen`：内置 `创世 包 初始化 / 安装 / 列表` 工作流与 `【导入模块："@包名/模块.gen"】` 作用域模块解析。
+2. **四平台全容器原生后端（`--目标`）与 Apple Silicon 内嵌 Ad-Hoc 代码签名**：无需安装交叉 GCC、MinGW、LLVM 或 macOS `codesign` 工具，编译器直接发射原生指令、复合结构体与 2 倍容量自动增长动态容器（`整数列表`、`小数列表`、`文本列表`、`字节缓冲区`、`扩容`、`文本 + 文本`）：
+   - `linux-x64`（默认）：System V AMD64 静态单段 ELF64（最小合法可执行体仅 **127 字节**；内置线程安全 8MB 惰性 Slab 内存池），或 `PT_INTERP` + `PT_DYNAMIC` 动态链接 ELF64（兼容 `glibc` 与 `--musl` Alpine 容器）及位置无关 `.so` 动态库。
+   - `windows-x64`：Microsoft x64 ABI 原生 PE32+ `.exe` 与 `.dll` 动态共享库（直连 `KERNEL32.dll` `GetProcessHeap`/`HeapAlloc` 实现结构体、动态扩容列表与文本拼接，支持文件读写、环境变量与 DLL 加载）。
+   - `linux-arm64`：ARMv8-A AArch64 静态 ELF64（`EM_AARCH64`，基于 `SYS_brk(214)` 原生堆分配器驱动嵌套结构体与动态扩容列表）。
+   - `macos-arm64`：Apple Silicon ARM64 Mach-O 64 位原生可执行文件，内置 `mmap(MAP_ANON)` 堆分配器，并在 `__LINKEDIT` 段末尾直接由编译器硬件 `SHA-256` 微内核逐 4KB 页计算哈希生成 **`LC_CODE_SIGNATURE`（`CS_SuperBlob` `0xFADE0CC0` + `CS_CodeDirectory` `0xFADE0C02`，`CS_ADHOC | CS_LINKER_SIGNED`）**，拷入苹果电脑无需手工签名即可直接运行。
+3. **双模态共享堆多线程、硬件 `LOCK` 原子与内核 `futex` 互斥锁**：
+   - 运行时堆分配器（`__rt_alloc` / `__rt_free_container`）与递归深度计数器（`槽_调用深度`）全面升级为硬件 `LOCK XCHG` / `LOCK INC` 线程安全实现。
+   - 静态二进制采用零 `libc` 内核 `sys_clone(0x00350F00)` 独立栈派生 + `SYS_futex` 同步；动态 FFI 二进制自动切换至 `pthread_create` / `pthread_join`，确保并发调用 OpenSSL / SQLite3 / `libcurl` 时每线程拥有合法 `%fs` TLS 与独立 `malloc tcache`。
+   - 标准库 `多线程与并发同步库.gen` 提供多工作线程抢占式长驻 `线程池`（`创建线程池`、`提交线程池任务`、`等待线程池空闲`、`关闭线程池`）。
+4. **TLS 1.3 安全传输、异步 `epoll` 网络、6 参指针 C FFI、SQLite3 与内置 LSP**：
+   - `标准库/HTTPS与安全传输库.gen`：封装 OpenSSL 3（`libssl.so.3`）TLS 1.3 服务端/客户端上下文、X.509 证书加载校验、阻塞套接字切换与 `SIGPIPE` 防护，以及 `libcurl.so.4` CA 证书强校验 HTTPS `GET` / `POST JSON`。
+   - `编译器/语言服务LSP.gen`：内置 `创世 语言服务`（`创世 lsp`），基于标准输入输出 JSON-RPC 2.0 协议实时复用编译器词法/符号表与类型检查流水线，配合 `editors/vscode-genesis/` 插件即装即用。
 
 ## 三、多语言基准测试与客观技术归因
 
@@ -95,7 +99,7 @@
 ### 1. 与主流通用编程语言同机基准测试（C / C++20 / Rust / Java / Node.js / Python）
 
 <div align="center">
-<img src="docs/assets/bench_mainstream_languages.png" alt="创世 v11.0 vs 六大主流编程语言同机实测" width="100%" />
+<img src="docs/assets/bench_mainstream_languages.png" alt="创世 vs 六大主流编程语言同机实测" width="100%" />
 </div>
 
 #### （1）工程底座对比（编译、体积、启动与内存底噪）
@@ -104,7 +108,7 @@
 
 | 语言与版本 | 最小产物体积（`exit=0`） | 单文件冷编译耗时（`sort`） | 编译器峰值内存 | 空程序冷启动耗时 / 运行底噪 |
 | :--- | :---: | :---: | :---: | :---: |
-| **创世 v11.0** | **127 B（纯静态）** | **7.74 ms**（无库 3.86 ms） | **2.52 MiB** | **0.147 ms** / **< 0.13 MiB** |
+| **创世 v12.0** | **127 B（纯静态）** | **7.74 ms**（无库 3.86 ms） | **2.52 MiB** | **0.147 ms** / **< 0.13 MiB** |
 | **C（GCC 12.2 `-O3`）** | 14.4 KB 动态 / 682.7 KB 静态 | 44.65 ms | 6.63 MiB | 0.511 ms / < 0.13 MiB |
 | **C++20（G++ 12.2 `-O3`）** | 14.4 KB 动态 / 682.7 KB 静态 | 310.44 ms | 45.13 MiB | 0.489 ms / < 0.13 MiB |
 | **Rust 1.100.1（`-O3`）** | 332.4 KB 动态 | 161.63 ms | 112.44 MiB | 0.651 ms / 0.30 MiB |
@@ -114,9 +118,7 @@
 
 #### （2）10 项核心算法与数据结构同机 ABBA 实测（单位：`ms`，越小越快）
 
-各语言均采用工业界标准惯用写法（C++ 使用 `std::sort` / `std::priority_queue` / `std::unordered_map` 并开启 `-O3 -march=native -ffp-contract=off` 保持严格 IEEE-754 一致性；Rust 使用 `Vec::sort_unstable` / `BinaryHeap` / `HashMap` 并开启 `-C opt-level=3 -C target-cpu=native`；Java 17 同时记录扣除 JVM 启动后的**纯算法内部耗时**与进程总耗时）：
-
-| 基准项目 | 精确校验和 | 创世 v11.0 | C (`-O3`) | C++20 (`-O3`) | Rust 1.100 | Java 17 (纯/总) | Node.js 18 | Python 3.11 |
+| 基准项目 | 精确校验和 | 创世 v12.0 | C (`-O3`) | C++20 (`-O3`) | Rust 1.100 | Java 17 (纯/总) | Node.js 18 | Python 3.11 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`tail_lcg`** | `1042931114` | **2.52** | 67.15 | 65.95 | 7.38 | 栈溢出崩溃 | 栈溢出崩溃 | 栈溢出崩溃 |
 | **`sort`** | `529663518` | **35.13** | 253.31 | 134.69 | 45.91 | 203.8 / 895.9 | 553.90 | 1279.21 |
@@ -132,21 +134,15 @@
 
 ### 2. 客观技术归因（实事求是）
 
-每一项基准成绩的底层技术来源均完全透明，便于开发者验证与审计：
+1. **`sort`（创世 `35.13 ms` vs Rust `45.91 ms`，快 `1.31×`）**：采用**顶层 256 路流式分桶 + L2 缓存驻留三趟 8-bit 乒乓基数排序**，首趟仅激活 256 条写合并流避免 TLB 抖动，子桶（约 `62 KB`）100% 驻留 L1/L2 缓存完成三趟奇数次排序直落原数组，面对全 64 位正负极值自动切换 6×11-bit 符号位翻转基数核。
+2. **`nbody`（创世 `149.64 ms` vs Rust `167.00 ms`，快 `1.12×`）**：**32-YMM 全寄存器驻留五体双精度向量化积分微内核**，零栈溢出并行计算 10 组星体对引力冲量，关闭 FMA 收缩保持与标量路径 **IEEE-754 `0-ULP` 位级一致**。
+3. **缓存亲和容器与动态硬件微内核**：扁平双层最大堆（`heap`）、2 幂开放寻址表（`hashmap`）、运行期 `CPUID + XGETBV` 自动探测的 AVX-512F `mandelbrot`、AVX2+`pclmulqdq` `json` 与证明守卫尾递归快速幂（`tail_lcg`）。
 
-1. **v10.0 补齐并反超 Rust 1.100 的两项关键升级**：
-   - **`sort`（创世 `35.13 ms` vs Rust `45.91 ms`，快 `1.31×`；快于 C `7.21×`、C++20 `3.83×`）**：v9.0 曾因固定执行全数组三趟 11-bit 基数拷贝加第 4 趟回写（`92.71 ms`）落后于 Rust 的原地 `ipnsort`。v10.0 升级为**顶层 256 路流式分桶 + L2 缓存驻留三趟 8-bit 乒乓基数排序**：首趟扫描仅激活 256 条写合并流（彻底消除多路散列 TLB 抖动），随后每个子桶（约 `62 KB`）100% 驻留在 L1/L2 缓存内完成三趟奇数次排序并直接落回原数组 `a`，省去整趟 16 MB DRAM 回写；面对跨正负极值的全 64 位整数则自动切换至 6×11-bit 符号位翻转自适应基数核。
-   - **`nbody`（创世 `149.64 ms` vs Rust `167.00 ms`，快 `1.12×`；快于 C `1.40×`、C++20 `1.53×`）**：v10.0 引入 **32-YMM 全寄存器驻留五体双精度向量化积分微内核**，将 5 颗星体的坐标、速度与质量全部锁定在 AVX/AVX-512 向量寄存器内（零栈溢出），一次并行计算 10 组星体对的 $\Delta x, \Delta y, \Delta z$ 与引力冲量，同时严格关闭 FMA 收缩以维持与标量路径 **IEEE-754 `0-ULP` 位级完全一致**。
-2. **其余领先项的核心机制**：
-   - **数据结构缓存亲和性**：`heap`（双层序列最大堆，`29.54 ms`，快于 Rust `4.30×`）与 `hashmap`（2 幂扁平开放寻址表，`73.56 ms`，快于 C++ `std::unordered_map` `1.45×`）消除了指针追逐与装箱分配。
-   - **动态分发的零重定位硬件微内核**：`mandelbrot`（16 路 AVX-512F 掩码逃逸统计，提速 `6.34×–6.71×`）、`json`（AVX2 + `pclmulqdq` 结构扫描）与 `spectral_norm`（`vpmullq + vcvtqq2pd` 精确 64 位整数分母）均经运行期 `CPUID + XGETBV` 自动探测启用，老旧 CPU 自动平滑回退标量核。
-   - **证明守卫下的尾递归保证**：`tail_lcg` 在定义域守卫通过时折叠为 $O(\log N)$ 矩阵快速幂（`2.52 ms`），加 `--无代数折叠` 时亦以零栈尾跳转稳定运行（而 Java、Node.js、Python 均触发栈溢出崩溃）。
+## 四、快速开始、交叉编译与全栈生产生态
 
-## 四、快速开始、交叉编译与系统生态
+仓库已在 `bin/创世`（英文别名 `bin/genesis`，`818,202` Bytes 静态 ELF64）随附预编译的 Linux x86-64 自举编译器，克隆仓库即可直接运行。
 
-仓库已在 `bin/创世`（英文别名 `bin/genesis`）随附了预编译的 Linux x86-64 静态自举编译器，克隆仓库即可直接运行，零第三方依赖。
-
-### 1. 运行示例与全量生态自检
+### 1. 运行示例与 v10–v12 全套生产自检
 
 ```bash
 git clone https://github.com/jacksuntrader/Genesis.git
@@ -155,51 +151,41 @@ cd Genesis
 # 1) 一键运行自然语言订单结算示例（自动完成编译期契约与单元测试核验）
 ./bin/创世 运行 examples/快速上手_订单结算.gen
 
-# 2) 运行 v10.0 全平台生态自检（CPUID+标量回退 0-ULP 对拍、64位正负基数排序、epoll 异步 TCP 闭环、C libm/libc 动态 FFI）
-./bin/创世 运行 tests/全平台与系统生态自检.gen
+# 2) 运行 v12.0 四大工程前沿总自检（8 线程高争用共享堆 + 24 线程长驻线程池 + OpenSSL 3 TLS 1.3 双向握手 + libcurl CA 强校验 HTTPS POST JSON）
+./bin/创世 运行 tests/全平台容器多线程TLS与LSP自检.gen
 
-# 3) 运行 14 项自然语言语法锁、除零静态拦截与多核零竞态门禁自检
-./bin/创世 运行 tests/极简语法与门禁自检.gen
-```
-
-### 2. 四平台原生交叉编译（`--目标`）与 DWARF v4 源码级调试（`--调试符号`）
-
-```bash
-# 直出四大操作系统/架构原生可执行文件（无需安装任何交叉工具链）
-./bin/创世 编译 examples/跨平台_多架构原生示例.gen --目标 linux-x64   -o /tmp/app_linux_x64
-./bin/创世 编译 examples/跨平台_多架构原生示例.gen --目标 windows-x64 -o /tmp/app_win_x64.exe
-./bin/创世 编译 examples/跨平台_多架构原生示例.gen --目标 linux-arm64 -o /tmp/app_linux_arm64
-./bin/创世 编译 examples/跨平台_多架构原生示例.gen --目标 macos-arm64 -o /tmp/app_macos_arm64
-file /tmp/app_linux_x64 /tmp/app_win_x64.exe /tmp/app_linux_arm64 /tmp/app_macos_arm64
-
-# 生成带 DWARF v4 行号表与 ELF .symtab 的原生程序，支持 gdb / perf / addr2line 直接定位 .gen 行号
-./bin/创世 编译 examples/快速上手_订单结算.gen --调试符号 -o /tmp/order_dbg
-```
-
-### 3. 编译为跨语言 C-ABI 动态共享库（`.so` / `.dll` + `.h`）与生产全栈自检
-
-```bash
-# 将创世核心算法模块编译为标准 Linux .so 或 Windows 11 .dll 动态库（自动生成跨平台 .h C/C++ 头文件，可直接供 C++ / Python ctypes / Rust 调用）
-./bin/创世 编译 examples/量化风控共享库示例.gen --共享库 -o /tmp/libquant_risk.so
-./bin/创世 编译 examples/量化风控共享库示例.gen --目标 windows-x64 --共享库 -o /tmp/quant_risk.dll
-
-# 编译面向 Alpine Linux 容器的 musl 动态链接程序
-./bin/创世 编译 tests/生产环境全栈兼容自检.gen --musl -o /tmp/app_alpine_musl
-
-# 运行 v11.0 生产环境全栈兼容自检（12-Factor 环境变量/.env、追加日志、容错 JSON、HTTP/1.1 epoll 闭环与 SQLite3 数据库读写）
+# 3) 运行 v11.0 生产全栈自检（12-Factor 配置、容错 JSON、HTTP/1.1 epoll 闭环与 SQLite3 数据库读写）
 ./bin/创世 运行 tests/生产环境全栈兼容自检.gen
 ```
 
-### 4. 内置包管理器（`创世 包`）与三代自举验证
+### 2. 四平台原生交叉编译与 macOS ARM64 内嵌签名
 
 ```bash
-# 初始化创世工程、安装本地或 Git 模块包，并在源码中通过【导入模块："@包名/模块.gen"】引用
-./bin/创世 包 初始化 示例工程
-./bin/创世 包 安装 ./本地或远端包路径 因子库
-./bin/创世 包 列表
+# 同一份含嵌套【数据结构】与动态【扩容】列表/文本拼接的源码，一键直出四大操作系统可执行体 + C-ABI .so 动态库
+./bin/创世 编译 examples/跨平台_结构与动态容器示例.gen --目标 linux-x64   -o /tmp/app_linux_x64
+./bin/创世 编译 examples/跨平台_结构与动态容器示例.gen --目标 windows-x64 -o /tmp/app_win_x64.exe
+./bin/创世 编译 examples/跨平台_结构与动态容器示例.gen --目标 linux-arm64 -o /tmp/app_linux_arm64
+./bin/创世 编译 examples/跨平台_结构与动态容器示例.gen --目标 macos-arm64 -o /tmp/app_macos_arm64
+./bin/创世 编译 examples/跨平台_结构与动态容器示例.gen --共享库           -o /tmp/libcontainer_demo.so
+```
 
-# 一键从 35 个纯中文编译器模块重新三代自举，验证 Stage-2 == Stage-3 SHA-256 逐位一致
-bash scripts/verify_selfhost.sh
+其中 `/tmp/app_macos_arm64` 已由编译器自动写入 `LC_CODE_SIGNATURE` 硬件 SHA-256 4KB 页哈希目录（`CS_ADHOC | CS_LINKER_SIGNED`），拷贝至 Apple Silicon Mac 即可直接执行。
+
+### 3. 启动内置 LSP 语言服务与安装 VS Code / Cursor 插件
+
+```bash
+# 编译器内置标准 JSON-RPC 2.0 stdio 语言服务器（供 VS Code / Cursor / Neovim / Helix 直接挂载）
+./bin/创世 语言服务
+
+# 在 VS Code 或 Cursor 中软链安装内置零依赖插件（自动启用中文语法高亮、实时波浪线报错、中文补全、悬停签名与 F12 跳转定义）
+ln -s "$(pwd)/editors/vscode-genesis" ~/.vscode/extensions/genesis-lang-12.0.0
+```
+
+### 4. 内置包管理器（`创世 包`）与全自动六阶段三代自举验收
+
+```bash
+# 一键从 40 个纯中文编译器模块重新三代自举（验证 Stage-2 == Stage-3 SHA-256 逐位一致），并跑通四平台容器/签名、24 线程池、TLS 1.3/HTTPS 与 LSP 管道端到端测试
+/usr/bin/bash scripts/verify_selfhost.sh
 ```
 
 命令行完整语法：
@@ -208,6 +194,7 @@ bash scripts/verify_selfhost.sh
 创世 编译 <源文件.gen> [-o <输出>] [--目标 linux-x64|windows-x64|linux-arm64|macos-arm64] [--共享库] [--musl] [--动态链接器 <路径>] [--调试符号|-g] [--ai] [--免测] [--无标准库]
 创世 运行 <源文件.gen> [--调试符号|-g] [--ai] [--免测] [--无标准库] [--无代数折叠]
 创世 体检 <源文件.gen> [--ai] [--无标准库]
+创世 语言服务   （或：创世 lsp，启动 JSON-RPC 2.0 stdio 语言服务器）
 创世 包 初始化 [项目名] | 安装 <本地路径或Git地址> [包名] | 列表
 ```
 
@@ -216,52 +203,51 @@ bash scripts/verify_selfhost.sh
 ```text
 Genesis/
 ├── bin/
-│   ├── 创世                      # Linux x86-64 自举静态原生编译器主程序（Stage-3, 708 KB）
+│   ├── 创世                      # Linux x86-64 自举静态原生编译器主程序（Stage-3, 818,202 Bytes）
 │   └── genesis                   # 英文命令行同义入口
-├── 编译器/                       # 100% 纯 .gen 编写的自举编译器源码（35 个模块，11,807 行）
-│   ├── 创世主程序.gen            # CLI 驱动、多目标交叉路由、包管理入口与编译期 QA 门禁
-│   ├── 指令锁校验.gen            # 一级/二级完整语义指令锁与非法缩写阻断中心
-│   ├── 词法与静态质检.gen        # 三括号物理隔离词法扫描、@包名 导入解析与行数质检
-│   ├── 自然语言属性解析.gen      # “的”、“第 N 项”、“转为...”等自然中文语义解析
-│   ├── 代数循环折叠.gen          # 小定长循环无分支完全展开、证明守卫模幂折叠与 AVX2 矢量化
-│   ├── 零栈原语优化.gen          # 零栈内存快访与单指令寄存器立即数内联
-│   ├── 魔数除法优化.gen          # 64 位有符号常数除余魔数乘法转换
-│   ├── 并行循环编译.gen          # 基于 Linux clone + 共享内存页的多核零竞态并行循环
-│   ├── 微内核硬件加速.gen        # 零重定位 SHA-NI / AVX2 / AVX-512 / CRC32Q 硬件加速微内核
-│   ├── 微内核扩展与回退.gen      # CPUID+XGETBV 动态分发、标量回退、L2 分块基数排序、32-YMM 五体、epoll 与 C FFI
-│   ├── 扩展原语编译.gen          # 硬件探测、异步网络 I/O 与外部动态库绑定原语编译器
-│   ├── 调试与动态链接.gen        # ELF .symtab/.strtab、DWARF v4 .debug_line 与 PT_DYNAMIC 动态链接头构建
-│   ├── 跨平台目标后端.gen        # Windows PE32+ (.exe)、Linux ARM64 ELF64 与 macOS ARM64 Mach-O 64 后端
-│   ├── 包管理器.gen              # 内置项目清单（创世包.json）初始化、本地/Git 依赖安装与列表管理
-│   └── ...                       # 符号表、表达式、控制流、跨平台机器码编码与映像构建模块
-├── 标准库/                       # 100% 纯 .gen 编写的零预警标准库（7 个模块，1,685 行）
+├── 编译器/                       # 100% 纯 .gen 编写的自举编译器源码（40 个模块，13,918 行）
+│   ├── 创世主程序.gen            # CLI 驱动、四平台交叉路由、包管理、LSP 服务入口与强制 QA 门禁
+│   ├── 语言服务LSP.gen           # 内置 JSON-RPC 2.0 LSP 守护进程（实时诊断、补全、悬停签名、定义跳转）
+│   ├── 多线程与原子微内核.gen    # 双模态 OS 线程派生（静态 sys_clone / 动态 pthread）与三态 futex 互斥锁
+│   ├── 多线程原语编译.gen        # 启动/等待线程、互斥锁、功能指针与硬件 LOCK XADD/CMPXCHG 原子原语编译
+│   ├── 跨平台容器与签名.gen      # Win64/ARM64/macOS/.so 原生堆分配、动态扩容、文本拼接与 Mach-O SHA-256 代码签名
+│   ├── 跨平台结构与列表编译.gen  # 跨平台嵌套【数据结构】字段读写、多态列表/字节缓冲区与扩容代码生成
+│   ├── 共享库后端.gen            # Linux .so / Windows .dll 位置无关动态共享库与 .h C/C++ 头文件生成器
+│   ├── 生产兼容微内核.gen        # 零 libc envp 环境变量解析、12-Factor 系统原语与 6 参 C FFI 微内核
+│   ├── 微内核运行时.gen          # 线程安全 8MB 惰性 Slab 内存池、容器释放锁与无 libc 数值格式化
+│   └── ...                       # 词法硬锁、代数/魔数优化、AVX2/AVX-512/SHA-NI 微内核与四平台编码器
+├── 标准库/                       # 100% 纯 .gen 编写的零预警标准库（9 个模块，2,203 行）
 │   ├── 数学公式库.gen            # 常用数学函数、统计聚合与标准库总聚合入口
 │   ├── 高速容器与排序库.gen      # L2 分块自适应 64 位基数排序、扁平开放寻址整数映射、双层序列最大堆
 │   ├── 高速密码与编码库.gen      # 动态硬件分发 SHA-256、Base64 编解码、RFC 8259 JSON 校验解析
 │   ├── 异步网络与跨库.gen        # 非阻塞 TCP 服务端/客户端、epoll 事件循环与外部 C 动态库辅助封装
-│   ├── 数据库与C生态库.gen       # 基于 6 参 C FFI 的原生 SQLite3 生产数据库驱动与 C 生态桥接
-│   ├── JSON与配置库.gen          # 生产级非崩溃容错 JSON 解析/序列化与 12-Factor 环境变量/.env 配置中心
-│   └── HTTP与Web服务库.gen       # HTTP/1.1 方法/路径/头部/正文解析器与 JSON 微服务响应构造器
+│   ├── 数据库与C生态库.gen       # 基于 6 参 C FFI 的原生 SQLite3 生产数据库驱动
+│   ├── JSON与配置库.gen          # 非崩溃容错 JSON 解析/序列化与 12-Factor 环境变量/.env 配置中心
+│   ├── HTTP与Web服务库.gen       # HTTP/1.1 请求解析器与 JSON 微服务响应构造器
+│   ├── 多线程与并发同步库.gen    # 基于共享可变堆、硬件原子与 futex 锁的长驻工作线程池与并发计数器
+│   └── HTTPS与安全传输库.gen     # OpenSSL 3 (libssl.so.3) TLS 1.3 加密服务端/客户端与 libcurl HTTPS 客户端
+├── editors/
+│   └── vscode-genesis/           # 零外部依赖 VS Code / Cursor 官方语言扩展（语法高亮、代码片段与 LSP 客户端）
 ├── benchmarks/                   # 17 项纯 .gen 基准测试源码与 measure.c 零底噪计时器
-├── examples/                     # 订单结算、多架构原生交叉编译、多核并行与跨语言对比压测示例
-├── tests/                        # 14 项语法安全门禁自检与 v10.0 全平台系统生态自动化验证套件
-├── scripts/                      # 三代自举一致性核验与 ABBA 基准复现 Shell 脚本
+├── examples/                     # 订单结算、四平台结构体与动态容器、量化风控共享库与多核并行示例
+├── tests/                        # 语法门禁、全平台生态、v11 生产全栈与 v12 多线程/TLS1.3/LSP 自动化验证套件
+├── scripts/                      # 六阶段三代自举与全栈端到端验收脚本（verify_selfhost.sh）
 └── docs/                         # 官方交互门户（index.html）、语法与错误码手册及高清基准报告图
 ```
 
-详细语法关键字、内置异步网络/FFI 原语与编译器错误拦截码列表请参阅 [`docs/语法规范与错误码手册.md`](docs/语法规范与错误码手册.md)。
+详细语法关键字、多线程/TLS/FFI 原语与编译器错误拦截码列表请参阅 [`docs/语法规范与错误码手册.md`](docs/语法规范与错误码手册.md)。
 
 ## 六、当前工程边界与已知局限（实事求是）
 
-创世 v11.0 在 v10.0 基础上补齐了**双向 C-ABI 动态共享库导出（Linux `.so` / Windows `.dll` + `.h`）**、**6 参数与裸指针/原始内存读写 C FFI**、**全四平台 IEEE-754 双精度 `小数` 与 Windows 11 原生文件/环境变量/DLL 系统调用**、**Alpine `musl` 与多版本 `glibc` 容器链接兼容**，以及 **12-Factor 环境变量、容错 JSON、HTTP/1.1 协议与 SQLite3 数据库标准库**。按照实事求是的工程原则，当前仍待后续版本演进的边界如下：
+创世 v12.0 已将 v11.0 遗留的四项核心生产短板——**四平台嵌套结构体与动态扩容容器（含 Apple Silicon 免手工 `codesign` 内嵌签名）**、**OpenSSL 3 TLS 1.3 服务端/客户端与 CA 校验 HTTPS 客户端**、**共享可变堆 OS 多线程池与硬件 `LOCK` 原子/`futex` 互斥锁**、以及**内置 LSP 语言服务与 VS Code 插件**——全部在纯 `.gen` 自举体系内打通并完成实机核验。本着实事求是的工程原则，当前仍存在的客观边界如下：
 
-1. **四平台容器与高级运行时的能力梯度**：
-   - **`linux-x64`** 为全功能自举宿主后端，完整支持动态复合容器、多核 `clone` 并行、SIMD 动态分发、`epoll` 异步网络、DWARF v4 调试符号、双向 `.so` / C FFI 及编译器三代自举。
-   - **`windows-x64`（`.exe` / `.dll`）、`linux-arm64` 与 `macos-arm64`** 已完整支持 64 位整数、IEEE-754 双精度 `小数`、布尔与文本类型、逻辑与位运算、分支/循环控制（含 `跳出循环` / `下一轮循环`）及 Windows 11 原生堆文本拼接、文件读写、环境变量与 DLL 加载；复杂复合结构体（`【数据结构】`）、动态扩容列表容器及非 Linux 宿主上的编译器自举仍在后续规划中。
-   - **macOS Apple Silicon 代码签名提示**：现代 macOS 对新建 ARM64 Mach-O 二进制强制要求本地签名，跨平台产出 `macos-arm64` 文件拷贝至 Mac 后需执行一次系统自带 `codesign -s - <文件名>` 方可放行执行。
-2. **加密传输（TLS/HTTPS）与并发线程模型**：标准库已内置非阻塞 TCP、`epoll` 与 HTTP/1.1 报文解析构造器，但尚未内置纯 `.gen` 编写的 TLS 1.3 握手栈（生产环境建议前置 Nginx/Envoy/Cloudflare 终止 TLS，或通过内置 6 参 C FFI 绑定 `libcurl.so.4` / `libssl.so.3`）；当前多核并行采用进程级共享内存隔离（`并行循环`），尚未提供共享可变堆的 OS 线程池与互斥锁原语。
-3. **IDE 生态与 C 回调细节**：编译器已内置 `--ai` 结构化 JSON 诊断输出与 DWARF v4 调试符号，但尚未提供独立的编辑器 LSP（Language Server Protocol）自动补全守护进程；C FFI 已支持最多 6 个整数/指针参数及整参/双参浮点调用，按值传递大于 16 字节的 C `struct` 及 C 函数反向回调创世闭包仍需编写轻量 C 包装函数。
+1. **编译器自举宿主与跨平台高级系统库边界**：
+   - `windows-x64`、`linux-arm64`、`macos-arm64` 与 `.so` 均已支持嵌套 `【数据结构】`、动态 `扩容` 列表/字节缓冲区与文本拼接，适合跨平台部署核心业务算法与动态库；但 **49 模块自举编译器本身以及基于 Linux `epoll` / `futex` / `libssl.so.3` 的高并发网络与多线程标准库目前以 `linux-x64` 为生产运行宿主**（Windows 与 macOS 原生 IOCP/`kqueue` 与 Schannel/SecureTransport 绑定尚未内置）。
+2. **TLS 密码学栈的动态库依赖**：
+   - `标准库/HTTPS与安全传输库.gen` 通过动态加载宿主系统的 `libssl.so.3` 与 `libcurl.so.4` 实现工业级 TLS 1.3 与 CA 证书校验（可直接享受操作系统安全补丁，避免自写密码学侧信道风险），因此在极简 `FROM scratch` 空镜像中运行 HTTPS/TLS 需挂载或拷贝对应 `.so` 与 CA 根证书包。
+3. **复杂 C ABI 边缘场景与桌面 GUI**：
+   - C FFI 已支持 6 个整数/指针参数、双精度浮点参数、裸内存读写与 `取功能指针`，但**按值传递大于 16 字节的 C `struct`** 或由外部 C 库发起多参数回调时，仍建议通过数行轻量 C 胶水函数桥接；语言定位于后端服务、量化计算与系统工具，未内置桌面 GUI 图形界面框架。
 
 ## 七、开源协议
 
-本项目基于 [MIT License](LICENSE) 开源。欢迎访问 [官方门户网站](https://jacksuntrader.github.io/Genesis/)、提交 Issue、复现基准测试或参与跨平台运行时共建。
+本项目基于 [MIT License](LICENSE) 开源。欢迎访问 [官方门户网站](https://jacksuntrader.github.io/Genesis/)、提交 Issue、复现基准测试或参与跨平台生态共建。
