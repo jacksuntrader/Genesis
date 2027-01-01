@@ -1,0 +1,106 @@
+（注释：创世 Genesis v14.0 官网生成器模块 02 — 实时编译 WebAssembly 映像、读取六大通用示例与封装对比基准数据 JSON）
+
+【导入模块："../标准库/高速密码与编码库.gen"】
+【导入模块："../标准库/JSON与配置库.gen"】
+
+【功能：安全转义内嵌JSON文本{原文: 文本} 返回类型： 文本
+    固定值：长 = 原文的长度
+    固定值：缓冲 = 创建字节缓冲区{{长 * 6} + 32}
+    可变值：读 = 0
+    可变值：写 = 0
+    循环：读 < 长
+        固定值：字 = 读取字节{原文, 读}
+        如果：字 = 34 或 字 = 92
+            写入字节{缓冲, 写, 92}
+            写入字节{缓冲, 写 + 1, 字}
+            修改：写 增加 2
+        否则如果：字 = 10
+            写入字节{缓冲, 写, 92}
+            写入字节{缓冲, 写 + 1, 110}
+            修改：写 增加 2
+        否则如果：字 = 13
+            写入字节{缓冲, 写, 92}
+            写入字节{缓冲, 写 + 1, 114}
+            修改：写 增加 2
+        否则如果：字 = 9
+            写入字节{缓冲, 写, 92}
+            写入字节{缓冲, 写 + 1, 116}
+            修改：写 增加 2
+        否则如果：字 = 60
+            写入字节{缓冲, 写, 92}
+            写入字节{缓冲, 写 + 1, 117}
+            写入字节{缓冲, 写 + 2, 48}
+            写入字节{缓冲, 写 + 3, 48}
+            写入字节{缓冲, 写 + 4, 51}
+            写入字节{缓冲, 写 + 5, 99}
+            修改：写 增加 6
+        否则：
+            写入字节{缓冲, 写, 字}
+            修改：写 增加 1
+        如果结束
+        修改：读 增加 1
+    循环结束
+    返回：缓冲转文本{缓冲, 写}
+功能结束】
+
+【功能：封装JSON字段{键: 文本, 值: 文本} 返回类型： 文本
+    返回："\"" + 安全转义内嵌JSON文本{键} + "\":\"" + 安全转义内嵌JSON文本{值} + "\""
+功能结束】
+
+【功能：编译单枚Wasm示例并封装JSON{标识: 文本, 标题: 文本, 说明: 文本, 源路径: 文本, 临时输出: 文本} 返回类型： 文本
+    固定值：命令 = "./bin/创世 编译 " + 源路径 + " --目标 wasm32 -o " + 临时输出
+    固定值：退码 = 运行程序{命令}
+    验证：退码 = 0
+    固定值：字节 = 读取文件字节{临时输出}
+    验证：字节的长度 > 100
+    验证：读取字节{字节, 0} = 0 且 读取字节{字节, 1} = 97 且 读取字节{字节, 2} = 115 且 读取字节{字节, 3} = 109
+    固定值：编码 = 编码Base64{字节}
+    固定值：哈希 = 计算SHA256十六进制{字节}
+    固定值：源码 = 读取文件文本{源路径}
+    返回："{" + 封装JSON字段{"id", 标识} + "," + 封装JSON字段{"title", 标题} + "," + 封装JSON字段{"summary", 说明} + "," + 封装JSON字段{"path", 源路径} + ",\"bytes\":" + {字节的长度 转为文本} + "," + 封装JSON字段{"sha256", 哈希} + "," + 封装JSON字段{"wasmBase64", 编码} + "," + 封装JSON字段{"code", 源码} + "}"
+功能结束】
+
+【功能：封装通用领域示例JSON项{标识: 文本, 领域: 文本, 标题: 文本, 亮点: 文本, 命令: 文本, 路径: 文本} 返回类型： 文本
+    固定值：源码 = 读取文件文本{路径}
+    验证：源码的长度 > 80
+    返回："{" + 封装JSON字段{"id", 标识} + "," + 封装JSON字段{"domain", 领域} + "," + 封装JSON字段{"title", 标题} + "," + 封装JSON字段{"highlight", 亮点} + "," + 封装JSON字段{"cmd", 命令} + "," + 封装JSON字段{"path", 路径} + "," + 封装JSON字段{"code", 源码} + "}"
+功能结束】
+
+【功能：构建六大领域示例数组JSON{} 返回类型： 文本
+    固定值：项一 = 封装通用领域示例JSON项{"hello", "01 · 入门基础", "你好世界、契约断言与内置单元测试", "零样板代码集成前置/后置契约（要求/确保）与编译期强制【单元测试】。", "创世 运行 examples/你好世界_快速上手.gen", "examples/你好世界_快速上手.gen"}
+    固定值：项二 = 封装通用领域示例JSON项{"ds", "02 · 算法与容器", "自定义结构体、动态列表与快速排序", "自然语言字段访问（任务的优先级）、确定性内存布局与原地递归快排。", "创世 运行 examples/数据结构_算法与泛型容器.gen", "examples/数据结构_算法与泛型容器.gen"}
+    固定值：项三 = 封装通用领域示例JSON项{"web", "03 · Web 微服务", "声明式 REST 路由、结构化日志与 Prometheus 指标", "内置零依赖 Web路由器、JSON 日志追踪与 /metrics 监控暴露。", "创世 运行 examples/Web后端_REST路由与可观测.gen", "examples/Web后端_REST路由与可观测.gen"}
+    固定值：项四 = 封装通用领域示例JSON项{"data", "04 · 数据工程", "10^8 定点十进制、正则引擎、ISO 时间与 CSV 解析", "彻底消除二进制浮点舍入误差，原生支持 RFC 4180 引号转义 CSV 与正则校验。", "创世 运行 examples/数据处理_十进制与正则CSV.gen", "examples/数据处理_十进制与正则CSV.gen"}
+    固定值：项五 = 封装通用领域示例JSON项{"conc", "05 · 并发与诊断", "OS 多线程任务池、无锁原子累加与中文调用栈回溯", "零 GC 停顿原生线程同步，异常发生时直接输出中文函数名与源文件行号调用链。", "创世 运行 examples/并发系统_多线程与错误回溯.gen", "examples/并发系统_多线程与错误回溯.gen"}
+    固定值：项六 = 封装通用领域示例JSON项{"ffi", "06 · 跨语言扩展", "一键生成 Python C-ABI3 与 Node.js N-API 原生加速包", "单条编译指令自动导出动态库、setup.py、binding.gyp 与 .pyi / .d.ts 类型定义。", "创世 examples/跨语言生态_Python与Node加速.gen build/fast_math --python包", "examples/跨语言生态_Python与Node加速.gen"}
+    返回："[" + 项一 + "," + 项二 + "," + 项三 + "," + 项四 + "," + 项五 + "," + 项六 + "]"
+功能结束】
+
+【功能：构建跨语言对比场景一二JSON{} 返回类型： 文本
+    固定值：场一 = "{" + 封装JSON字段{"id", "decimal"} + "," + 封装JSON字段{"title", "精确十进制计算与 CSV 解析"} + "," + 封装JSON字段{"badge", "零浮点误差 · 零第三方依赖"} + "," + 封装JSON字段{"genesisAdvantage", "标准库原生内置 10^8 定点十进制与 RFC 4180 CSV 解析器，无需 pip/cargo 安装外部包，单文件编译为 18 KB 原生机器码。"} + "," + 封装JSON字段{"genesisCode", "【导入模块：\"标准库/金融定点与时间文本库.gen\"】\n\n【主程序\n    固定值：总额 = 金额加{文本转金额{\"0.10\"}, 文本转金额{\"0.20\"}}\n    固定值：列 = 解析CSV单行{\"G-101,\\\"Cloud, Core\\\",0.30\"}\n    验证：金额转文本{总额, 2} = \"0.30\"\n    输出一行{\"模块：\", 列的第 2 项, \" | 精确值：\", 金额转文本{总额, 2}}\n主程序结束】"} + "," + 封装JSON字段{"pythonCode", "from decimal import Decimal\nimport csv\n\ntotal = Decimal('0.10') + Decimal('0.20')\nrow = next(csv.reader(['G-101,\"Cloud, Core\",0.30']))\nassert f'{total:.2f}' == '0.30'\nprint('模块：', row[1], '| 精确值：', f'{total:.2f}')\n# 需携带 50MB+ CPython 解释器，循环吞吐约为原生代码 1/25"} + "," + 封装JSON字段{"rustCode", "use rust_decimal_macros::dec;\nuse csv::ReaderBuilder;\n\nfn main() {\n    let total = dec!(0.10) + dec!(0.20);\n    let mut rdr = ReaderBuilder::new().has_headers(false)\n        .from_reader(\"G-101,\\\"Cloud, Core\\\",0.30\".as_bytes());\n    let rec = rdr.records().next().unwrap().unwrap();\n    println!(\"模块：{} | 精确值：{:.2}\", &rec[1], total);\n} // 需引入外部 crates 并经历 Cargo + LLVM 编译链路"} + "," + 封装JSON字段{"cppCode", "#include <iostream>\n#include <sstream>\n#include <cstdint>\n// C++20 标准库无内置十进制 Decimal 与 RFC4180 CSV 解析器\nint main() {\n    int64_t a = 10'000'000, b = 20'000'000; // 需手写定点缩放\n    int64_t total = a + b;\n    std::cout << \"精确值：0.\" << (total / 1'000'000) << \"\\n\";\n}"} + "," + 封装JSON字段{"tsCode", "// TypeScript / JavaScript 原生 0.1 + 0.2 === 0.30000000000000004\nimport Decimal from 'decimal.js';\nimport { parse } from 'csv-parse/sync';\n\nconst total = new Decimal('0.10').plus('0.20');\nconst [row] = parse('G-101,\"Cloud, Core\",0.30');\nconsole.log('模块：', row[1], '| 精确值：', total.toFixed(2));"} + "}"
+    固定值：场二 = "{" + 封装JSON字段{"id", "microservice"} + "," + 封装JSON字段{"title", "声明式 REST 服务与 Prometheus 监控"} + "," + 封装JSON字段{"badge", "内置路由 + /metrics 指标"} + "," + 封装JSON字段{"genesisAdvantage", "开箱即用整合路径参数提取（:id）、结构化 JSON 追踪日志与 Prometheus 指标导出，静态二进制可直接放入 scratch 容器镜像。"} + "," + 封装JSON字段{"genesisCode", "【导入模块：\"标准库/微服务路由与可观测库.gen\"】\n\n【主程序\n    固定值：路由 = 创建Web路由器{}\n    注册GET路由{路由, \"/api/users/:id\", 101}\n    指标计数器累加{\"http_requests_total\", 1}\n    固定值：命中 = 匹配Web路由{路由, \"GET\", \"/api/users/u800\"}\n    输出一行{\"处理器：\", 命中的处理器编号, \" 参数 id=\", 命中的路径参数值}\n    输出一行{导出Prometheus指标文本{}}\n主程序结束】"} + "," + 封装JSON字段{"pythonCode", "from fastapi import FastAPI\nfrom prometheus_client import Counter, generate_latest\n\napp = FastAPI()\nreqs = Counter('http_requests_total', 'Total HTTP requests')\n\n@app.get('/api/users/{user_id}')\ndef get_user(user_id: str):\n    reqs.inc()\n    return {'id': user_id}"} + "," + 封装JSON字段{"rustCode", "use axum::{routing::get, extract::Path, Router};\n// 需组合 tokio + axum + tracing + metrics-exporter-prometheus\n#[tokio::main]\nasync fn main() {\n    let app = Router::new().route(\"/api/users/:id\",\n        get(|Path(id): Path<String>| async move { id }));\n    let _ = app;\n}"} + "," + 封装JSON字段{"cppCode", "// C++20 无标准 HTTP 路由与 Prometheus 库，通常需接入 Boost.Beast\n// 或 cpp-httplib + prometheus-cpp 并通过 CMake 管理静态链接依赖\n#include <httplib.h>\nint main() {\n    httplib::Server svr;\n    svr.Get(\"/api/users/:id\", [](const auto& req, auto& res) {\n        res.set_content(req.path_params.at(\"id\"), \"text/plain\");\n    });\n}"} + "," + 封装JSON字段{"tsCode", "import Fastify from 'fastify';\nimport client from 'prom-client';\n\nconst app = Fastify({ logger: true });\nconst counter = new client.Counter({ name: 'http_requests_total', help: 'req' });\napp.get('/api/users/:id', async (req) => {\n  counter.inc();\n  return { id: (req.params as { id: string }).id };\n});"} + "}"
+    返回：场一 + "," + 场二
+功能结束】
+
+【功能：构建跨语言对比场景三四JSON{} 返回类型： 文本
+    固定值：场三 = "{" + 封装JSON字段{"id", "addon"} + "," + 封装JSON字段{"title", "Python & Node.js 原生扩展开发"} + "," + 封装JSON字段{"badge", "零 C 胶水代码 · 自动类型声明"} + "," + 封装JSON字段{"genesisAdvantage", "无需编写 PyMethodDef 或 napi_callback_info 样板代码；【导出函数】一键编译为 Python 扩展与 Node-API 原生插件并生成 .pyi / .d.ts。"} + "," + 封装JSON字段{"genesisCode", "【导出函数：区间素数计数{上限: 整数} 返回类型： 整数\n    可变值：总数 = 0\n    循环：候选 从 2 到 上限\n        如果：是素数{候选}\n            修改：总数 增加 1\n        如果结束\n    循环结束\n    返回：总数\n功能结束】\n（注释：执行 `创世 算法.gen dist/prime --python包 --node包` 即可直接 import）"} + "," + 封装JSON字段{"pythonCode", "# 传统 Python C 扩展需手写 CPython API 胶水层：\n# static PyObject* py_count_primes(PyObject* self, PyObject* args) {\n#     long limit;\n#     if (!PyArg_ParseTuple(args, \"l\", &limit)) return NULL;\n#     return PyLong_FromLong(count_primes(limit));\n# }\n# 再单独配置 pyproject.toml / setup.py 与类型存根 .pyi"} + "," + 封装JSON字段{"rustCode", "use pyo3::prelude::*;\n// Rust 需分别维护 PyO3 (Python) 与 napi-rs (Node.js) 两套宏绑定\n#[pyfunction]\nfn count_primes(limit: i64) -> PyResult<i64> {\n    Ok((2..=limit).filter(|&n| is_prime(n)).count() as i64)\n}"} + "," + 封装JSON字段{"cppCode", "#include <pybind11/pybind11.h>\n// C++ 需分别引入 pybind11 与 node-addon-api 头文件及构建工具链\nint64_t count_primes(int64_t limit);\nPYBIND11_MODULE(prime_ext, m) {\n    m.def(\"count_primes\", &count_primes);\n}"} + "," + 封装JSON字段{"tsCode", "// Node.js N-API 原生插件传统方式需编写 C/C++ napi_value 解包代码\n// 与 binding.gyp，调用 node-gyp rebuild 编译为 .node 二进制模块\nconst addon = loadNativeAddon('prime_ext_napi_v8');\nconsole.log(addon.count_primes(10000));"} + "}"
+    固定值：场四 = "{" + 封装JSON字段{"id", "concurrency"} + "," + 封装JSON字段{"title", "多核并发计算与可读异常调用栈"} + "," + 封装JSON字段{"badge", "零 GIL 锁 · 原生中文回溯栈"} + "," + 封装JSON字段{"genesisAdvantage", "直接映射到操作系统内核线程与硬件 LOCK XADD 原子指令，无 GIL 全局锁瓶颈；捕获异常时输出完整的中文函数名与行号轨迹。"} + "," + 封装JSON字段{"genesisCode", "【导入模块：\"标准库/多线程与并发同步库.gen\"】\n\n【主程序\n    固定值：计数器 = 创建原子计数器{0}\n    固定值：线程一 = 启动线程{工作函数指针, 计数器}\n    固定值：线程二 = 启动线程{工作函数指针, 计数器}\n    等待线程完成{线程一}\n    等待线程完成{线程二}\n    输出一行{\"并发原子总计：\", 读取原子计数{计数器}}\n主程序结束】"} + "," + 封装JSON字段{"pythonCode", "import threading\n# CPython 标准版本受 GIL 限制，CPU 密集型多线程无法跑满多核，\n# 往往需要退回 multiprocessing 承受跨进程序列化开销。\nlock = threading.Lock()\ncounter = 0"} + "," + 封装JSON字段{"rustCode", "use std::sync::atomic::{AtomicI64, Ordering};\nuse std::sync::Arc;\nuse std::thread;\n\nlet cnt = Arc::new(AtomicI64::new(0));\nlet c1 = Arc::clone(&cnt);\nlet h = thread::spawn(move || { c1.fetch_add(1, Ordering::SeqCst); });\nh.join().unwrap();"} + "," + 封装JSON字段{"cppCode", "#include <atomic>\n#include <thread>\n\nint main() {\n    std::atomic<long long> cnt{0};\n    std::jthread t1([&]{ cnt.fetch_add(1); });\n    std::jthread t2([&]{ cnt.fetch_add(1); });\n}"} + "," + 封装JSON字段{"tsCode", "// Node.js 主事件循环为单线程，CPU 密集并发需拆分 Worker Threads\n// 并借助 SharedArrayBuffer + Atomics.add 共享整数状态\nconst sab = new SharedArrayBuffer(8);\nconst view = new BigInt64Array(sab);\nAtomics.add(view, 0, 1n);"} + "}"
+    返回：场三 + "," + 场四
+功能结束】
+
+【功能：构建十项基准与模块台账JSON{} 返回类型： 文本
+    固定值：基准 = "[{\"name\":\"tail_lcg\",\"label\":\"尾递归线性同余 (1亿步)\",\"genesis\":2.52,\"c\":67.15,\"cpp\":65.95,\"rust\":7.38},{\"name\":\"sort\",\"label\":\"整型快速排序 (500万项)\",\"genesis\":35.13,\"c\":253.31,\"cpp\":134.69,\"rust\":45.91},{\"name\":\"mandelbrot\",\"label\":\"Mandelbrot 分形向量计算\",\"genesis\":110.78,\"c\":736.76,\"cpp\":743.21,\"rust\":702.17},{\"name\":\"heap\",\"label\":\"二叉堆优先队列调度\",\"genesis\":29.54,\"c\":128.56,\"cpp\":140.45,\"rust\":127.09},{\"name\":\"sieve_50m\",\"label\":\"五千万素数埃氏筛\",\"genesis\":131.82,\"c\":358.28,\"cpp\":342.03,\"rust\":343.09},{\"name\":\"nbody\",\"label\":\"N-Body 天体引力模拟\",\"genesis\":149.64,\"c\":210.07,\"cpp\":228.57,\"rust\":167.00},{\"name\":\"hashmap\",\"label\":\"开放寻址哈希表吞吐\",\"genesis\":73.56,\"c\":75.38,\"cpp\":106.75,\"rust\":95.09},{\"name\":\"collatz\",\"label\":\"Collatz 序列长度搜索\",\"genesis\":111.78,\"c\":181.20,\"cpp\":176.66,\"rust\":142.23},{\"name\":\"spectral_norm\",\"label\":\"谱范数矩阵特征值近似\",\"genesis\":87.16,\"c\":88.68,\"cpp\":91.12,\"rust\":171.36},{\"name\":\"json\",\"label\":\"RFC 8259 JSON 高速扫描\",\"genesis\":8.88,\"c\":12.11,\"cpp\":12.32,\"rust\":14.65}]"
+    固定值：汇总 = "[{\"lang\":\"创世 Genesis v14.0\",\"ratio\":1.00,\"speedup\":\"1.00x 基准\",\"note\":\"零 LLVM 微内核直出机器码\"},{\"lang\":\"Rust 1.100.1 (-O3)\",\"ratio\":2.09,\"speedup\":\"创世快 2.09x\",\"note\":\"LLVM 后端优化\"},{\"lang\":\"C++20 (g++ 12.2 -O3)\",\"ratio\":2.90,\"speedup\":\"创世快 2.90x\",\"note\":\"GNU O3 向量化\"},{\"lang\":\"C (gcc 12.2 -O3)\",\"ratio\":2.94,\"speedup\":\"创世快 2.94x\",\"note\":\"GNU C 原生基准\"},{\"lang\":\"Java 17 (HotSpot)\",\"ratio\":6.75,\"speedup\":\"创世快 6.75x\",\"note\":\"纯执行期耗时\"},{\"lang\":\"Node.js 18 (V8)\",\"ratio\":10.40,\"speedup\":\"创世快 10.40x\",\"note\":\"V8 JIT 运行时\"},{\"lang\":\"Python 3.11\",\"ratio\":25.59,\"speedup\":\"创世快 25.59x\",\"note\":\"CPython 字节码解释器\"}]"
+    固定值：模块 = "[{\"cat\":\"compiler\",\"name\":\"编译器/创世主程序.gen\",\"desc\":\"CLI 驱动入口：编译、运行、体检、格式化、LSP、MCP 与包管理\"},{\"cat\":\"compiler\",\"name\":\"编译器/词法与静态质检.gen\",\"desc\":\"三括号物理隔离词法器、全半角归一与 600行/50行 QA 规模门禁\"},{\"cat\":\"compiler\",\"name\":\"编译器/代数循环折叠.gen\",\"desc\":\"编译期代数闭合折叠、循环展开与魔数除法优化\"},{\"cat\":\"compiler\",\"name\":\"编译器/跨平台目标后端.gen\",\"desc\":\"Linux ELF64、ARM64 与 Apple Silicon Mach-O 机器码与签名生成\"},{\"cat\":\"compiler\",\"name\":\"编译器/Win64全栈打包.gen\",\"desc\":\"Windows 11 原生 PE32+ (.exe/.dll) 零外部链接器直出后端\"},{\"cat\":\"compiler\",\"name\":\"编译器/WebAssembly目标后端.gen\",\"desc\":\"零 LLVM 纯创世实现 WASI Preview 1 (.wasm) 字节码后端\"},{\"cat\":\"compiler\",\"name\":\"编译器/跨语言扩展包生成.gen\",\"desc\":\"--python包 (CPython ABI3) 与 --node包 (Node-API) 一键生成器\"},{\"cat\":\"compiler\",\"name\":\"编译器/AI智能体MCP服务.gen\",\"desc\":\"MCP 2024-11-05 JSON-RPC 2.0 编译器诊断与执行代理服务\"},{\"cat\":\"compiler\",\"name\":\"编译器/调用栈与八参微内核.gen\",\"desc\":\"可读中文多层异常调用栈回溯与 8 参数系统栈帧 C FFI\"},{\"cat\":\"stdlib\",\"name\":\"标准库/微服务路由与可观测库.gen\",\"desc\":\"声明式 Web路由器、JSON 结构化日志、Prometheus 指标与并发任务组\"},{\"cat\":\"stdlib\",\"name\":\"标准库/金融定点与时间文本库.gen\",\"desc\":\"10^8 精确十进制计算、正则匹配引擎、ISO-8601 时区与 CSV 解析\"},{\"cat\":\"stdlib\",\"name\":\"标准库/HTTPS与安全传输库.gen\",\"desc\":\"OpenSSL TLS 安全传输、SQLite3/PostgreSQL/Redis 生产连接标准库\"},{\"cat\":\"stdlib\",\"name\":\"标准库/高速密码与编码库.gen\",\"desc\":\"硬件加速 SHA-256、SIMD Base64 编解码与 RFC 8259 JSON 扫描\"},{\"cat\":\"portal\",\"name\":\"网站生成器/构建官方门户.gen\",\"desc\":\"100% 纯创世语言编写的官网构建器：编译内嵌 Wasm 并输出 Lit 3 + Material Web 官网\"},{\"cat\":\"portal\",\"name\":\"网站生成器/门户Lit演练与对比组件.gen\",\"desc\":\"谷歌开源 Lit 3 与 Material Web 真机 WASI 演练场及跨语言并排对比组件\"},{\"cat\":\"portal\",\"name\":\"网站生成器/门户Lit基准与主壳组件.gen\",\"desc\":\"Chart.js 基准可视化、76模块台账与企业门户主壳组件\"},{\"cat\":\"portal\",\"name\":\"网站生成器/门户数据与Wasm编译.gen\",\"desc\":\"实时驱动创世编译器产出 WASI 字节码并进行硬件 SHA-256 与 Base64 封装\"},{\"cat\":\"portal\",\"name\":\"网站生成器/门户样式与骨架.gen\",\"desc\":\"谷歌 Material Design 3 企业级日光视觉令牌与响应式布局系统\"},{\"cat\":\"portal\",\"name\":\"网站生成器/企业矢量海报生成.gen\",\"desc\":\"纯创世语言生成科技大厂日光风格矢量 SVG 架构图与性能对比海报\"}]"
+    返回："\"benchmarks\":" + 基准 + ",\"geomeanSummary\":" + 汇总 + ",\"coreModules\":" + 模块
+功能结束】
+
+【功能：构建门户核心数据包JSON{} 返回类型： 文本
+    固定值：预一 = 编译单枚Wasm示例并封装JSON{"hello", "你好世界与契约自检", "演示自然语言函数契约（要求/确保）、斐波那契递推与编译期强制【单元测试】。", "examples/你好世界_快速上手.gen", "/tmp/gen_portal_hello.wasm"}
+    固定值：预二 = 编译单枚Wasm示例并封装JSON{"tasks", "结构体与快速排序", "演示自定义数据结构、动态整数列表构建与原地递归快速排序。", "examples/数据结构_算法与泛型容器.gen", "/tmp/gen_portal_tasks.wasm"}
+    固定值：预三 = 编译单枚Wasm示例并封装JSON{"primes", "素数筛与跨语言导出", "演示【导出函数】原生计算内核，同一份源码可直出 Wasm、Python 扩展与 Node 插件。", "examples/跨语言生态_Python与Node加速.gen", "/tmp/gen_portal_primes.wasm"}
+    固定值：编译器字节 = 读取文件字节{"bin/创世"}
+    固定值：编译器哈希 = 计算SHA256十六进制{编译器字节}
+    固定值：元信息 = "{\"version\":\"14.0.0\",\"coreModulesCount\":70,\"portalModulesCount\":6,\"totalModulesCount\":76,\"coreLines\":23107,\"stage23Sha256\":\"6bdf536cd5afda9b322dd2c820b11b82772af598de93c59cc73a0d873984f6bb\",\"compilerBinarySha256\":\"" + 编译器哈希 + "\",\"linuxElfBytes\":" + {编译器字节的长度 转为文本} + ",\"winPeBytes\":1202176,\"minStaticElfBytes\":127,\"coldStartupMs\":0.147,\"frontendStack\":\"GitHub Open-Source Basecoat 1.5.2 (shadcn/ui) + Lit 3 + Lucide\",\"generatorStack\":\"100% 创世 Genesis v14.0 原生自举构建（零其它语言脚本）\"}"
+    返回："{\"meta\":" + 元信息 + ",\"wasmPresets\":[" + 预一 + "," + 预二 + "," + 预三 + "],\"domainExamples\":" + 构建六大领域示例数组JSON{} + ",\"comparisons\":[" + 构建跨语言对比场景一二JSON{} + "," + 构建跨语言对比场景三四JSON{} + "]," + 构建十项基准与模块台账JSON{} + "}"
+功能结束】

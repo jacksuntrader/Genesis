@@ -1,0 +1,61 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 400' width='1280' height='400' font-family='Inter, -apple-system, BlinkMacSystemFont, Noto Sans SC, PingFang SC, sans-serif'>
+  <defs>
+    <pattern id='dots' width='24' height='24' patternUnits='userSpaceOnUse'>
+      <circle cx='1' cy='1' r='1' fill='#E4E4E7'/>
+    </pattern>
+  </defs>
+  <rect width='1280' height='400' fill='#FAFAFA'/>
+  <rect x='40' y='0' width='1200' height='400' fill='#FFFFFF'/>
+  <rect x='40' y='0' width='1200' height='270' fill='url(#dots)' fill-opacity='0.65'/>
+  <line x1='40' y1='0' x2='40' y2='400' stroke='#E4E4E7' stroke-width='1'/>
+  <line x1='1240' y1='0' x2='1240' y2='400' stroke='#E4E4E7' stroke-width='1'/>
+  <line x1='0' y1='36' x2='1280' y2='36' stroke='#E4E4E7' stroke-width='1'/>
+  <line x1='0' y1='284' x2='1280' y2='284' stroke='#E4E4E7' stroke-width='1'/>
+  <line x1='0' y1='384' x2='1280' y2='384' stroke='#E4E4E7' stroke-width='1'/>
+  <text x='35' y='41' font-family='monospace' font-size='14' fill='#A1A1AA'>+</text>
+  <text x='1235' y='41' font-family='monospace' font-size='14' fill='#A1A1AA'>+</text>
+  <text x='35' y='289' font-family='monospace' font-size='14' fill='#A1A1AA'>+</text>
+  <text x='1235' y='289' font-family='monospace' font-size='14' fill='#A1A1AA'>+</text>
+  <g transform='translate(80, 68)'>
+    <rect x='0' y='0' width='260' height='26' rx='6' fill='#FAFAFA' stroke='#E4E4E7'/>
+    <circle cx='14' cy='13' r='3.5' fill='#10B981'/>
+    <text x='26' y='17.5' font-family='JetBrains Mono, monospace' font-size='11.5' font-weight='500' fill='#3F3F46'>GENESIS v14.0.0 · MIT LICENSE</text>
+    <text x='0' y='80' font-size='42' font-weight='800' fill='#09090B' letter-spacing='-1.4'>创世 Genesis</text>
+    <text x='294' y='78' font-family='JetBrains Mono, monospace' font-size='18' font-weight='500' fill='#71717A'>/ self-hosted systems language</text>
+    <text x='0' y='124' font-size='17' fill='#52525B'>中文母语级系统编程，零 LLVM 依赖直出 Linux、Windows 11、ARM64、macOS 与 WebAssembly。</text>
+    <text x='0' y='152' font-size='17' fill='#52525B'>1.14 MiB 单文件自举微内核，一行命令生成 Python 与 Node.js 零胶水原生扩展。</text>
+    <rect x='0' y='174' width='488' height='32' rx='6' fill='#FAFAFA' stroke='#E4E4E7'/>
+    <text x='14' y='194.5' font-family='JetBrains Mono, monospace' font-size='12' fill='#18181B'>$ curl -fsSL https://jacksuntrader.github.io/Genesis/install.sh | sh</text>
+  </g>  <g transform='translate(812, 60)'>
+    <rect x='0' y='0' width='396' height='204' rx='8' fill='#09090B' stroke='#27272A'/>
+    <line x1='0' y1='32' x2='396' y2='32' stroke='#27272A'/>
+    <text x='16' y='21' font-family='JetBrains Mono, monospace' font-size='11.5' fill='#A1A1AA'>examples/你好世界_快速上手.gen</text>
+    <text x='308' y='21' font-family='JetBrains Mono, monospace' font-size='11' fill='#10B981'>wasm32 · 1,806 B</text>
+    <g font-family='JetBrains Mono, Noto Sans SC, monospace' font-size='12.5'>
+      <text x='16' y='58' fill='#E4E4E7'>【功能：计算斐波那契{项: 整数} 返回类型：整数</text>
+      <text x='16' y='82' fill='#A1A1AA'>    要求：项 &gt;= 0 且 项 &lt;= 80</text>
+      <text x='16' y='106' fill='#E4E4E7'>    如果：项 &lt;= 1  返回：项  如果结束</text>
+      <text x='16' y='130' fill='#E4E4E7'>    返回：递推求解{项}</text>
+      <text x='16' y='154' fill='#E4E4E7'>功能结束】</text>
+      <line x1='16' y1='168' x2='380' y2='168' stroke='#27272A'/>
+      <text x='16' y='189' fill='#10B981'>✓ Stage-2 == Stage-3 Bit-Exact · 0 Warnings</text>
+    </g>
+  </g>
+  <g transform='translate(40, 284)'>
+    <line x1='300' y1='0' x2='300' y2='100' stroke='#E4E4E7'/>
+    <line x1='600' y1='0' x2='600' y2='100' stroke='#E4E4E7'/>
+    <line x1='900' y1='0' x2='900' y2='100' stroke='#E4E4E7'/>
+    <text x='36' y='32' font-family='JetBrains Mono, monospace' font-size='11' fill='#71717A'>01 / SELF-HOSTED CORE</text>
+    <text x='36' y='66' font-size='26' font-weight='800' fill='#09090B'>76 模块 · 24.2k 行</text>
+    <text x='36' y='86' font-size='12.5' fill='#71717A'>100% 纯 .gen 自举（含官网构建器）</text>
+    <text x='336' y='32' font-family='JetBrains Mono, monospace' font-size='11' fill='#71717A'>02 / XEON 6985P-C ABBA</text>
+    <text x='336' y='66' font-size='26' font-weight='800' fill='#09090B'>2.94× 超越 C -O3</text>
+    <text x='336' y='86' font-size='12.5' fill='#71717A'>2.09× 快于 Rust · 25.59× 快于 Python</text>
+    <text x='636' y='32' font-family='JetBrains Mono, monospace' font-size='11' fill='#71717A'>03 / BINARY FOOTPRINT</text>
+    <text x='636' y='66' font-size='26' font-weight='800' fill='#09090B'>127 Bytes</text>
+    <text x='636' y='86' font-size='12.5' fill='#71717A'>最小静态 ELF64 · 0.147 ms 冷启动</text>
+    <text x='936' y='32' font-family='JetBrains Mono, monospace' font-size='11' fill='#71717A'>04 / NATIVE TARGETS</text>
+    <text x='936' y='66' font-size='26' font-weight='800' fill='#09090B'>5 架构 + Py/Node</text>
+    <text x='936' y='86' font-size='12.5' fill='#71717A'>ELF64 · PE32+ · ARM64 · Mach-O · Wasm</text>
+  </g>
+</svg>

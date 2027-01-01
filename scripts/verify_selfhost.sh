@@ -153,7 +153,7 @@ PYEOF
 
 if [[ -f /usr/include/node/node_api.h ]] && command -v gcc >/dev/null 2>&1 && command -v node >/dev/null 2>&1; then
   gcc -shared -fPIC -O2 -I/usr/include/node "$TMP_DIR/ext_pkg/container_ext_napi.c" -o "$TMP_DIR/ext_pkg/container_ext.node" -ldl
-  node --input-type=module -e "import * as ext from '$TMP_DIR/ext_pkg/container_ext.mjs'; if (ext.执行跨平台结构与动态扩容核算(10) !== 600) process.exit(1); console.log('【--node包 N-API 原生扩展调用通过】ext.执行跨平台结构与动态扩容核算(10) -> 600');"
+  node --input-type=module -e "import ext from '$TMP_DIR/ext_pkg/container_ext.mjs'; if (ext.执行跨平台结构与动态扩容核算(10) !== 600) process.exit(1); console.log('【--node包 N-API 原生扩展调用通过】ext.执行跨平台结构与动态扩容核算(10) -> 600');"
 fi
 
 ./bin/创世 编译 tests/生产环境全栈兼容自检.gen --musl -o "$TMP_DIR/prod_musl_bin"
@@ -327,7 +327,7 @@ assert_zero_warnings "$TMP_DIR/ms.err" "微服务路由与可观测库.gen"
 ./bin/创世 运行 tests/全生态破圈与全生产v14自检.gen 2>"$TMP_DIR/v14.err"
 assert_zero_warnings "$TMP_DIR/v14.err" "全生态破圈与全生产v14自检.gen"
 
-echo "=== [8/8] 验证官方交互门户 docs/index.html 内嵌真实 WASI WebAssembly 字节码与 #code= 分享引擎完整性 ==="
+echo "=== [8/8] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证 Basecoat (shadcn/ui) + Geist 极简建筑网格 门户与真机 WASI 字节码 ==="
 for EX_FILE in \
   examples/你好世界_快速上手.gen \
   examples/数据结构_算法与泛型容器.gen \
@@ -339,17 +339,13 @@ for EX_FILE in \
   assert_zero_warnings "$TMP_DIR/ex_chk.err" "$EX_FILE"
 done
 
-python3 - << 'PYEOF'
-import re, base64
-html = open("docs/index.html", "r", encoding="utf-8").read()
-assert "创世 Genesis v14.0" in html and "shareStudioLink()" in html and "executeRealBrowserWasi(" in html
-assert "期货订单" not in html, "found legacy trading example in portal!"
-for key in ["hello", "tasks", "primes"]:
-    m = re.search(rf"{key}:\s*'([A-Za-z0-9+/=]+)'", html)
-    assert m, f"missing embedded wasm for {key}"
-    raw = base64.b64decode(m.group(1))
-    assert raw[:8] == b"\x00asm\x01\x00\x00\x00", f"invalid wasm magic for {key}"
-print("【官方旗舰门户 docs/index.html 内嵌 3 枚通用真机 WebAssembly 映像与 0 交易术语校验通过】")
-PYEOF
+./bin/创世 体检 网站生成器/构建官方门户.gen 2>"$TMP_DIR/portal_qa.err"
+assert_zero_warnings "$TMP_DIR/portal_qa.err" "构建官方门户.gen(体检)"
+./bin/创世 运行 网站生成器/构建官方门户.gen 2>"$TMP_DIR/portal_run.err"
+assert_zero_warnings "$TMP_DIR/portal_run.err" "构建官方门户.gen(运行)"
+test -s docs/index.html
+test -s docs/assets/genesis_hero_banner.svg
+test -s docs/assets/ecosystem_architecture_v14.svg
+test -s docs/assets/bench_mainstream_languages.svg
 
-echo "【创世 v14.0 全部 8 大阶段、全仓 0 QA 预警、五平台+Wasm原生直出、Python/Node扩展与全生产套件 100% 验证通过】"
+echo "【创世 v14.0 全部 8 大阶段、全仓 76 模块 0 QA 预警、五平台+Wasm原生直出、纯创世官网生成器与全生产套件 100% 验证通过】"

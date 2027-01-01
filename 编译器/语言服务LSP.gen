@@ -528,7 +528,7 @@
     固定值：方法 = 提取LSP文本字段{消息, "method", 0}
     固定值：请求ID = 提取LSP请求ID片段{消息}
     如果：方法 = "initialize"
-        固定值：能力 = "{\"capabilities\":{\"textDocumentSync\":1,\"completionProvider\":{\"triggerCharacters\":[\"【\",\"：\",\"{\",\"的\"]},\"hoverProvider\":true,\"definitionProvider\":true,\"renameProvider\":true,\"documentFormattingProvider\":true},\"serverInfo\":{\"name\":\"genesis-lsp\",\"version\":\"13.0.0\"}}"
+        固定值：能力 = "{\"capabilities\":{\"textDocumentSync\":1,\"completionProvider\":{\"triggerCharacters\":[\"【\",\"：\",\"{\",\"的\"]},\"hoverProvider\":true,\"definitionProvider\":true,\"renameProvider\":true,\"documentFormattingProvider\":true},\"serverInfo\":{\"name\":\"genesis-lsp\",\"version\":\"14.0.0\"}}"
         发送LSP报文{"{\"jsonrpc\":\"2.0\",\"id\":" + 请求ID + ",\"result\":" + 能力 + "}"}
         返回
     如果结束
