@@ -4,4 +4,6 @@
 *.out
 /benchmarks/bin/
 /.tmp_*
+/.创世构建缓存/
+/.创世快检缓存/
 .DS_Store
