@@ -39,7 +39,7 @@ if [[ "$H2" != "$H3" ]]; then
   echo "自举一致性校验失败：Stage-2 与 Stage-3 二进制不一致！" >&2
   exit 1
 fi
-echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 78 核心模块 0 QA 预警！"
+echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 80 核心模块 0 QA 预警！"
 
 echo "=== [4/9] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
 ./bin/创世 编译 编译器/创世主程序.gen --目标 windows-x64 -o "$TMP_DIR/创世.exe" 2>"$TMP_DIR/win_self.err"
@@ -278,7 +278,7 @@ while buf:
     buf = buf[sep + 4 + clen :]
 
 by_id = {m["id"]: m for m in msgs if "id" in m}
-assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.1"
+assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.2"
 labels = {it["label"] for it in by_id[2]["result"]["items"]}
 assert "计算跨文件手续费" in labels and "gn (功能)" in labels and "获取当前调用栈" in labels
 assert by_id[4]["result"]["uri"] == sub_uri
@@ -299,7 +299,7 @@ mcp_resps = {json.loads(l)["id"]: json.loads(l) for l in mcp_proc.stdout.decode(
 tool_names = {t["name"] for t in mcp_resps[102]["result"]["tools"]}
 assert {"genesis_check", "genesis_run", "genesis_format", "genesis_fast_check", "genesis_derive", "genesis_profile", "genesis_audit", "genesis_grammar_spec"} <= tool_names
 assert mcp_resps[103]["result"]["isError"] is False and "MCP_RESULT=42" in mcp_resps[103]["result"]["content"][0]["text"]
-print("【内置跨文件 LSP v1.0.1 与 AI 智能体 MCP v1.0.1 服务器全链路校验通过】")
+print("【内置跨文件 LSP v1.0.2 与 AI 智能体 MCP v1.0.2 服务器全链路校验通过】")
 PYEOF
 
 if command -v node >/dev/null 2>&1; then
@@ -397,7 +397,7 @@ fi
 # 创世 剖析 (SVG 火焰图) 与 创世 审计 (CycloneDX 1.5 SBOM + 密钥泄露阻断)
 ./bin/创世 剖析 examples/工业生产_自动内存泛型接口与高并发韧性.gen -o "$TMP_DIR/v1_flame.svg" --ai > "$TMP_DIR/v1_prof.json"
 grep -q "<svg" "$TMP_DIR/v1_flame.svg"
-grep -q '"版本":"v1.0.1"' "$TMP_DIR/v1_prof.json"
+grep -q '"版本":"v1.0.2"' "$TMP_DIR/v1_prof.json"
 ./bin/创世 审计 编译器/创世主程序.gen -o "$TMP_DIR/v1_sbom.json" --ai > "$TMP_DIR/v1_audit.json"
 grep -q '"安全结论":"PASS"' "$TMP_DIR/v1_audit.json"
 
@@ -495,6 +495,9 @@ assert p_bud.returncode == 3 and "E-BUDGET-001" in p_bud.stderr
 print("【v1.0.1 性能剖析资源预算门禁 E-BUDGET-001 校验通过】")
 PYEOF
 
+./bin/创世 运行 tests/对标C与Cpp与Rust全谱排雷v102自检.gen 2>"$TMP_DIR/v102_suite.err"
+assert_zero_warnings "$TMP_DIR/v102_suite.err" "对标C与Cpp与Rust全谱排雷v102自检.gen"
+
 echo "=== [9/9] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与 5 枚真机 WASI 字节码 ==="
 for EX_FILE in \
   examples/你好世界_快速上手.gen \
@@ -521,4 +524,4 @@ test -s docs/assets/genesis_hero_banner.jpg
 test -s docs/assets/ecosystem_architecture_v14.png
 test -s docs/assets/bench_mainstream_languages.png
 
-echo "【创世 v1.0.1 LTS 工业统治级正式版全部 9 大阶段、全仓 84 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"
+echo "【创世 v1.0.2 LTS 工业统治级正式版全部 9 大阶段、全仓 86 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"
