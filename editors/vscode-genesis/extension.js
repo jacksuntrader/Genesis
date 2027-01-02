@@ -1,4 +1,4 @@
-// 创世 (Genesis) v1.0.8 LTS — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP + DAP 断点调试客户端扩展
+// 创世 (Genesis) v1.1.0 LTS — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP + DAP 断点调试客户端扩展
 const vscode = require('vscode');
 const cp = require('child_process');
 const path = require('path');
@@ -46,7 +46,7 @@ class GenesisStdioLspClient {
         );
         const item = new vscode.Diagnostic(r, d.message, vscode.DiagnosticSeverity.Error);
         item.code = d.code;
-        item.source = d.source || '创世编译器 v1.0.8 LTS';
+        item.source = d.source || '创世编译器 v1.1.0 LTS';
         return item;
       });
       this.diagCollection.set(uri, diags);
@@ -220,6 +220,13 @@ async function activate(context) {
       const term = vscode.window.createTerminal('创世 模糊测试');
       term.show();
       term.sendText(`"${resolveCompilerBinary()}" 模糊测试 "${ed.document.fileName}" --轮数 256`);
+    }),
+    vscode.commands.registerCommand('genesis.chaosCurrentFile', () => {
+      const ed = vscode.window.activeTextEditor;
+      if (!ed) return;
+      const term = vscode.window.createTerminal('创世 混沌测试');
+      term.show();
+      term.sendText(`"${resolveCompilerBinary()}" 混沌测试 "${ed.document.fileName}" --种子 20270110 --轮数 128`);
     })
   );
 }

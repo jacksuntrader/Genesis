@@ -1,8 +1,8 @@
 {
   "name": "vscode-genesis",
   "displayName": "创世 (Genesis) 中文系统编程语言",
-  "description": "创世 (Genesis) v1.0.8 LTS 工业终极完全体官方 VS Code / Cursor 语言扩展：支持真机进程断点与局部变量检视 DAP 调试(F5)、GOBJ108 二进制机器码增量链接、真无栈状态机协程、全自动 ASan 内存消毒与 64KB 边覆盖模糊测试、五平台+Wasm、0.4ms快检、AI MCP 服务与跨文件字段级 LSP",
-  "version": "1.0.8",
+  "description": "创世 (Genesis) v1.1.0 LTS 工业无敌统治版官方 VS Code / Cursor 语言扩展：支持真机进程断点 DAP 调试(F5)、原生 ptrace 硬件断点、SSA 零堆栈帧分配、免生命周期隐式借用与内存域 Arena、透明等待异步与真 io_uring、区间证明消界(E-PROOF-001)、确定性混沌测试、跨语言热点迁徙、五平台+Wasm 与跨文件字段级 LSP",
+  "version": "1.1.0",
   "publisher": "genesis-lang",
   "engines": {
     "vscode": "^1.75.0"
@@ -56,6 +56,10 @@
       {
         "command": "genesis.fuzzCurrentFile",
         "title": "创世：执行变异模糊测试与红区内存消毒"
+      },
+      {
+        "command": "genesis.chaosCurrentFile",
+        "title": "创世：执行分布式确定性混沌测试 (--种子 20270110)"
       }
     ],
     "debuggers": [

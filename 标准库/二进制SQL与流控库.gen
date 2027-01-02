@@ -1,4 +1,4 @@
-（注释：创世标准库 v1.0.8 LTS — 线协议级 C-ABI 二进制预编译 SQL（libsqlite3 sqlite3_prepare_v2/sqlite3_bind_* + libpq PQexecParams + PG v3 二进制帧）与 OpenSSL H2 ALPN + HTTP/2 双窗口流控引擎）
+（注释：创世标准库 v1.1.0 LTS — 线协议级 C-ABI 二进制预编译 SQL（libsqlite3 sqlite3_prepare_v2/sqlite3_bind_* + libpq PQexecParams + PG v3 二进制帧）与 OpenSSL H2 ALPN + HTTP/2 双窗口流控引擎）
 
 【导入模块："数据库与C生态库.gen"】
 【导入模块："HTTP2与参数化数据库库.gen"】

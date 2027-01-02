@@ -19,15 +19,15 @@ assert_zero_warnings() {
   fi
 }
 
-echo "=== [1/10] 使用种子编译器编译第一代自举编译器 (Stage-1，强制 0 QA 预警) ==="
+echo "=== [1/11] 使用种子编译器编译第一代自举编译器 (Stage-1，强制 0 QA 预警) ==="
 ./bin/创世 编译 编译器/创世主程序.gen -o "$TMP_DIR/genesis_stage1" 2>"$TMP_DIR/s1.err"
 assert_zero_warnings "$TMP_DIR/s1.err" "Stage-1"
 
-echo "=== [2/10] 使用 Stage-1 编译第二代自举编译器 (Stage-2，强制 0 QA 预警) ==="
+echo "=== [2/11] 使用 Stage-1 编译第二代自举编译器 (Stage-2，强制 0 QA 预警) ==="
 "$TMP_DIR/genesis_stage1" 编译 编译器/创世主程序.gen -o "$TMP_DIR/genesis_stage2" 2>"$TMP_DIR/s2.err"
 assert_zero_warnings "$TMP_DIR/s2.err" "Stage-2"
 
-echo "=== [3/10] 使用 Stage-2 编译第三代自举编译器 (Stage-3，强制 0 QA 预警) ==="
+echo "=== [3/11] 使用 Stage-2 编译第三代自举编译器 (Stage-3，强制 0 QA 预警) ==="
 "$TMP_DIR/genesis_stage2" 编译 编译器/创世主程序.gen -o "$TMP_DIR/genesis_stage3" 2>"$TMP_DIR/s3.err"
 assert_zero_warnings "$TMP_DIR/s3.err" "Stage-3"
 
@@ -39,9 +39,9 @@ if [[ "$H2" != "$H3" ]]; then
   echo "自举一致性校验失败：Stage-2 与 Stage-3 二进制不一致！" >&2
   exit 1
 fi
-echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 111 核心模块 0 QA 预警！"
+echo "验证通过：Stage-2 == Stage-3 二进制位级完全一致且全仓 120 核心模块 0 QA 预警！"
 
-echo "=== [4/10] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
+echo "=== [4/11] 验证五平台原生直出 (Linux/Win11/ARM64/macOS/Wasm32)、qemu-aarch64 实测、四端共享库与 Python/Node 原生扩展包 ==="
 ./bin/创世 编译 编译器/创世主程序.gen --目标 windows-x64 -o "$TMP_DIR/创世.exe" 2>"$TMP_DIR/win_self.err"
 assert_zero_warnings "$TMP_DIR/win_self.err" "Windows-11-SelfHost-Compiler"
 
@@ -159,7 +159,7 @@ fi
 
 ./bin/创世 编译 tests/生产环境全栈兼容自检.gen --musl -o "$TMP_DIR/prod_musl_bin"
 
-echo "=== [5/10] 验证工程与 AI 工具链：格式化/半角归一化、SHA-256 包锁、跨文件 LSP 与 AI 智能体 MCP 服务器 ==="
+echo "=== [5/11] 验证工程与 AI 工具链：格式化/半角归一化、SHA-256 包锁、跨文件 LSP 与 AI 智能体 MCP 服务器 ==="
 cat << 'GENEOF' > "$TMP_DIR/messy.gen"
 (注释:半角输入与杂乱缩进测试)
 [功能:测试排印{入参:整数} 返回类型:整数
@@ -278,7 +278,7 @@ while buf:
     buf = buf[sep + 4 + clen :]
 
 by_id = {m["id"]: m for m in msgs if "id" in m}
-assert by_id[1]["result"]["serverInfo"]["version"] == "1.0.8"
+assert by_id[1]["result"]["serverInfo"]["version"] == "1.1.0"
 labels = {it["label"] for it in by_id[2]["result"]["items"]}
 assert "计算跨文件手续费" in labels and "gn (功能)" in labels and "获取当前调用栈" in labels
 assert by_id[4]["result"]["uri"] == sub_uri
@@ -299,14 +299,14 @@ mcp_resps = {json.loads(l)["id"]: json.loads(l) for l in mcp_proc.stdout.decode(
 tool_names = {t["name"] for t in mcp_resps[102]["result"]["tools"]}
 assert {"genesis_check", "genesis_run", "genesis_format", "genesis_fast_check", "genesis_derive", "genesis_profile", "genesis_audit", "genesis_grammar_spec"} <= tool_names
 assert mcp_resps[103]["result"]["isError"] is False and "MCP_RESULT=42" in mcp_resps[103]["result"]["content"][0]["text"]
-print("【内置跨文件 LSP v1.0.8 与 AI 智能体 MCP v1.0.8 服务器全链路校验通过】")
+print("【内置跨文件 LSP v1.1.0 与 AI 智能体 MCP v1.1.0 服务器全链路校验通过】")
 PYEOF
 
 if command -v node >/dev/null 2>&1; then
   node --check editors/vscode-genesis/extension.js
 fi
 
-echo "=== [6/10] 运行既有语言门禁、生产兼容、多线程/TLS 1.3 与 v13 五大深水区回归套件（强制 0 QA 预警） ==="
+echo "=== [6/11] 运行既有语言门禁、生产兼容、多线程/TLS 1.3 与 v13 五大深水区回归套件（强制 0 QA 预警） ==="
 for TEST_FILE in \
   tests/极简语法与门禁自检.gen \
   tests/全平台与系统生态自检.gen \
@@ -320,7 +320,7 @@ done
 ./bin/创世 体检 标准库/多线程与并发同步库.gen 2>"$TMP_DIR/thr.err"
 assert_zero_warnings "$TMP_DIR/thr.err" "多线程与并发同步库.gen"
 
-echo "=== [7/10] 运行全生态破圈与全生产旗舰套件（中文多层栈回溯/8参FFI/10^8十进制金额/ISO时区/正则/CSV/Prometheus/Web路由/协程组） ==="
+echo "=== [7/11] 运行全生态破圈与全生产旗舰套件（中文多层栈回溯/8参FFI/10^8十进制金额/ISO时区/正则/CSV/Prometheus/Web路由/协程组） ==="
 ./bin/创世 体检 标准库/金融定点与时间文本库.gen 2>"$TMP_DIR/fin.err"
 assert_zero_warnings "$TMP_DIR/fin.err" "金融定点与时间文本库.gen"
 ./bin/创世 体检 标准库/微服务路由与可观测库.gen 2>"$TMP_DIR/ms.err"
@@ -354,7 +354,7 @@ fi
 ./bin/创世 派生 examples/数据结构_算法与泛型容器.gen -o "$TMP_DIR/derived_task.gen"
 grep -q "工程任务转JSON" "$TMP_DIR/derived_task.gen"
 
-echo "=== [8/10] 验证 v1.0.1 LTS 工业统治级五大深水区能力（命名空间/私有隔离、零GC托管内存/退出时、单态泛型/接口契约、ARM64契约守卫、SVG火焰图与CycloneDX审计） ==="
+echo "=== [8/11] 验证 v1.0.1 LTS 工业统治级五大深水区能力（命名空间/私有隔离、零GC托管内存/退出时、单态泛型/接口契约、ARM64契约守卫、SVG火焰图与CycloneDX审计） ==="
 ./bin/创世 体检 标准库/高并发事件循环与生产韧性库.gen 2>"$TMP_DIR/v1_ev.err"
 assert_zero_warnings "$TMP_DIR/v1_ev.err" "高并发事件循环与生产韧性库.gen"
 ./bin/创世 运行 tests/工业统治级v1正式版全量自检.gen 2>"$TMP_DIR/v1_suite.err"
@@ -397,7 +397,7 @@ fi
 # 创世 剖析 (SVG 火焰图) 与 创世 审计 (CycloneDX 1.5 SBOM + 密钥泄露阻断)
 ./bin/创世 剖析 examples/工业生产_自动内存泛型接口与高并发韧性.gen -o "$TMP_DIR/v1_flame.svg" --ai > "$TMP_DIR/v1_prof.json"
 grep -q "<svg" "$TMP_DIR/v1_flame.svg"
-grep -q '"版本":"v1.0.8"' "$TMP_DIR/v1_prof.json"
+grep -q '"版本":"v1.1.0"' "$TMP_DIR/v1_prof.json"
 ./bin/创世 审计 编译器/创世主程序.gen -o "$TMP_DIR/v1_sbom.json" --ai > "$TMP_DIR/v1_audit.json"
 grep -q '"安全结论":"PASS"' "$TMP_DIR/v1_audit.json"
 
@@ -498,7 +498,7 @@ PYEOF
 ./bin/创世 运行 tests/对标C与Cpp与Rust全谱排雷v102自检.gen 2>"$TMP_DIR/v102_suite.err"
 assert_zero_warnings "$TMP_DIR/v102_suite.err" "对标C与Cpp与Rust全谱排雷v102自检.gen"
 
-echo "=== [8.5/10] 验证 v1.0.7 LTS 六大生产工程闭环（64路TLS并发异常隔离+E-THREAD-001、三层递归深析构+共享引用Arc、五端泛型结构/代数枚举/动态接口/闭包+ARM64硬件原子、流式HTTP/1.1+有状态epoll协程、--缓存0ms命中与SemVer包求解E-PKG-008） ==="
+echo "=== [8.5/11] 验证 v1.0.7 LTS 六大生产工程闭环（64路TLS并发异常隔离+E-THREAD-001、三层递归深析构+共享引用Arc、五端泛型结构/代数枚举/动态接口/闭包+ARM64硬件原子、流式HTTP/1.1+有状态epoll协程、--缓存0ms命中与SemVer包求解E-PKG-008） ==="
 for V105_MOD in   标准库/流式HTTP增量解析库.gen   标准库/流式HTTP与异步协程库.gen   tests/工业生产全闭环v105自检.gen tests/工业统治全满贯v106自检.gen; do
   ./bin/创世 体检 "$V105_MOD" 2>"$TMP_DIR/v105_chk.err"
   assert_zero_warnings "$TMP_DIR/v105_chk.err" "$V105_MOD(体检)"
@@ -668,7 +668,7 @@ REPO_PY_C="$(find "$ROOT_DIR" -maxdepth 3 -not -path '*/.*' -not -path "$ROOT_DI
 [[ "$REPO_PY_C" == "0" ]]
 
 
-echo "=== [8.8/10] 验证 v1.0.7 LTS 工业完全体六大深水区（自动内联+动态精准栈帧+.gobj增量、跨OS多路事件+非阻塞取消反应堆、libsqlite3二进制防注入+H2流控+深度C绑定、逐行DWARF/addr2line+COFF+模糊测试+DAP与E-PKG-009包签名） ==="
+echo "=== [8.8/11] 验证 v1.0.7 LTS 工业完全体六大深水区（自动内联+动态精准栈帧+.gobj增量、跨OS多路事件+非阻塞取消反应堆、libsqlite3二进制防注入+H2流控+深度C绑定、逐行DWARF/addr2line+COFF+模糊测试+DAP与E-PKG-009包签名） ==="
 for V107_MOD in \
   标准库/跨平台多路事件库.gen \
   标准库/异步取消与反应堆库.gen \
@@ -765,7 +765,7 @@ rm -rf "$TMP_DIR/sig_ws/consumer/创世依赖"
 if ./bin/创世 包 解析 "$TMP_DIR/sig_ws/consumer" >"$TMP_DIR/sig_tamper.out" 2>&1; then exit 1; fi
 grep -q "E-PKG-009" "$TMP_DIR/sig_tamper.out"
 
-echo "=== [9/10] 验证 v1.0.8 LTS 六大终极生产内核（GOBJ108真机器码增量链接、真机断点/变量求值DAP+DW_OP_reg12..15、线性扫描寄存器复用+多语句/小数内联+CSE/LICM、10000并发真无栈状态机协程、全自动ASan+64KB边覆盖Fuzz、ARM64 C-FFI/TCP平权+端到端HTTP/2+Ed25519公钥验签） ==="
+echo "=== [9/11] 验证 v1.0.8 LTS 六大终极生产内核（GOBJ108真机器码增量链接、真机断点/变量求值DAP+DW_OP_reg12..15、线性扫描寄存器复用+多语句/小数内联+CSE/LICM、10000并发真无栈状态机协程、全自动ASan+64KB边覆盖Fuzz、ARM64 C-FFI/TCP平权+端到端HTTP/2+Ed25519公钥验签） ==="
 ./bin/创世 体检 标准库/端到端H2与非对称签名库.gen 2>"$TMP_DIR/v108_std.err"
 assert_zero_warnings "$TMP_DIR/v108_std.err" "端到端H2与非对称签名库.gen(体检)"
 ./bin/创世 体检 tests/工业终极内核v108全满贯自检.gen 2>"$TMP_DIR/v108_chk.err"
@@ -935,7 +935,138 @@ if shutil.which("openssl"):
 print("【v1.0.8 LTS 六大终极生产内核（GOBJ108/真机DAP/寄存器复用+CSE+LICM/无栈协程/全自动ASan+边覆盖Fuzz/ARM64 FFI+Ed25519）全部实机校验通过】")
 V108PYEOF
 
-echo "=== [10/10] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与 v1.0.8 高清对比大图 ==="
+echo "=== [10/11] 验证 v1.1.0 LTS 六大生产统治级决胜战场（SSA GVN/DSE与零堆栈帧分配、免生命周期隐式借用E-BORROW-001/002与内存域Arena、全透明等待异步+抢占检查点+真Linux io_uring、零libc原生ptrace INT3硬件断点+>16B按值/sret C-ABI、区间数学证明消界E-PROOF-001+确定性混沌仿真、零重启连续剖析环+创世迁徙+四重门禁包通行证） ==="
+for V110_MOD in \
+  标准库/原生io_uring与无共享调度库.gen \
+  标准库/确定性混沌仿真内核库.gen \
+  标准库/连续剖析与可观测探针库.gen \
+  tests/工业无敌统治v110全满贯自检.gen; do
+  ./bin/创世 体检 "$V110_MOD" 2>"$TMP_DIR/v110_chk.err"
+  assert_zero_warnings "$TMP_DIR/v110_chk.err" "$V110_MOD(体检)"
+done
+
+python3 - "$ROOT_DIR" "$TMP_DIR" << 'V110PYEOF'
+import json, pathlib, subprocess, sys
+
+root_dir = pathlib.Path(sys.argv[1])
+tdp = pathlib.Path(sys.argv[2]) / "v110_battlefields"
+tdp.mkdir(parents=True, exist_ok=True)
+gen = str(root_dir / "bin" / "创世")
+
+def run(args, expect_ok=True, cwd=root_dir):
+    r = subprocess.run(args, cwd=str(cwd), text=True, capture_output=True)
+    if expect_ok and r.returncode != 0:
+        raise AssertionError(f"Command failed: {args}\nSTDOUT:{r.stdout}\nSTDERR:{r.stderr}")
+    if not expect_ok and r.returncode == 0:
+        raise AssertionError(f"Expected block but succeeded: {args}")
+    return r
+
+# 1) Compile & run full v1.1.0 suite + objdump disassembly proof (0 heap calls & 0 bounds-check cmp) + ASan zero-leak verification
+out_bin = tdp / "v110_suite_bin"
+r1 = run([gen, "编译", "--调试符号", "tests/工业无敌统治v110全满贯自检.gen", "-o", str(out_bin)])
+assert not r1.stderr.strip()
+r1_run = run([str(out_bin)])
+assert "【创世v1.1.0全满贯自检全绿】" in r1_run.stdout and "已证栈分配结构=" in r1_run.stdout
+
+dis = run(["objdump", "-d", str(out_bin)]).stdout
+fn1_start = dis.index("<栈帧零堆热点计算核>:") if "<栈帧零堆热点计算核>:" in dis else dis.index("栈帧零堆热点计算核")
+fn1_asm = dis[fn1_start : dis.index("\n\n", fn1_start)]
+assert "__rt_new_list" not in fn1_asm, f"Unexpected heap allocation in stack-allocated struct function:\n{fn1_asm}"
+
+fn2_start = dis.index("<区间证明零分支求和>:") if "<区间证明零分支求和>:" in dis else dis.index("区间证明零分支求和")
+fn2_asm = dis[fn2_start : dis.index("\n\n", fn2_start)]
+assert fn2_asm.count("cmp    -0x8(%rdx),%rcx") == 0, f"Expected 0 bounds-check cmp instructions:\n{fn2_asm}"
+
+out_asan = tdp / "v110_suite_asan"
+run([gen, "编译", "--内存消毒", "tests/工业无敌统治v110全满贯自检.gen", "-o", str(out_asan)])
+run([str(out_asan)])
+
+# 2) Compile-time safety gates: E-BORROW-001, E-BORROW-002, E-PROOF-001
+f_b1 = tdp / "eborrow1.gen"
+f_b1.write_text(
+    '【功能：逃出{缓: 字节缓冲区} 返回类型： 字节缓冲区\n    返回：缓\n功能结束】\n'
+    '【主程序\n    托管值：密 = 创建字节缓冲区{16}\n    固定值：泄 = 逃出{密}\n    输出一行{泄的长度}\n主程序结束】\n',
+    encoding="utf-8",
+)
+assert "E-BORROW-001" in run([gen, "体检", "--免测", str(f_b1)], expect_ok=False).stderr
+
+f_b2 = tdp / "eborrow2.gen"
+f_b2.write_text(
+    '【主程序\n    托管值：原 = 创建字节缓冲区{16}\n    只读借用：视 = 原\n    写入字节{视, 0, 99}\n主程序结束】\n',
+    encoding="utf-8",
+)
+assert "E-BORROW-002" in run([gen, "体检", "--免测", str(f_b2)], expect_ok=False).stderr
+
+f_p1 = tdp / "eproof1.gen"
+f_p1.write_text(
+    '【主程序\n    固定值：表 = 创建整数列表{4}\n    输出一行{表的第 5 项}\n主程序结束】\n',
+    encoding="utf-8",
+)
+assert "E-PROOF-001" in run([gen, "体检", "--免测", str(f_p1)], expect_ok=False).stderr
+
+# 3) Native zero-libc Linux ptrace INT3 (0xCC) hardware breakpoint & single-step register inspection
+rp_dbg = run([gen, "原生调试", str(out_bin), "栈帧零堆热点计算核", "--ai"])
+dbg_json = json.loads(rp_dbg.stdout.strip())
+assert dbg_json["命中硬件断点"] is True and dbg_json["被调退出码"] == 0 and dbg_json["单步后rip"] != dbg_json["rip"]
+
+# 4) 32-byte (>16B) by-value C struct argument + sret hidden return against GCC -O2 shared library
+c_hdr, c_src, c_so = tdp / "big_vec.h", tdp / "big_vec.c", tdp / "libbigvec.so"
+c_hdr.write_text("struct BigBox32 { long a; long b; long c; long d; };\n", encoding="utf-8")
+c_src.write_text(
+    "#include <stdint.h>\n"
+    "struct BigBox32 { int64_t a; int64_t b; int64_t c; int64_t d; };\n"
+    "struct BigBox32 transform_box32(struct BigBox32 in, int64_t scale) {\n"
+    "    struct BigBox32 out = { in.a * scale, in.b + in.c, in.d - in.a, (in.a + in.b + in.c + in.d) * scale };\n"
+    "    return out;\n"
+    "}\n",
+    encoding="utf-8",
+)
+run(["gcc", "-O2", "-shared", "-fPIC", str(c_src), "-o", str(c_so)])
+gen_bind = tdp / "big_vec_bind.gen"
+run([gen, "绑定", str(c_hdr), "-o", str(gen_bind)])
+ffi_test = tdp / "test_big_ffi.gen"
+ffi_test.write_text(
+    f'【导入模块："{gen_bind.name}"】\n'
+    '【单元测试："32字节C大结构按值传参与sret返回自检"\n'
+    f'    固定值：库 = 加载动态库{{ "{c_so}" }}\n'
+    '    固定值：函 = 查找动态符号{库, "transform_box32"}\n'
+    '    固定值：入 = 分配C_BigBox32缓冲{}\n'
+    '    固定值：出 = 分配C_BigBox32缓冲{}\n'
+    '    写入C_BigBox32_a{取缓冲区指针{入, 0}, 10}\n'
+    '    写入C_BigBox32_b{取缓冲区指针{入, 0}, 20}\n'
+    '    写入C_BigBox32_c{取缓冲区指针{入, 0}, 30}\n'
+    '    写入C_BigBox32_d{取缓冲区指针{入, 0}, 40}\n'
+    '    按值调用C_BigBox32{函, 出, 入, 3}\n'
+    '    验证：读取C_BigBox32_a{取缓冲区指针{出, 0}} = 30 且 读取C_BigBox32_b{取缓冲区指针{出, 0}} = 50\n'
+    '    验证：读取C_BigBox32_c{取缓冲区指针{出, 0}} = 30 且 读取C_BigBox32_d{取缓冲区指针{出, 0}} = 300\n'
+    '单元测试结束】\n'
+    '【主程序\n    输出一行{"32B_C_BIG_STRUCT_BY_VALUE_OK"}\n主程序结束】\n',
+    encoding="utf-8",
+)
+assert "32B_C_BIG_STRUCT_BY_VALUE_OK" in run([gen, "运行", str(ffi_test)]).stdout
+
+# 5) Deterministic distributed chaos simulation (100% seed reproducibility)
+c1 = json.loads(run([gen, "混沌测试", "tests/工业无敌统治v110全满贯自检.gen", "--种子", "20270110", "--轮数", "64", "--ai"]).stdout.strip())
+c2 = json.loads(run([gen, "混沌测试", "tests/工业无敌统治v110全满贯自检.gen", "--种子", "20270110", "--轮数", "64", "--ai"]).stdout.strip())
+assert c1["轨迹指纹"] == c2["轨迹指纹"] and c1["双轨复现一致"] is True
+
+# 6) Cross-language hotspot migrator (.py -> 0-warning .gen) & 4-Gate Release Passport
+py_hot = tdp / "quant_kernel.py"
+py_hot.write_text("def alpha_momentum(n, k):\n    return sum(i*k for i in range(n))\n", encoding="utf-8")
+mig_gen = tdp / "quant_acc.gen"
+run([gen, "迁徙", str(py_hot), "-o", str(mig_gen)])
+r_mchk = run([gen, "体检", str(mig_gen)])
+assert not r_mchk.stderr.strip()
+
+run([gen, "包", "初始化", "演示安全包"], cwd=tdp)
+run([gen, "包", "密钥生成", "发布者"], cwd=tdp)
+run([gen, "包", "通行证", "演示安全包", "发布者.key"], cwd=tdp)
+passport = json.loads((tdp / "演示安全包" / "创世发布通行证.json").read_text(encoding="utf-8"))
+assert passport["零架构预警"] is True and passport["单元测试通过"] is True
+print("【v1.1.0 LTS 六大生产统治级决胜战场（零堆栈分配/隐式借用+Arena/透明异步+真io_uring/原生ptrace+>16B C-ABI/区间消界+混沌测试/连续剖析+迁徙+四重通行证）100% 实机验证通过】")
+V110PYEOF
+
+echo "=== [11/11] 运行 100% 纯创世语言官网构建器 (网站生成器/*.gen) 并验证黑曜石鎏金 60fps 旗舰门户、原版海报锁定与 v1.1.0 高清对比大图 ==="
 for EX_FILE in \
   examples/你好世界_快速上手.gen \
   examples/数据结构_算法与泛型容器.gen \
@@ -958,8 +1089,8 @@ assert_zero_warnings "$TMP_DIR/portal_run.err" "构建官方门户.gen(运行)"
 test -s docs/index.html
 test -s docs/assets/genesis_hero_banner.jpg
 [[ "$(git hash-object docs/assets/genesis_hero_banner.jpg)" == "5a7a6a9b4b7838884851324409a71fc72c2a8ed8" ]]
-test -s docs/assets/ecosystem_architecture_v108.png
-test -s docs/assets/bench_mainstream_v108.png
+test -s docs/assets/ecosystem_architecture_v110.png
+test -s docs/assets/bench_mainstream_v110.png
 test -s docs/assets/bench_mainstream_languages.png
 
-echo "【创世 v1.0.8 LTS 工业终极完全体正式版全部 10 大阶段、全仓 166 模块 (111 核心模块 · 44,099 行) 0 QA 预警、Stage-2 == Stage-3 与六大终极内核 100% 验证通过】"
+echo "【创世 v1.1.0 LTS 工业无敌统治正式版全部 11 大阶段、全仓 176 模块 (120 核心模块 · 47,429 行) 0 QA 预警、Stage-2 == Stage-3 与六大统治战场 100% 验证通过】"

@@ -1,4 +1,4 @@
-（注释：创世标准库 v1.0.8 LTS — 多核 M:N 工作窃取（Work-Stealing）异步调度器、读写锁 RwLock、条件变量 Condvar、计数信号量 Semaphore 与有界并发通道 Channel）
+（注释：创世标准库 v1.1.0 LTS — 多核 M:N 工作窃取（Work-Stealing）异步调度器、读写锁 RwLock、条件变量 Condvar、计数信号量 Semaphore 与有界并发通道 Channel）
 
 【数据结构：读写锁
     内部互斥锁: 整数

@@ -1,11 +1,11 @@
-# 创世 (Genesis) v1.0.8 LTS Windows 11 原生单行一键安装脚本 (PowerShell)
+# 创世 (Genesis) v1.1.0 LTS Windows 11 原生单行一键安装脚本 (PowerShell)
 $ErrorActionPreference = "Stop"
 
 $RepoUrl = if ($env:GENESIS_REPO_URL) { $env:GENESIS_REPO_URL } else { "https://github.com/jacksuntrader/Genesis.git" }
 $InstallHome = if ($env:GENESIS_HOME) { $env:GENESIS_HOME } else { Join-Path $HOME ".genesis" }
 $BinDir = Join-Path $InstallHome "bin"
 
-Write-Host "=== 正在安装 创世 (Genesis) v1.0.8 LTS Windows 11 原生中文系统编程语言 ===" -ForegroundColor Cyan
+Write-Host "=== 正在安装 创世 (Genesis) v1.1.0 LTS Windows 11 原生中文系统编程语言 ===" -ForegroundColor Cyan
 
 New-Item -ItemType Directory -Force -Path $InstallHome | Out-Null
 New-Item -ItemType Directory -Force -Path $BinDir | Out-Null
@@ -42,7 +42,7 @@ foreach ($ExtRoot in @((Join-Path $HOME ".vscode\extensions"), (Join-Path $HOME 
     $ParentDir = Split-Path -Parent $ExtRoot
     if (Test-Path $ParentDir) {
         New-Item -ItemType Directory -Force -Path $ExtRoot | Out-Null
-        $TargetExt = Join-Path $ExtRoot "genesis-lang.vscode-genesis-1.0.8"
+        $TargetExt = Join-Path $ExtRoot "genesis-lang.vscode-genesis-1.1.0"
         if (Test-Path $TargetExt) { Remove-Item -Recurse -Force $TargetExt }
         Copy-Item -Recurse -Force (Join-Path $SrcDir "editors\vscode-genesis") $TargetExt
         Write-Host "  -> 已自动安装语言扩展至：$TargetExt" -ForegroundColor Green

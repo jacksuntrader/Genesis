@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# 创世 (Genesis) v1.0.8 LTS 跨平台单行一键安装脚本 (Linux x86-64 / Linux ARM64 / Apple Silicon macOS ARM64)
+# 创世 (Genesis) v1.1.0 LTS 跨平台单行一键安装脚本 (Linux x86-64 / Linux ARM64 / Apple Silicon macOS ARM64)
 set -euo pipefail
 
 REPO_URL="${GENESIS_REPO_URL:-https://github.com/jacksuntrader/Genesis.git}"
 INSTALL_HOME="${GENESIS_HOME:-$HOME/.genesis}"
 BIN_DIR="$INSTALL_HOME/bin"
 
-echo "=== 正在安装 创世 (Genesis) v1.0.8 LTS 全生态原生中文系统编程语言 ==="
+echo "=== 正在安装 创世 (Genesis) v1.1.0 LTS 全生态原生中文系统编程语言 ==="
 
 OS_NAME="$(uname -s)"
 ARCH_NAME="$(uname -m)"
@@ -67,9 +67,9 @@ done
 for VSC_EXT_ROOT in "$HOME/.vscode/extensions" "$HOME/.cursor/extensions"; do
   if [[ -d "$(dirname "$VSC_EXT_ROOT")" ]]; then
     mkdir -p "$VSC_EXT_ROOT"
-    rm -rf "$VSC_EXT_ROOT/genesis-lang.vscode-genesis-1.0.8"
-    cp -rf "$SRC_DIR/editors/vscode-genesis" "$VSC_EXT_ROOT/genesis-lang.vscode-genesis-1.0.8"
-    echo "  -> 已自动安装 VS Code / Cursor 语言扩展至：$VSC_EXT_ROOT/genesis-lang.vscode-genesis-1.0.8"
+    rm -rf "$VSC_EXT_ROOT/genesis-lang.vscode-genesis-1.1.0"
+    cp -rf "$SRC_DIR/editors/vscode-genesis" "$VSC_EXT_ROOT/genesis-lang.vscode-genesis-1.1.0"
+    echo "  -> 已自动安装 VS Code / Cursor 语言扩展至：$VSC_EXT_ROOT/genesis-lang.vscode-genesis-1.1.0"
   fi
 done
 

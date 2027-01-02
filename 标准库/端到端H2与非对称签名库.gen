@@ -1,4 +1,4 @@
-（注释：创世标准库 v1.0.8 LTS — 真实套接字端到端 HTTP/2 帧交换（Connection Preface + SETTINGS + HPACK HEADERS + DATA + WINDOW_UPDATE）与 OpenSSL 3 libcrypto 原生 Ed25519 非对称公私钥生成、签名、验签库）
+（注释：创世标准库 v1.1.0 LTS — 真实套接字端到端 HTTP/2 帧交换（Connection Preface + SETTINGS + HPACK HEADERS + DATA + WINDOW_UPDATE）与 OpenSSL 3 libcrypto 原生 Ed25519 非对称公私钥生成、签名、验签库）
 
 【导入模块："异步网络与跨库.gen"】
 【导入模块："HTTP2与参数化数据库库.gen"】
@@ -363,7 +363,7 @@
     如果结束
     可变值：应头 = 创建列表{HTTP2头部项, 4}
     修改：应头 = 列表追加{应头, 新建 HTTP2头部项{":status", "200"}}
-    修改：应头 = 列表追加{应头, 新建 HTTP2头部项{"server", "genesis-h2/1.0.8"}}
+    修改：应头 = 列表追加{应头, 新建 HTTP2头部项{"server", "genesis-h2/1.1.0"}}
     固定值：块长盒 = 创建整数列表{1}
     固定值：头块 = 编码HPACK头部列表{应头, 块长盒}
     发送单个HTTP2套接字帧{客, H2帧_头部, H2标志_头部结束, 流号, 头块, 块长盒的第 1 项}

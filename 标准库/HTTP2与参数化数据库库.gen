@@ -1,4 +1,4 @@
-（注释：创世标准库 v1.0.8 LTS — RFC 7540 HTTP/2 二进制帧与 HPACK 头部编解码、gRPC/Protobuf 变长线格式编解码、防 SQL 注入参数化预编译绑定器与自动探活重连连接池）
+（注释：创世标准库 v1.1.0 LTS — RFC 7540 HTTP/2 二进制帧与 HPACK 头部编解码、gRPC/Protobuf 变长线格式编解码、防 SQL 注入参数化预编译绑定器与自动探活重连连接池）
 
 【全局常量：H2帧_数据 = 0】
 【全局常量：H2帧_头部 = 1】
@@ -388,8 +388,8 @@
 
     固定值：编 = 创建Protobuf编码器{128}
     写入Protobuf整数字段{编, 1, 2027}
-    写入Protobuf文本字段{编, 2, "Genesis-gRPC-v1.0.8"}
-    验证：查询Protobuf文本字段{编的缓冲, 编的写游标, 2} = "Genesis-gRPC-v1.0.8"
+    写入Protobuf文本字段{编, 2, "Genesis-gRPC-v1.1.0"}
+    验证：查询Protobuf文本字段{编的缓冲, 编的写游标, 2} = "Genesis-gRPC-v1.1.0"
 
     固定值：注入参 = 创建文本列表{2}
     修改：注入参的第 1 项 = "O'Reilly_Quant"

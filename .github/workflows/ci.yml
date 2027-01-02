@@ -1,4 +1,4 @@
-name: Genesis v1.0.8 LTS 3-OS Hardware Matrix CI
+name: Genesis v1.1.0 LTS 3-OS Hardware Matrix CI
 on:
   push:
     branches: [main]
@@ -8,16 +8,16 @@ permissions:
 
 jobs:
   verify-linux-x64:
-    name: Linux x86-64 (10-Stage Self-Host, GOBJ108 Linker, Live DAP/DW_OP_reg, Stackless Coroutines, ASan/Edge-Fuzz, Ed25519, SQLite Binary, QEMU ARM64 & WASI)
+    name: Linux x86-64 (11-Stage Self-Host, SSA Stack Alloc, Implicit Borrow & Arena, io_uring, ptrace INT3, >16B C-ABI, Proof BCE, Chaos DST & Passport)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure runtime C libraries, QEMU ARM64 & binary audit tools
+      - name: Ensure runtime C libraries, GCC, QEMU ARM64 & binary audit tools
         run: |
-          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! ldconfig -p | grep -q 'libpq\.so\.5' || ! command -v objdump >/dev/null 2>&1 || ! command -v addr2line >/dev/null 2>&1 || ! command -v qemu-aarch64 >/dev/null 2>&1; then
-            sudo apt-get update && sudo apt-get install -y libsqlite3-0 libcurl4 openssl libpq5 binutils qemu-user
+          if ! ldconfig -p | grep -q 'libsqlite3\.so\.0' || ! ldconfig -p | grep -q 'libcurl\.so\.4' || ! ldconfig -p | grep -q 'libssl\.so\.3' || ! ldconfig -p | grep -q 'libpq\.so\.5' || ! command -v gcc >/dev/null 2>&1 || ! command -v objdump >/dev/null 2>&1 || ! command -v addr2line >/dev/null 2>&1 || ! command -v qemu-aarch64 >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y gcc libsqlite3-0 libcurl4 openssl libpq5 binutils qemu-user
           fi
-      - name: Run full v1.0.8 self-hosting, 0-QA-warning, 5-target & production verification suite
+      - name: Run full v1.1.0 11-stage self-hosting, 0-QA-warning, 6-battlefield & 5-target verification suite
         run: |
           chmod +x bin/创世 bin/genesis scripts/verify_selfhost.sh scripts/run_benchmarks.sh scripts/install.sh
           bash "$GITHUB_WORKSPACE/scripts/verify_selfhost.sh"
