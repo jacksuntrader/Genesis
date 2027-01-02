@@ -1,4 +1,4 @@
-（注释：创世标准库 v1.0.7 LTS — 跨平台原生 I/O 多路复用层（Linux epoll + eventfd2 + io_uring 内核能力探测、Win11 IOCP 完成端口、macOS kqueue）与红区金丝雀内存消毒器）
+（注释：创世标准库 v1.0.8 LTS — 跨平台原生 I/O 多路复用层（Linux epoll + eventfd2 + io_uring 内核能力探测、Win11 IOCP 完成端口、macOS kqueue）与红区金丝雀内存消毒器）
 
 【全局常量：多路后端_LinuxEpoll = 1】
 【全局常量：多路后端_Win11IOCP = 2】

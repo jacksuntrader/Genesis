@@ -1,4 +1,4 @@
-// 创世 (Genesis) v1.0.7 LTS — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP + DAP 断点调试客户端扩展
+// 创世 (Genesis) v1.0.8 LTS — 零外部依赖原生 stdio JSON-RPC 2.0 VS Code / Cursor LSP + DAP 断点调试客户端扩展
 const vscode = require('vscode');
 const cp = require('child_process');
 const path = require('path');
@@ -46,7 +46,7 @@ class GenesisStdioLspClient {
         );
         const item = new vscode.Diagnostic(r, d.message, vscode.DiagnosticSeverity.Error);
         item.code = d.code;
-        item.source = d.source || '创世编译器 v1.0.7 LTS';
+        item.source = d.source || '创世编译器 v1.0.8 LTS';
         return item;
       });
       this.diagCollection.set(uri, diags);

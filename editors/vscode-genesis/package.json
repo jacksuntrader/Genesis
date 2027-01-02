@@ -1,8 +1,8 @@
 {
   "name": "vscode-genesis",
   "displayName": "创世 (Genesis) 中文系统编程语言",
-  "description": "创世 (Genesis) v1.0.7 LTS 工业完全体官方 VS Code / Cursor 语言扩展：支持五平台+Wasm、小函数自动内联与动态精准栈帧、.gobj增量链接、源码级DWARF/DAP断点调试(F5)、变异模糊测试与红区消毒、0.4ms快检、AI MCP 服务与跨文件 LSP",
-  "version": "1.0.7",
+  "description": "创世 (Genesis) v1.0.8 LTS 工业终极完全体官方 VS Code / Cursor 语言扩展：支持真机进程断点与局部变量检视 DAP 调试(F5)、GOBJ108 二进制机器码增量链接、真无栈状态机协程、全自动 ASan 内存消毒与 64KB 边覆盖模糊测试、五平台+Wasm、0.4ms快检、AI MCP 服务与跨文件字段级 LSP",
+  "version": "1.0.8",
   "publisher": "genesis-lang",
   "engines": {
     "vscode": "^1.75.0"
