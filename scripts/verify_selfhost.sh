@@ -788,7 +788,8 @@ assert_zero_warnings "$TMP_DIR/portal_run.err" "构建官方门户.gen(运行)"
 test -s docs/index.html
 test -s docs/assets/genesis_hero_banner.jpg
 [[ "$(git hash-object docs/assets/genesis_hero_banner.jpg)" == "5a7a6a9b4b7838884851324409a71fc72c2a8ed8" ]]
-test -s docs/assets/ecosystem_architecture_v14.png
+test -s docs/assets/ecosystem_architecture_v107.png
+test -s docs/assets/bench_mainstream_v107.png
 test -s docs/assets/bench_mainstream_languages.png
 
 echo "【创世 v1.0.7 LTS 工业统治级正式版全部 9 大阶段、全仓 159 模块 0 QA 预警、零GC自动内存、泛型接口、五平台深度对齐、火焰图剖析与SBOM安全审计 100% 验证通过】"

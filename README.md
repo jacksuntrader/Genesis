@@ -129,7 +129,7 @@ addr2line -f -e /tmp/app_dbg 0x406170
 ## 四、编译器架构与五平台全生态
 
 <div align="center">
-<img src="docs/assets/ecosystem_architecture_v14.png" alt="创世 Genesis 全栈编译器架构与多语言破圈生态全景" width="100%" />
+<img src="docs/assets/ecosystem_architecture_v107.png" alt="创世 Genesis 全栈编译器架构与多语言破圈生态全景" width="100%" />
 </div>
 
 ### v1.0.7 LTS 工业完全体四大架构支柱
@@ -142,7 +142,7 @@ addr2line -f -e /tmp/app_dbg 0x406170
 ## 五、六大主流语言同机 ABBA 性能实测
 
 <div align="center">
-<img src="docs/assets/bench_mainstream_languages.png" alt="创世 Genesis vs 六大主流编程语言同机实测" width="100%" />
+<img src="docs/assets/bench_mainstream_v107.png" alt="创世 Genesis vs 六大主流编程语言同机实测" width="100%" />
 </div>
 
 所有基准均在同一台 `Intel Xeon 6985P-C`（Linux x86-64，GCC/G++ 12.2.0 `-O3`，Rustc 1.100.1 `-O3`，OpenJDK 17.0.21，Node.js 18.20.4，Python 3.11.2）上通过 `benchmarks/harness/measure.c`（`vfork + execvp + wait4`）采集，采用 **ABBA 交替轮次中位数**并严格核验所有语言输出校验和 **100% 一致**：
